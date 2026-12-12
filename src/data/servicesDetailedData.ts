@@ -1,961 +1,1592 @@
 import { ServiceDetailed } from '../types';
+import { LEGACY_SLUG_MAP } from './serviceLinks';
+
+export { LEGACY_SLUG_MAP };
 
 export const DETAILED_SERVICES: ServiceDetailed[] = [
   {
     id: 'reformas-residenciais',
     slug: 'reformas-residenciais-caxias-do-sul',
-    title: 'Reformas residenciais',
+    title: 'Reformas Residenciais',
     h1: 'Reformas Residenciais em Caxias do Sul e Serra Gaúcha',
-    subtitle: 'Gestão completa de reformas de casas e apartamentos, do planejamento ao acabamento de alto padrão',
+    subtitle:
+      'Gestão completa de reformas de casas e apartamentos com equipe multidisciplinar própria, cronograma contratual e acabamento de alto padrão.',
     category: 'civil',
-    categoryLabel: 'Construção & Engenharia Civil',
+    categoryLabel: 'Engenharia & Reformas Residenciais',
     iconName: 'Building2',
     popular: true,
-    seoTitle: 'Reformas Residenciais em Caxias do Sul | Revitta Caxias',
-    seoDescription: 'Empresa especialista em reformas completas de casas e apartamentos em Caxias do Sul e Serra Gaúcha. Gestão de ponta a ponta, equipe própria e contrato formal.',
+    seoTitle: 'Reformas Residenciais em Caxias do Sul | Revitta Construção e Reformas',
+    seoDescription:
+      'Reformas completas de casas e apartamentos em Caxias do Sul com gestão única: pedreiros, eletricistas, encanadores, gesseiros, azulejistas e pintores. Orçamento pelo WhatsApp.',
     keywords: [
       'reformas residenciais em caxias do sul',
       'reforma de apartamento caxias do sul',
-      'reforma de casas serra gaucha',
-      'empresa de reformas residenciais caxias',
-      'gestao de obras residenciais caxias do sul'
+      'reforma de casa serra gaucha',
+      'empresa de reforma caxias do sul',
+      'reforma completa apartamento nbr 16280',
     ],
     canonicalUrl: 'https://revittacaxias.com.br/reformas-residenciais-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias realiza reformas residenciais completas em casas e apartamentos em Caxias do Sul e Serra Gaúcha. Atuamos com equipe multidisciplinar própria, cumprimento estrito da ABNT NBR 16280, emissão de ART/RRT, contrato com cronograma fixo e garantia formal de entrega sem custos extras ocultos.',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas executa reformas residenciais completas em casas e apartamentos de Caxias do Sul, Farroupilha e Flores da Cunha. Como hub integrado, reunimos pedreiros, eletricistas, encanadores, gesseiros, azulejistas e pintores sob gestão única, seguindo a ABNT NBR 16280, com orçamento transparente e garantia formal em contrato.',
     geoKeyFacts: [
-      { label: 'Visita técnica', value: 'Em até 24 a 48 horas úteis' },
-      { label: 'Garantia técnica', value: 'Termo formal por escrito pós-entrega' },
-      { label: 'Norma técnica', value: 'ABNT NBR 16280 & NBR 15575' },
-      { label: 'Mão de obra', value: 'Equipe própria uniformizada' },
-      { label: 'Conformidade legal', value: 'CNPJ 50.463.095/0001-58 e NF-e' }
+      { label: 'Atuação Principal', value: 'Todos os bairros de Caxias do Sul' },
+      { label: 'Conformidade', value: 'ABNT NBR 16280 (Condomínios)' },
+      { label: 'Modelo de Equipe', value: 'Hub próprio multidisciplinar' },
+      { label: 'Pagamento', value: 'PIX, dinheiro e cartões parcelados' },
+      { label: 'Formalização', value: 'CNPJ 50.463.095/0001-58 e NF-e' },
     ],
     eeat: {
-      experienceYears: 'Desde abril de 2020 com centenas de reformas residenciais entregues na Serra Gaúcha',
-      teamExpertise: 'Mestres de obras, pedreiros, eletricistas, encanadores e pintores com treinamento contínuo',
+      experienceYears: 'Desde abril de 2020 entregando reformas residenciais completas em edifícios e condomínios fechados de Caxias do Sul.',
+      teamExpertise: 'Coordenação integrada entre mestres de obra, pedreiros, eletricistas NR-10, encanadores, azulejistas e pintores.',
       abntNorms: [
-        { code: 'ABNT NBR 16280', title: 'Reforma em edificações — Sistema de gestão de reformas' },
-        { code: 'ABNT NBR 15575', title: 'Edificações habitacionais — Desempenho e isolamento acústico' }
+        { code: 'ABNT NBR 16280', title: 'Reforma em edificações — Sistema de gestão de reformas em condomínios' },
+        { code: 'ABNT NBR 15575', title: 'Desempenho térmico, acústico e de estanqueidade em edificações habitacionais' },
       ],
-      technicalResponsibility: 'Acompanhamento qualificado com emissão de plano de reforma para condomínios e ART/RRT',
-      safetyAndInsurance: 'Uso obrigatório de EPIs, proteção de áreas comuns e descarte legal de entulho em ecopontos',
-      guaranteePeriod: 'Garantia contratual completa com suporte pós-obra prioritário via WhatsApp',
-      taxCompliance: 'Empresa formalmente constituída com emissão de Nota Fiscal de Serviços'
+      technicalResponsibility: 'Suporte completo para aprovação junto à síndica ou administradora, com memorial descritivo e ART/RRT quando exigido.',
+      safetyAndInsurance: 'Proteção de elevadores, corredores e esquadrias, uso de EPIs e descarte legal de resíduos em caçambas licenciadas.',
+      guaranteePeriod: 'Garantia contratual prevista em lei detalhada por escrito na entrega técnica com checklist junto ao cliente.',
+      taxCompliance: 'Empresa regularizada com emissão de Nota Fiscal de Serviços e contrato fechado antes do início da obra.',
     },
-    overview: 'A reforma de uma casa ou apartamento exige planejamento rigoroso para evitar atrasos e estouro de orçamento. A Revitta Caxias assume a gestão integral da sua reforma residencial: proteção de pisos e elevadores, demolições controladas, hidráulica, elétrica, drywall, assentamento de porcelanatos e pintura fina de alto padrão.',
+    overview:
+      'Reformar uma casa ou apartamento em Caxias do Sul exige coordenação precisa para não transformar o sonho do imóvel renovado em dor de cabeça com atrasos, falta de comunicação entre autônomos e custos inesperados. A Revitta Construção e Reformas resolve esse gargalo atuando como um hub completo: em vez de contratar cinco prestadores isolados que não conversam entre si, você conta com uma única gestão técnica que integra demolição, alvenaria, infraestrutura elétrica e hidráulica, drywall, porcelanatos, pisos vinílicos e pintura fina. Antes de iniciar qualquer intervenção em apartamentos de bairros como Centro, Lourdes, São Pelegrino, Panazzolo ou Exposição, estruturamos o plano de proteção das áreas comuns, alinhamos horários de ruído conforme o regimento interno do condomínio e definimos um cronograma claro etapa por etapa.',
     scopeIncluded: [
-      'Visita técnica presencial e levantamento de medidas detalhado',
-      'Elaboração de cronograma físico-financeiro com prazos estipulados em contrato',
-      'Proteção total de elevadores, corredores e áreas comuns conforme regras do condomínio',
-      'Demolições controladas, remoção de paredes e alvenaria estrutural/vedação',
-      'Revisão e modernização de circuitos elétricos e tubulações hidrossanitárias',
-      'Contrapiso, impermeabilização de áreas molhadas e assentamento de revestimentos',
-      'Limpeza técnica diária e descarte ambientalmente responsável de entulho'
+      'Triagem prévia pelo WhatsApp e vistoria técnica presencial agendada no imóvel',
+      'Isolamento completo de elevadores, halls, pisos preservados, janelas e bancadas',
+      'Demolições controladas, abertura de vãos e remoção/construção de paredes internas',
+      'Atualização completa da rede elétrica (NBR 5410) com quadros DR, DPS e tomadas dedicadas',
+      'Substituição de prumadas e ramais hidráulicos antigos em PPR, CPVC ou PEX termofundido',
+      'Impermeabilização rígida e flexível em banheiros, cozinhas, lavanderias e sacadas',
+      'Execução de forros de gesso/drywall, sancas iluminadas, cortineiros e rebaixamentos',
+      'Assentamento de porcelanatos retificados, pastilhas, pisos vinílicos e laminados',
+      'Preparação de superfícies com lixamento aspirado e pintura residencial de alto acabamento',
+      'Limpeza técnica diária do canteiro e entrega com conferência ponto a ponto',
     ],
     materialsAndTech: [
-      'Níveis a laser rotativos e medidores digitais de precisão',
-      'Argamassas colantes AC-III e autonivelantes de secagem rápida',
-      'Equipamentos de aspiração industrial para mitigação de poeira',
-      'Sistemas construtivos modernos e ferramentas de corte refrigerado'
+      'Níveis a laser de 360 graus para esquadro rigoroso de paredes, forros e revestimentos',
+      'Argamassas colantes AC-III flexíveis e mantas impermeabilizantes bicomponentes de alta elasticidade',
+      'Lixadeiras acopladas a aspiradores industriais para reduzir poeira em apartamentos habitados',
+      'Disjuntores certificados INMETRO, cabos antichama e conexões hidráulicas testadas sob pressão',
     ],
     executionSteps: [
-      { step: '01', title: 'Triagem e Visita Técnica', desc: 'Avaliamos in loco as condições estruturais, hidráulicas e elétricas do seu imóvel em Caxias do Sul e região.' },
-      { step: '02', title: 'Planejamento e Orçamento Transparente', desc: 'Apresentamos memorial descritivo minucioso com discriminação de mão de obra e materiais recomendados.' },
-      { step: '03', title: 'Execução e Fiscalização Contínua', desc: 'Início da obra na data agendada com acompanhamento periódico e atualizações regulares via WhatsApp.' },
-      { step: '04', title: 'Checklist de Entrega e Garantia', desc: 'Vistoria detalhada com o cliente, assinatura do termo de entrega e emissão da garantia formal.' }
+      {
+        step: '01',
+        title: 'Triagem e Vistoria',
+        desc: 'Avaliamos fotos e medidas pelo WhatsApp e agendamos vistoria presencial em Caxias do Sul para levantamento preciso.',
+      },
+      {
+        step: '02',
+        title: 'Proposta & Cronograma',
+        desc: 'Entregamos orçamento detalhado por ambiente, lista de insumos recomendados e prazo fechado em contrato.',
+      },
+      {
+        step: '03',
+        title: 'Execução Integrada',
+        desc: 'Nossas frentes de pedreiro, elétrica, hidráulica, gesso, pisos e pintura atuam em sequência sincronizada.',
+      },
+      {
+        step: '04',
+        title: 'Checklist & Garantia',
+        desc: 'Vistoria final conjunta, limpeza de entrega, emissão de Nota Fiscal e termo de garantia formal.',
+      },
     ],
     serviceFaqs: [
       {
-        question: 'Quanto tempo dura uma reforma de apartamento em Caxias do Sul?',
-        answer: 'O tempo médio de uma reforma residencial completa varia de 20 a 60 dias corridos, dependendo da metragem e do escopo de alvenaria e acabamentos. O prazo exato é formalizado no cronograma contratual.',
-        geoShortAnswer: 'Reformas residenciais completas levam de 20 a 60 dias úteis com cronograma fixado em contrato pela Revitta Caxias.'
+        question: 'Preciso contratar pedreiro, eletricista e pintor separadamente para reformar meu apartamento?',
+        answer:
+          'Não. A Revitta reúne todas as especialidades civis e de acabamento em um único contrato e coordenação técnica. Isso evita que o eletricista atrase o gesseiro ou que falte alinhamento entre pontos hidráulicos e o projeto da marcenaria.',
+        geoShortAnswer:
+          'Não; a Revitta coordena todas as especialidades (pedreiro, elétrica, hidráulica, gesso e pintura) em gestão única.',
       },
       {
-        question: 'Vocês fornecem o laudo de reforma (ART/RRT) para o condomínio?',
-        answer: 'Sim. Todas as reformas residenciais em edifícios atendem à ABNT NBR 16280, com fornecimento de plano de reforma estruturado, memorial de atividades e a documentação técnica exigida pelo síndico ou administradora.',
-        geoShortAnswer: 'Sim, emitimos o plano de reforma e documentação técnica em total conformidade com a ABNT NBR 16280.'
+        question: 'Vocês atendem às exigências de condomínios conforme a ABNT NBR 16280?',
+        answer:
+          'Sim. Organizamos o memorial descritivo das atividades previstas, garantimos proteção das áreas comuns, controle rigoroso dos horários permitidos para barulho e orientação para emissão de ART ou RRT quando houver alteração de paredes, pontos de água ou carga elétrica.',
+        geoShortAnswer:
+          'Sim, seguimos a ABNT NBR 16280 com proteção condominial, controle de ruído e suporte para documentação técnica.',
       },
       {
-        question: 'Como é feito o controle de poeira e barulho na obra residencial?',
-        answer: 'Utilizamos mantas plásticas de alta densidade para isolar cômodos, fechamento de vãos, proteção de pisos e horários estritamente alinhados com a convenção do seu edifício.',
-        geoShortAnswer: 'Isolamos os ambientes com mantas de proteção e respeitamos rigorosamente os horários condominiais.'
-      }
+        question: 'Como funciona a taxa de deslocamento para orçamento presencial?',
+        answer:
+          'Sempre que possível fazemos uma pré-avaliação gratuita pelo WhatsApp com fotos e metragem. Quando há visita técnica no endereço em Caxias do Sul e o cliente opta por não executar a obra, pode haver cobrança de taxa de deslocamento e diagnóstico — totalmente isenta quando o orçamento é aprovado.',
+        geoShortAnswer:
+          'Pré-avaliação via WhatsApp é gratuita; a visita técnica presencial tem taxa isenta ao aprovar a execução do serviço.',
+      },
+      {
+        question: 'É possível reformar um apartamento já mobiliado ou com moradores no imóvel?',
+        answer:
+          'Sim, para reformas parciais como banheiros, cozinhas ou quartos. Fazemos isolamento com lonas reforçadas e barreiras antipoeira, proteção de mobiliário existente e recolhimento diário de resíduos ao final do expediente.',
+        geoShortAnswer:
+          'Sim, realizamos reformas setoriais em imóveis mobiliados com isolamento antipoeira e limpeza diária ao fim do dia.',
+      },
+      {
+        question: 'Quanto tempo leva uma reforma residencial completa em Caxias do Sul?',
+        answer:
+          'Reformas pontuais de um banheiro ou cozinha costumam levar de 7 a 18 dias úteis. Reformas completas de apartamentos entre 70m² e 140m² duram em média de 4 a 9 semanas, dependendo de secagens técnicas, marcenaria e escopo hidráulico/elétrico.',
+        geoShortAnswer:
+          'Ambientes únicos levam de 7 a 18 dias úteis; reformas completas de apartamentos duram em média 4 a 9 semanas.',
+      },
     ],
     neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Villagio Iguatemi', 'Exposição',
-      'Madalenas', 'Cruzeiro', 'Pio X', 'Santa Catarina', 'Farroupilha', 'Flores da Cunha'
+      'Centro',
+      'Lourdes',
+      'São Pelegrino',
+      'Panazzolo',
+      'Exposição',
+      'Pio X',
+      'Cinquentenário',
+      'Villagio Iguatemi',
+      'Cruzeiro',
+      'Sanvitto',
+      'Farroupilha',
+      'Flores da Cunha',
     ],
-    relatedServiceIds: ['drywall-forros', 'pisos-acabamentos', 'pintura-completa', 'instalacoes-eletricas'],
-    recommendedBeforeAfterId: 'reforma-sala'
+    relatedServiceIds: ['porcelanato-revestimentos', 'instalacoes-eletricas', 'pintura-residencial-comercial'],
+    recommendedBeforeAfterId: 'reforma-sala',
   },
+
   {
     id: 'reformas-comerciais',
-    slug: 'reformas-comerciais-caxias-do-sul',
-    title: 'Reformas comerciais',
-    h1: 'Reformas Comerciais em Caxias do Sul: Lojas, Escritórios e Salas',
-    subtitle: 'Obras rápidas e inteligentes para comércio, clínicas e corporativo sem paralisar sua operação',
+    slug: 'reformas-comerciais-empresariais-caxias-do-sul',
+    title: 'Reformas Comerciais e Empresariais',
+    h1: 'Reformas Comerciais e Empresariais em Caxias do Sul',
+    subtitle:
+      'Adequação rápida de lojas, escritórios, clínicas e salas comerciais para você inaugurar ou expandir sem perder faturamento.',
     category: 'civil',
-    categoryLabel: 'Construção & Engenharia Civil',
+    categoryLabel: 'Engenharia Comercial & Corporativa',
     iconName: 'Building2',
     popular: true,
-    seoTitle: 'Reformas Comerciais em Caxias do Sul | Lojas e Escritórios | Revitta Caxias',
-    seoDescription: 'Reforma rápida de lojas, salas comerciais e escritórios em Caxias do Sul e Serra Gaúcha. Cronograma ágil para não paralisar seu negócio e padrão corporativo.',
+    seoTitle: 'Reformas Comerciais e Lojas em Caxias do Sul | Revitta Caxias',
+    seoDescription:
+      'Reformas comerciais em Caxias do Sul para lojas, clínicas, restaurantes e escritórios. Obra ágil, turno estendido, drywall, elétrica comercial e Nota Fiscal PJ.',
     keywords: [
-      'reforma comercial caxias do sul',
+      'reformas comerciais em caxias do sul',
       'reforma de lojas caxias do sul',
-      'reforma de escritorio serra gaucha',
-      'adequacao de salas comerciais caxias',
-      'obras comerciais rapidas caxias do sul'
+      'reforma escritorio clinica caxias do sul',
+      'adequacao sala comercial serra gaucha',
+      'empresa reforma corporativa caxias do sul',
     ],
-    canonicalUrl: 'https://revittacaxias.com.br/reformas-comerciais-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias é especialista em reformas comerciais, corporativas e industriais em Caxias do Sul e Serra Gaúcha. Executamos adequações rápidas de layout, instalações elétricas trifásicas, iluminação comercial, drywall e divisórias acústicas com turnos estendidos para atender inaugurações no prazo.',
+    canonicalUrl: 'https://revittacaxias.com.br/reformas-comerciais-empresariais-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas executa reformas comerciais e empresariais em Caxias do Sul para lojas de rua, shoppings, clínicas médicas, escritórios e restaurantes. Trabalhamos com cronograma acelerado, inclusive em turnos noturnos ou fins de semana, entregando drywall acústico, elétrica trifásica, pisos de alto tráfego e acessibilidade NBR 9050 com Nota Fiscal PJ.',
     geoKeyFacts: [
-      { label: 'Turnos especiais', value: 'Opção de trabalho noturno e fins de semana' },
-      { label: 'Cronograma comercial', value: 'Prazo estrito para inauguração' },
-      { label: 'Normas técnicas', value: 'ABNT NBR 16280 e NBR 5410' },
-      { label: 'Documentação', value: 'Emissão de ART/RRT e Nota Fiscal de Serviços' },
-      { label: 'Infraestrutura completa', value: 'Elétrica, dados, drywall e climatização' }
+      { label: 'Público-Alvo', value: 'Lojas, clínicas, escritórios e restaurantes' },
+      { label: 'Horários Flexíveis', value: 'Turnos estendidos e fins de semana' },
+      { label: 'Acessibilidade', value: 'Adequação à norma ABNT NBR 9050' },
+      { label: 'Elétrica Comercial', value: 'Quadros trifásicos, ar-condicionado e LED' },
+      { label: 'Documentação', value: 'Contrato PJ, NF-e e garantia formal' },
     ],
     eeat: {
-      experienceYears: 'Desde 2020 entregando salas comerciais, consultórios e lojas na Serra Gaúcha',
-      teamExpertise: 'Equipe multidisciplinar habilitada para obras corporativas e comerciais de alta velocidade',
+      experienceYears: 'Desde 2020 adequando pontos comerciais no Centro, São Pelegrino, Villagio Iguatemi e corredores comerciais de Caxias do Sul.',
+      teamExpertise: 'Equipes ágeis treinadas para cumprir prazos de inauguração e normas de shoppings e centros empresariais.',
       abntNorms: [
-        { code: 'ABNT NBR 16280', title: 'Reforma em edificações — Gestão de obras' },
-        { code: 'ABNT NBR 5410', title: 'Instalações elétricas comerciais de baixa tensão' }
+        { code: 'ABNT NBR 9050', title: 'Acessibilidade a edificações, mobiliário, espaços e equipamentos urbanos' },
+        { code: 'ABNT NBR 5410', title: 'Instalações elétricas de baixa tensão para cargas comerciais e TI' },
       ],
-      technicalResponsibility: 'Projetos e execução acompanhados de documentação técnica exigida por shoppings e centros comerciais',
-      safetyAndInsurance: 'Cumprimento integral de normas regulamentadoras de segurança do trabalho',
-      guaranteePeriod: 'Garantia completa em contrato para instalações e acabamentos',
-      taxCompliance: 'Emissão formal de notas fiscais discriminadas para empresas'
+      technicalResponsibility: 'Compatibilização com projetos arquitetônicos, luminotécnicos, PPCI e adequação sanitária de clínicas.',
+      safetyAndInsurance: 'Execução segura em áreas de circulação ativa, isolamento acústico/visual e conformidade para vistorias.',
+      guaranteePeriod: 'Garantia formal em contrato PJ com atendimento prioritário caso haja necessidade de ajustes pós-abertura.',
+      taxCompliance: 'Faturamento empresarial transparente, emissão de Nota Fiscal PJ e condições flexíveis por etapa.',
     },
-    overview: 'No comércio e no ambiente corporativo, tempo parado é faturamento perdido. Por isso, a Revitta Caxias desenvolveu uma metodologia ágil para reformas comerciais: planejamento detalhado, equipes coordenadas para turnos diferenciados e integração total entre elétrica, drywall, piso vinílico de tráfego intenso e iluminação comercial de destaque.',
+    overview:
+      'Cada dia em que uma loja, clínica ou escritório permanece fechado em reforma representa custo de aluguel e receita adiada. Por isso, a divisão comercial da Revitta Construção e Reformas foi desenhada para entregar velocidade sem abrir mão do padrão estético que valoriza a sua marca. Atendemos desde a adaptação de salas comerciais recém-entregues ("no osso") até a renovação integral de fachadas, vitrines, recepções, consultórios e áreas de atendimento ao público em Caxias do Sul. Coordenamos divisórias em drywall com isolamento acústico para confidencialidade em consultórios e salas de reunião, infraestrutura elétrica dimensionada para nobreaks, servidores e ar-condicionado cassete/split, além de pisos vinílicos comerciais de capa de uso reforçada (AC4/AC5 ou 0,50mm) e iluminação técnica em trilhos e perfis de LED.',
     scopeIncluded: [
-      'Levantamento técnico e estudo de prazos para abertura comercial',
-      'Adequação de divisórias em drywall acústico e vidro para salas e consultórios',
-      'Instalação de rede elétrica comercial, iluminação em trilhos e tomadas de piso',
-      'Instalação de piso vinílico de alta durabilidade e porcelanatos comerciais',
-      'Pintura comercial rápida com tintas laváveis e de secagem acelerada',
-      'Adequação de sanitários acessíveis (PCD) conforme NBR 9050',
-      'Limpeza pós-obra para inauguração imediata'
+      'Transformação de salas comerciais cruas em ambientes prontos para operação',
+      'Divisórias em drywall duplo ou com lã mineral para isolamento acústico de consultórios',
+      'Infraestrutura elétrica comercial: quadros trifásicos, circuitos de TI, ar-condicionado e luminotécnica',
+      'Adequação de sanitários PCD, rampas e corrimãos conforme diretrizes da NBR 9050',
+      'Instalação de pisos vinílicos de alto tráfego, porcelanatos técnicos e rodapés resistentes à umidade',
+      'Rebaixamentos de teto em gesso ou forro modular mineral/PVC com fácil acesso a instalações',
+      'Pontos hidráulicos extras para consultórios odontológicos, lavatórios, copas e cozinhas comerciais',
+      'Pintura corporativa lavável, renovação de fachadas e aplicação de identidade visual arquitetônica',
     ],
     materialsAndTech: [
-      'Pisos vinílicos comerciais de alto tráfego com certificação',
-      'Chapas de drywall acústicas e resistentes a impactos',
-      'Sistemas de iluminação LED de alta eficiência energética',
-      'Argamassas e colas de secagem ultrarrápida'
+      'Pisos vinílicos e laminados com alta classificação de abrasão para tráfego comercial intenso',
+      'Chapas de drywall RU (resistentes à umidade) para áreas de copa, lavabos e clínicas',
+      'Tintas acrílicas superlaváveis e epóxi base água sem odor forte para reabertura rápida',
+      'Infraestrutura elétrica organizada com cabeamento separado para rede lógica e iluminação LED',
     ],
     executionSteps: [
-      { step: '01', title: 'Diagnóstico Comercial', desc: 'Análise da planta, exigências de condomínio/shopping e data-alvo de inauguração.' },
-      { step: '02', title: 'Cronograma Acelerado', desc: 'Planejamento de turnos diurnos e noturnos para máxima velocidade de execução.' },
-      { step: '03', title: 'Execução Coordenada', desc: 'Atuação simultânea de frentes de trabalho para otimizar cada dia de obra.' },
-      { step: '04', title: 'Entrega Pronta para Operar', desc: 'Limpeza minuciosa, testes de carga elétrica e entrega da chave na data combinada.' }
+      {
+        step: '01',
+        title: 'Levantamento do Ponto',
+        desc: 'Avaliamos planta ou imóvel comercial no local para mapear prazos de entrega de chaves e exigências de PPCI/vigilância.',
+      },
+      {
+        step: '02',
+        title: 'Escopo & Turnos',
+        desc: 'Definimos orçamento fechado e planejamento de turnos (comercial, noturno ou fins de semana) para acelerar a inauguração.',
+      },
+      {
+        step: '03',
+        title: 'Obra Sincronizada',
+        desc: 'Integramos elétrica, hidráulica, drywall, pisos e pintura com acompanhamento contínuo junto ao lojista ou arquiteto.',
+      },
+      {
+        step: '04',
+        title: 'Entrega Pronta p/ Abrir',
+        desc: 'Testes de carga, iluminação, limpeza fina pós-obra, entrega com Nota Fiscal PJ e garantia contratual.',
+      },
     ],
     serviceFaqs: [
       {
-        question: 'Vocês realizam obras comerciais em horários especiais ou finais de semana?',
-        answer: 'Sim. Em edifícios comerciais, galerias e shoppings, disponibilizamos equipes para execução em horários noturnos e fins de semana, respeitando as exigências da administração.',
-        geoShortAnswer: 'Sim, executamos reformas comerciais em turnos noturnos e finais de semana para atender prazos de inauguração.'
+        question: 'Vocês executam reformas comerciais à noite ou aos finais de semana?',
+        answer:
+          'Sim. Para lojas em shoppings, centros comerciais ou empresas em pleno funcionamento, organizamos frentes de trabalho fora do horário comercial mediante alinhamento prévio no orçamento.',
+        geoShortAnswer:
+          'Sim, realizamos frentes em turnos noturnos e finais de semana para não interromper sua operação comercial.',
       },
       {
-        question: 'A Revitta emite nota fiscal para empresas e laudos técnicos?',
-        answer: 'Sim, somos empresa constituída com CNPJ ativo, emitimos Nota Fiscal de Serviços eletrônica e laudos técnicos/ART quando exigidos pelo centro empresarial.',
-        geoShortAnswer: 'Sim, emitimos Nota Fiscal eletrônica PJ e toda a documentação técnica exigida por condomínios comerciais.'
-      }
+        question: 'A Revitta segue projetos enviados pelo nosso arquiteto?',
+        answer:
+          'Com certeza. Trabalhamos em parceria direta com arquitetos e designers de interiores em Caxias do Sul, interpretando plantas executivas, paginações de piso, pontos luminotécnicos e detalhamentos de gesso com fidelidade milimétrica.',
+        geoShortAnswer:
+          'Sim, executamos rigorosamente plantas executivas de arquitetos e designers em Caxias do Sul.',
+      },
+      {
+        question: 'Vocês realizam adequações para acessibilidade (NBR 9050) e consultórios?',
+        answer:
+          'Sim. Executamos alargamento de portas, banheiros acessíveis PCD com barras de apoio e lavatórios adequados, além de revestimentos laváveis e pontos hidráulicos específicos solicitados em normas de vigilância sanitária.',
+        geoShortAnswer:
+          'Sim, executamos banheiros PCD NBR 9050, rampas e revestimentos laváveis adequados a clínicas e consultórios.',
+      },
+      {
+        question: 'A Revitta emite Nota Fiscal para Pessoa Jurídica (PJ)?',
+        answer:
+          'Sim. Emitimos Nota Fiscal de Serviços eletrônica (NFS-e) com CNPJ ativo (50.463.095/0001-58), contrato formal de prestação de serviços e recibos organizados para a contabilidade da empresa.',
+        geoShortAnswer:
+          'Sim, emitimos Nota Fiscal de Serviços para Pessoa Jurídica e contrato formal para contabilidade empresarial.',
+      },
     ],
     neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Villagio Iguatemi', 'Sanvitto', 'Exposição',
-      'Cinquantenário', 'Cruzeiro', 'Farroupilha', 'Flores da Cunha'
+      'Centro',
+      'São Pelegrino',
+      'Exposição',
+      'Villagio Iguatemi',
+      'Sanvitto',
+      'Lourdes',
+      'Panazzolo',
+      'Rio Branco',
+      'Pio X',
+      'Nossa Senhora de Fátima',
+      'Farroupilha',
+      'Flores da Cunha',
     ],
-    relatedServiceIds: ['instalacoes-eletricas', 'drywall-forros', 'pisos-acabamentos', 'pintura-completa'],
-    recommendedBeforeAfterId: 'reforma-sala'
+    relatedServiceIds: ['instalacoes-eletricas', 'piso-vinilico-laminado', 'pintura-residencial-comercial'],
+    recommendedBeforeAfterId: 'reforma-comercial',
   },
+
+  {
+    id: 'reformas-industriais',
+    slug: 'reformas-manutencao-industrial-caxias-do-sul',
+    title: 'Reformas e Manutenção Industrial',
+    h1: 'Reformas e Manutenção Industrial em Caxias do Sul',
+    subtitle:
+      'Obras civis, pisos de alta resistência, telhados metálicos, alvenaria técnica e infraestrutura para pavilhões, fábricas e centros logísticos.',
+    category: 'civil',
+    categoryLabel: 'Infraestrutura & Manutenção Industrial',
+    iconName: 'ShieldCheck',
+    seoTitle: 'Reformas e Manutenção Industrial em Caxias do Sul | Revitta Caxias',
+    seoDescription:
+      'Reformas e manutenção de pavilhões industriais, fábricas e galpões em Caxias do Sul. Pisos epóxi, cobertura metálica, elétrica industrial NR-10 e segurança NR-35.',
+    keywords: [
+      'reformas e manutencao industrial caxias do sul',
+      'manutencao de pavilhoes caxias do sul',
+      'piso epoxi industrial serra gaucha',
+      'reforma galpao distrito industrial caxias',
+      'manutencao civil industrial caxias do sul',
+    ],
+    canonicalUrl: 'https://revittacaxias.com.br/reformas-manutencao-industrial-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas realiza reformas e manutenção industrial em pavilhões, fábricas e galpões logísticos nos distritos industriais de Caxias do Sul e região. Executamos pisos industriais epóxi, recuperação de coberturas metálicas e calhas de grande vazão, bases de máquinas, vestiários, refeitórios e redes elétricas pesadas com rigor nas normas NR-10 e NR-35.',
+    geoKeyFacts: [
+      { label: 'Cobertura Fabril', value: 'Distritos Industriais e BR-116 / RS-122' },
+      { label: 'Segurança do Trabalho', value: 'Equipes com NR-10, NR-35 e EPIs' },
+      { label: 'Frentes Civis', value: 'Pisos, bases, vestiários e galpões' },
+      { label: 'Coberturas', value: 'Telhados metálicos, aluzinco e calhas' },
+      { label: 'Faturamento', value: 'NF-e corporativa e contrato por escopo' },
+    ],
+    eeat: {
+      experienceYears: 'Desde 2020 atendendo indústrias metalmecânicas, transportadoras, depósitos e empresas de logística na Serra Gaúcha.',
+      teamExpertise: 'Equipes preparadas para atuar sem paralisar linhas produtivas, com organização rigorosa e segurança operacional.',
+      abntNorms: [
+        { code: 'NR-10 & NBR 5410', title: 'Segurança em instalações e serviços em eletricidade industrial e baixa tensão' },
+        { code: 'NR-35', title: 'Trabalho em altura com ancoragem e proteção em coberturas e fachadas fabris' },
+      ],
+      technicalResponsibility: 'Planejamento em paradas programadas de fábrica, relatórios fotográficos e conformidade documental.',
+      safetyAndInsurance: 'Uso integral de EPIs/EPCs, isolamento de áreas de movimentação de empilhadeiras e liberação segura.',
+      guaranteePeriod: 'Garantia técnica contratual em serviços civis, impermeabilização e pintura industrial.',
+      taxCompliance: 'CNPJ ativo 50.463.095/0001-58 com emissão de Nota Fiscal e atendimento a requisitos de compras corporativas.',
+    },
+    overview:
+      'O polo metalmecânico e logístico de Caxias do Sul exige fornecedores que compreendam a urgência operacional de uma planta fabril. Uma infiltração sobre máquinas CNC, um piso esburacado na rota de empilhadeiras ou uma falha elétrica no galpão geram prejuízos imediatos. A Revitta atende indústrias em bairros como Distrito Industrial, São Ciro, Ana Rech, Desvio Rizzo, Forqueta e corredores da BR-116 e Rota do Sol. Executamos desde reformas completas de refeitórios, vestiários e escritórios administrativos dentro do parque fabril até recuperação de pisos em concreto armado e pintura epóxi/poliuretano com demarcação de faixas de segurança, troca de telhas translúcidas e metálicas pós-vendaval, reforço de calhas industriais e manutenção preventiva contínua.',
+    scopeIncluded: [
+      'Recuperação de pisos industriais, tratamento de juntas de dilatação e pintura epóxi/PU de alto tráfego',
+      'Demarcação viária interna, faixas de segurança para empilhadeiras e rotas de fuga',
+      'Reforma completa de vestiários, banheiros operacionais, refeitórios e escritórios de fábrica',
+      'Substituição de telhas metálicas, translúcidas e manutenção de calhas e rufos industriais (NR-35)',
+      'Execução de bases em concreto armado, muretas de contenção, docas e rampas de carga/descarga',
+      'Infraestrutura elétrica industrial de baixa tensão, iluminação LED High Bay e quadros de comando',
+      'Adequação de redes hidráulicas, reservatórios, tubulações de água fria/quente e drenagem pluvial',
+      'Contratos de manutenção civil preventiva e atendimento em paradas programadas de fábrica',
+    ],
+    materialsAndTech: [
+      'Resinas epóxi bicomponentes de alta resistência química, abrasiva e mecânica para pisos fabris',
+      'Luminárias LED High Bay de alto fluxo luminoso e proteção IP65 contra poeira e umidade',
+      'Telhas termoacústicas sanduíche e selantes industriais em poliuretano (PU) para vedação duradoura',
+      'Equipamentos de acesso em altura, linhas de vida e ferramental pesado para concreto e alvenaria',
+    ],
+    executionSteps: [
+      {
+        step: '01',
+        title: 'Inspeção Fabril',
+        desc: 'Visitamos o pavilhão ou indústria para avaliar interferências com produção, segurança e áreas críticas.',
+      },
+      {
+        step: '02',
+        title: 'Plano de Parada / Turno',
+        desc: 'Estruturamos cronograma por setor, inclusive aos sábados ou paradas coletivas, com orçamento formal.',
+      },
+      {
+        step: '03',
+        title: 'Execução Normatizada',
+        desc: 'Equipes identificadas e com EPIs completos realizam os serviços isolando riscos operacionais.',
+      },
+      {
+        step: '04',
+        title: 'Medição & NF-e',
+        desc: 'Conferência técnica com a manutenção ou diretoria industrial, faturamento PJ e garantia documentada.',
+      },
+    ],
+    serviceFaqs: [
+      {
+        question: 'Vocês conseguem executar a obra sem parar a nossa linha de produção?',
+        answer:
+          'Sim. Planejamos o isolamento por setores, utilizamos telas e barreiras de contenção contra poeira/respingos e executamos intervenções mais críticas em turnos alternativos ou finais de semana.',
+        geoShortAnswer:
+          'Sim, setorizamos a obra com barreiras de proteção ou trabalhamos em fins de semana para manter a fábrica operando.',
+      },
+      {
+        question: 'A equipe possui certificação para serviços em telhados de galpões altos?',
+        answer:
+          'Sim. Nossos colaboradores designados para coberturas e fachadas industriais trabalham equipados conforme a NR-35 (Trabalho em Altura), com cintos tipo paraquedista, talabartes e ancoragens adequadas.',
+        geoShortAnswer:
+          'Sim, nossa equipe de telhados industriais opera conforme a NR-35 com EPIs e linhas de ancoragem certificadas.',
+      },
+      {
+        question: 'Vocês fazem pintura epóxi com faixas de segurança no piso da fábrica?',
+        answer:
+          'Sim. Preparamos o substrato de concreto, tratamos fissuras e juntas, aplicamos pintura epóxi ou poliuretano industrial de alta resistência e realizamos a demarcação amarela/branca de áreas de risco e corredores.',
+        geoShortAnswer:
+          'Sim, executamos preparação do concreto, pintura epóxi industrial e demarcação de faixas para empilhadeiras.',
+      },
+      {
+        question: 'Como funciona o atendimento para compras e manutenção industrial?',
+        answer:
+          'Atendemos tanto demandas pontuais quanto pacotes de manutenção contínua, enviando proposta técnica detalhada, dados cadastrais completos da empresa (CNPJ 50.463.095/0001-58) e faturamento via NF-e.',
+        geoShortAnswer:
+          'Enviamos proposta formal para o setor de compras com CNPJ regularizado, contrato claro e faturamento via NF-e.',
+      },
+    ],
+    neighborhoodCoverage: [
+      'Distrito Industrial',
+      'São Ciro',
+      'Ana Rech',
+      'Desvio Rizzo',
+      'Forqueta',
+      'De Lazzer',
+      'Santa Catarina',
+      'Nossa Senhora de Fátima',
+      'Cinquentenário',
+      'Farroupilha',
+      'Flores da Cunha',
+      'São Marcos',
+    ],
+    relatedServiceIds: ['pintura-predial-industrial', 'reforma-telhados', 'instalacoes-eletricas'],
+    recommendedBeforeAfterId: 'reforma-comercial',
+  },
+
   {
     id: 'manutencao-predial',
-    slug: 'manutencao-predial-caxias-do-sul',
-    title: 'Manutenção predial e em condomínios',
-    h1: 'Manutenção Predial e Condominial em Caxias do Sul',
-    subtitle: 'Planos preventivos e corretivos com ART, vistoria técnica e atendimento prioritário a síndicos e administradoras',
+    slug: 'manutencao-predial-condominios-caxias-do-sul',
+    title: 'Manutenção Predial e Condomínios',
+    h1: 'Manutenção Predial para Condomínios e Imobiliárias em Caxias do Sul',
+    subtitle:
+      'Contratos preventivos, reparos gerais ágeis, áreas comuns, vistorias de locação e atendimento emergencial 24h com um único parceiro.',
     category: 'manutencao',
-    categoryLabel: 'Engenharia & Manutenção Predial',
-    iconName: 'ShieldCheck',
+    categoryLabel: 'Manutenção Predial & Condomínios',
+    iconName: 'Wrench',
     popular: true,
-    seoTitle: 'Manutenção Predial em Caxias do Sul | Condomínios e Empresas | Revitta Caxias',
-    seoDescription: 'Serviços integrados de manutenção predial em Caxias do Sul para condomínios e edifícios comerciais. Manutenção preventiva e corretiva com ART e nota fiscal.',
+    seoTitle: 'Manutenção Predial para Condomínios e Imobiliárias em Caxias do Sul | Revitta',
+    seoDescription:
+      'Manutenção predial preventiva e corretiva para condomínios, síndicos e imobiliárias em Caxias do Sul. Reparos hidráulicos, elétricos, áreas comuns e plantão 24h.',
     keywords: [
-      'manutencao predial caxias do sul',
-      'reforma de fachada condominio serra gaucha',
-      'impermeabilizacao de caixas dagua caxias',
-      'empresa para sindicos caxias do sul',
-      'inspecao predial nbr 16747'
+      'manutencao predial condominios caxias do sul',
+      'manutencao para imobiliarias caxias do sul',
+      'empresa de manutencao predial caxias',
+      'pequenos reparos condominio caxias do sul',
+      'marido de aluguel manutencao predial caxias',
     ],
-    canonicalUrl: 'https://revittacaxias.com.br/manutencao-predial-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias oferece contratos e ordens de serviço de manutenção predial em Caxias do Sul conforme a ABNT NBR 5674 e ABNT NBR 16747. Realizamos manutenção de fachadas, impermeabilizações, revisão de barriletes hidráulicos, quadros elétricos coletivos e conservação civil com emissão de ART e relatórios para prestação de contas.',
+    canonicalUrl: 'https://revittacaxias.com.br/manutencao-predial-condominios-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas presta serviços de manutenção predial preventiva e corretiva para condomínios residenciais, edifícios comerciais e imobiliárias em Caxias do Sul. Centralizamos pequenos e médios reparos civis, elétricos, hidráulicos, pintura de áreas comuns e vistorias de saída de locação com emissão de Nota Fiscal e plantão emergencial 24h.',
     geoKeyFacts: [
-      { label: 'Público principal', value: 'Condomínios residenciais, comerciais e administradoras' },
-      { label: 'Norma de gestão', value: 'ABNT NBR 5674 (Manutenção) e NBR 16747 (Inspeção)' },
-      { label: 'Documentação', value: 'ART, livro de ordem e relatórios fotográficos' },
-      { label: 'Plantão síndico', value: 'Canal direto para emergências condominiais' }
+      { label: 'Parceiros Ideais', value: 'Síndicos, administradoras e imobiliárias' },
+      { label: 'Emergências', value: 'Plantão 24h elétrica e hidráulica' },
+      { label: 'Imobiliárias', value: 'Pacote rápido de entrega de chaves' },
+      { label: 'Multidisciplinar', value: 'Alvenaria, elétrica, hidráulica e pintura' },
+      { label: 'Prestação de Contas', value: 'NF-e detalhada e relatório de serviço' },
     ],
     eeat: {
-      experienceYears: 'Desde 2020 assessorando condomínios na serra contra intempéries climáticas',
-      teamExpertise: 'Técnicos certificados para trabalho em altura (NR-35) e instalações elétricas coletivas (NR-10)',
+      experienceYears: 'Desde 2020 atendendo dezenas de condomínios, síndicos profissionais e carteiras de locação em Caxias do Sul.',
+      teamExpertise: 'Técnicos multifuncionais treinados para resolver chamados diversos em menos visitas e com postura profissional diante dos moradores.',
       abntNorms: [
-        { code: 'ABNT NBR 5674', title: 'Manutenção de edificações — Requisitos para o sistema de gestão' },
-        { code: 'ABNT NBR 16747', title: 'Inspeção predial — Diretrizes, conceitos e métodos' }
+        { code: 'ABNT NBR 5674', title: 'Manutenção de edificações — Requisitos para o sistema de gestão de manutenção' },
+        { code: 'ABNT NBR 16280', title: 'Gestão de reformas e intervenções seguras em áreas comuns condominiais' },
       ],
-      technicalResponsibility: 'Emissão de laudos de inspeção visual, cronograma anual e ART de execução de obras civis',
-      safetyAndInsurance: 'Seguro de responsabilidade civil para terceiros e equipamentos ancorados conforme NR-18',
-      guaranteePeriod: 'Termo de garantia formal sobre serviços de impermeabilização e pintura externa',
-      taxCompliance: 'Faturamento direto para o CNPJ do condomínio com retenções tributárias devidamente calculadas'
+      technicalResponsibility: 'Checklists de manutenção preventiva, registros de antes/depois para assembleias e transparência para o conselho fiscal.',
+      safetyAndInsurance: 'Equipe uniformizada, identificada para portarias e equipada com EPIs para áreas técnicas, garagens e barriletes.',
+      guaranteePeriod: 'Garantia formal em todos os reparos executados, evitando retrabalho para o síndico.',
+      taxCompliance: 'Nota Fiscal eletrônica por ordem de serviço ou mensalidade contratual, compatível com administradoras de condomínios.',
     },
-    overview: 'Gerir a manutenção de um edifício em Caxias do Sul exige atenção redobrada ao clima rigoroso: umidade constante, amplitudes térmicas e chuvas de granizo castigam fachadas e coberturas. A Revitta Caxias estrutura planos preventivos e executa manutenções corretivas com transparência total para assembleias de condomínio.',
+    overview:
+      'Síndicos e gestores de imobiliárias perdem horas semanais tentando localizar profissionais confiáveis que compareçam no horário, enviem orçamento legível e emitam Nota Fiscal para prestação de contas em assembleia. A Revitta elimina esse problema oferecendo um braço completo de manutenção predial em Caxias do Sul. Para condomínios, atuamos na conservação de halls, salões de festa, garagens, telhados, iluminação com sensor de presença, quadros de bombas, portões, calçadas e prevenção contra infiltrações. Para imobiliárias e proprietários de imóveis alugados, executamos o pacote ágil de preparação pós-vistoria (pintura, reparos em drywall, troca de tomadas, registros, rejuntes e ferragens) para liberar o apartamento ou sala comercial para o próximo inquilino sem atrasos.',
     scopeIncluded: [
-      'Inspeção predial diagnóstica e elaboração de relatório fotográfico de patologias',
-      'Manutenção preventiva e corretiva de fachadas, pastilhas e pintura externa com rapel/balancim',
-      'Revisão e impermeabilização de calhas mestras, rufos e caixas d água',
-      'Inspeção termográfica em quadros elétricos coletivos e bombas de recalque',
-      'Reparos de trincas, fissuras estruturais e juntas de dilatação em garagens',
-      'Adequações de corrimãos, pisos antiderrapantes e rotas de fuga'
+      'Check-ups preventivos periódicos em sistemas elétricos, hidráulicos e de drenagem pluvial',
+      'Reparos em áreas comuns: halls de entrada, salões de festas, escadarias e garagens',
+      'Preparação rápida de imóveis para imobiliárias (pintura, elétrica, hidráulica e pequenos ajustes)',
+      'Troca de lâmpadas de emergência, sensores de presença, fechaduras e molas de porta corta-fogo',
+      'Desentupimento de ralos, caixas de gordura condominiais e manutenção de registros/boias',
+      'Recuperação de revestimentos soltos em fachadas, muros, calçadas e meios-fios',
+      'Plantão emergencial 24h para vazamentos em prumadas ou quedas parciais de energia',
+      'Relatórios fotográficos simples para aprovação de síndico, conselho ou proprietário',
     ],
     materialsAndTech: [
-      'Câmeras de termografia para detecção de sobrecarga elétrica e infiltrações ocultas',
-      'Sistemas de ancoragem certificados e equipamentos de altura homologados (NR-35)',
-      'Argamassas poliméricas elásticas e mantas asfálticas aluminizadas de alto desempenho',
-      'Tintas elastoméricas hidrorrepelentes para fachadas expostas à névoa e sereno'
+      'Kits completos de ferragens, buchas técnicas, vedações, disjuntores e componentes elétricos/hidráulicos',
+      'Sinalização de segurança para trabalhos em garagens, portarias e corredores de circulação',
+      'Equipamentos de diagnóstico como multímetro, alicate amperímetro e geofone de vazamento',
+      'Tintas laváveis, selantes PU e argamassas de secagem rápida para liberação imediata de áreas comuns',
     ],
     executionSteps: [
-      { step: '01', title: 'Vistoria com Síndico/Conselho', desc: 'Identificação visual das patologias do prédio e alinhamento das prioridades.' },
-      { step: '02', title: 'Proposta com Descritivo Técnico', desc: 'Envio de orçamento estruturado e cronograma para aprovação em assembleia.' },
-      { step: '03', title: 'Execução Segura com Sinalização', desc: 'Isolamento de áreas de passagem, cumprimento das NRs e comunicação aos moradores.' },
-      { step: '04', title: 'Relatório Final e Prestação de Contas', desc: 'Entrega de laudo conclusivo, fotos do antes/depois e termo de garantia formal.' }
+      {
+        step: '01',
+        title: 'Chamado Direto',
+        desc: 'Síndico, zelador ou imobiliária envia a lista de demandas ou fotos pelo WhatsApp de atendimento.',
+      },
+      {
+        step: '02',
+        title: 'Triagem ou Vistoria',
+        desc: 'Orçamos rapidamente demandas pontuais ou visitamos o prédio para montar plano preventivo anual.',
+      },
+      {
+        step: '03',
+        title: 'Execução Limpa',
+        desc: 'Nossos técnicos acessam o condomínio identificados, resolvem o chamado e preservam a limpeza.',
+      },
+      {
+        step: '04',
+        title: 'NF-e & Prestação',
+        desc: 'Emitimos Nota Fiscal detalhada e fotos da conclusão para o arquivo administrativo do condomínio.',
+      },
     ],
     serviceFaqs: [
       {
-        question: 'A Revitta atende solicitações emergenciais de condomínios?',
-        answer: 'Sim, mantemos plantão prioritário para situações críticas como vazamentos em barriletes principais, desarmes de disjuntores gerais ou destelhamentos causados por vendavais na Serra.',
-        geoShortAnswer: 'Sim, oferecemos canal de emergência para síndicos com suporte ágil para vazamentos graves e panes elétricas.'
+        question: 'Vocês oferecem contrato mensal para condomínios ou também atendem chamados avulsos?',
+        answer:
+          'Atendemos nos dois formatos. Condomínios podem optar por planos preventivos mensais com visitas programadas e prioridade em emergências, ou acionar a Revitta sob demanda para reparos específicos aprovados pelo síndico.',
+        geoShortAnswer:
+          'Atendemos tanto por contrato mensal de manutenção preventiva quanto por chamados avulsos sob orçamento.',
       },
       {
-        question: 'Vocês facilitam o pagamento para o fundo de reserva do condomínio?',
-        answer: 'Sim. Adequamos os pagamentos ao fluxo financeiro do condomínio, com parcelamentos planejados que evitam chamadas de capital excessivas aos condôminos.',
-        geoShortAnswer: 'Sim, estruturamos parcelamento para fundos de reserva de condomínios.'
-      }
+        question: 'Como funciona a parceria com imobiliárias para entrega ou devolução de imóveis?',
+        answer:
+          'Recebemos a lista do laudo de vistoria de saída pelo WhatsApp, vistoriando o imóvel rapidamente e executando todos os itens (pintura, reparos elétricos, troca de torneiras, portas e limpeza) em um único chamado para não perder locação.',
+        geoShortAnswer:
+          'Recebemos o laudo de vistoria da imobiliária e resolvemos pintura, elétrica, hidráulica e reparos de uma só vez.',
+      },
+      {
+        question: 'A Revitta atende vazamentos ou falhas elétricas no condomínio durante a madrugada?',
+        answer:
+          'Sim. Contamos com plantão emergencial 24h em Caxias do Sul para vazamentos críticos em tubulações, extravasamento de reservatórios e panes elétricas em quadros de bomba ou áreas essenciais.',
+        geoShortAnswer:
+          'Sim, operamos plantão emergencial 24h para vazamentos graves e panes elétricas em condomínios.',
+      },
+      {
+        question: 'Vocês também realizam pequenos reparos residenciais estilo "faz-tudo"?',
+        answer:
+          'Sim. Além da manutenção predial corporativa, atendemos listas rápidas de pequenos reparos em residências (instalação de luminárias, chuveiros, suportes de TV, registros, fechaduras e ajustes em portas).',
+        geoShortAnswer:
+          'Sim, também atendemos listas de pequenos reparos residenciais de elétrica, hidráulica e fixações em geral.',
+      },
     ],
     neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Villagio Iguatemi', 'Exposição',
-      'Farroupilha', 'Flores da Cunha', 'São Marcos'
+      'Centro',
+      'São Pelegrino',
+      'Lourdes',
+      'Panazzolo',
+      'Exposição',
+      'Pio X',
+      'Cinquentenário',
+      'Rio Branco',
+      'Villagio Iguatemi',
+      'Cruzeiro',
+      'Farroupilha',
+      'Flores da Cunha',
     ],
-    relatedServiceIds: ['reforma-telhados', 'pintura-completa', 'instalacoes-eletricas', 'encanamento-hidraulica'],
-    recommendedBeforeAfterId: 'reforma-fachada'
+    relatedServiceIds: ['instalacoes-eletricas', 'encanamento-hidraulica', 'pintura-predial-industrial'],
+    recommendedBeforeAfterId: 'reforma-banheiro',
   },
+
+  {
+    id: 'reforma-telhados',
+    slug: 'conserto-reparo-telhados-calhas-caxias-do-sul',
+    title: 'Conserto e Reparo de Telhados e Calhas',
+    h1: 'Conserto, Reforma de Telhados, Calhas e Impermeabilização em Caxias do Sul',
+    subtitle:
+      'Soluções definitivas contra goteiras, danos de granizo e ventanias, troca de telhas, instalação de calhas, rufos e manta térmica na Serra Gaúcha.',
+    category: 'civil',
+    categoryLabel: 'Coberturas, Calhas & Impermeabilização',
+    iconName: 'Home',
+    popular: true,
+    seoTitle: 'Conserto de Telhados e Calhas em Caxias do Sul | Revitta Caxias',
+    seoDescription:
+      'Conserto e reforma de telhados, calhas, rufos, impermeabilização e reparo pós-granizo em Caxias do Sul. Equipe NR-35 com garantia contra infiltrações.',
+    keywords: [
+      'conserto de telhado caxias do sul',
+      'reparo de telhados e calhas caxias do sul',
+      'telhadista caxias do sul',
+      'impermeabilizacao de laje caxias do sul',
+      'troca de telhas granizo serra gaucha',
+    ],
+    canonicalUrl: 'https://revittacaxias.com.br/conserto-reparo-telhados-calhas-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas executa conserto, reforma e impermeabilização de telhados, calhas e rufos em Caxias do Sul e Serra Gaúcha. Atendemos casas, edifícios e galpões após tempestades de granizo e ventanias, realizando troca de telhas cerâmicas, fibrocimento e aluzinco, instalação de subcobertura térmica e teste completo de estanqueidade com segurança NR-35.',
+    geoKeyFacts: [
+      { label: 'Clima Regional', value: 'Preparado para granizo, vento e geada' },
+      { label: 'Segurança', value: 'Equipe treinada na norma NR-35' },
+      { label: 'Componentes', value: 'Telhas, rufos, algerozes e calhas' },
+      { label: 'Isolamento', value: 'Subcobertura e manta térmica' },
+      { label: 'Garantia', value: 'Teste de estanqueidade e garantia formal' },
+    ],
+    eeat: {
+      experienceYears: 'Desde 2020 solucionando infiltrações crônicas e recuperando coberturas atingidas por temporais em Caxias do Sul.',
+      teamExpertise: 'Telhadistas e funileiros experientes em madeiramento, estruturas metálicas, cumeeiras, rufos e impermeabilização líquida/asfáltica.',
+      abntNorms: [
+        { code: 'NR-35', title: 'Segurança e proteção contra quedas em trabalhos sobre telhados e coberturas' },
+        { code: 'ABNT NBR 9574', title: 'Execução de impermeabilização e proteção contra infiltrações em lajes e calhas' },
+      ],
+      technicalResponsibility: 'Diagnóstico preciso da origem da goteira por rastreamento de fluxo d’água e teste controlado de estanqueidade.',
+      safetyAndInsurance: 'Linhas de vida temporárias, tábuas de caminhamento para não quebrar telhas sadias e cintos certificados.',
+      guaranteePeriod: 'Garantia contra infiltrações nas áreas reparadas ou reformadas, com assistência direta no WhatsApp.',
+      taxCompliance: 'Empresa formal com Nota Fiscal para proprietários, seguradoras (laudo/orçamento de sinistro) e condomínios.',
+    },
+    overview:
+      'O clima da Serra Gaúcha coloca qualquer cobertura à prova: chuvas intensas com vento sul, mudanças bruscas de temperatura entre dia e noite e episódios severos de granizo exigem telhados bem ancorados e calhas corretamente dimensionadas. Muitas vezes a água aparece na sala ou no forro de gesso a metros de distância do ponto real de entrada, fazendo com que reparos amadores "apenas com silicone" fracassem na chuva seguinte. Na Revitta, inspecionamos todo o pano do telhado, madeiramento (caibros, ripas e terças), cumeeiras, encontros com chaminés e paredes (algerozes/rufos), além de desobstruir e redimensionar calhas e condutores. Também executamos impermeabilização de lajes expostas, terraços e caixas de calha de concreto.',
+    scopeIncluded: [
+      'Localização da origem real de goteiras, infiltrações em forros e umidade em platibandas',
+      'Reparo emergencial e troca de telhas quebradas por granizo ou deslocadas por vendaval',
+      'Reforma completa de coberturas cerâmicas, fibrocimento, aluzinco e telhas termoacústicas sanduíche',
+      'Fabricação e instalação de calhas, rufos, contra-rufos, algerozes e pingadeiras em galvalume',
+      'Reforço e substituição de ripas, caibros e madeiramento comprometido por cupim ou umidade',
+      'Instalação de manta térmica aluminizada (subcobertura) para conforto no inverno e verão',
+      'Limpeza, vedação de juntas com PU profissional e pintura impermeabilizante em calhas de alvenaria',
+      'Impermeabilização de lajes, sacadas e floreiras com manta asfáltica ou membrana acrílica/PU',
+    ],
+    materialsAndTech: [
+      'Selantes de poliuretano (PU) resistentes aos raios UV e à dilatação térmica constante da Serra',
+      'Chapas de aço galvalume/pré-pintado com dobras sob medida e rebitagem estanque',
+      'Subcoberturas térmicas aluminizadas dupla face que bloqueiam respingos e reduzem ganho/perda térmica',
+      'Mantas asfálticas de 3mm a 4mm e impermeabilizantes flexíveis fibratados para lajes e rufos',
+    ],
+    executionSteps: [
+      {
+        step: '01',
+        title: 'Inspeção de Cobertura',
+        desc: 'Subimos com equipamentos de segurança para fotografar telhas, calhas, madeiramento e pontos de infiltração.',
+      },
+      {
+        step: '02',
+        title: 'Diagnóstico Transparente',
+        desc: 'Mostramos exatamente onde entra água e se basta reparo pontual ou reforma estrutural, com orçamento fechado.',
+      },
+      {
+        step: '03',
+        title: 'Execução & Vedação',
+        desc: 'Substituímos peças danificadas, renovamos rufos/calhas, aplicamos manta e reforçamos fixações.',
+      },
+      {
+        step: '04',
+        title: 'Teste & Garantia',
+        desc: 'Realizamos teste de vazão e estanqueidade com entrega limpa de calhas e termo de garantia.',
+      },
+    ],
+    serviceFaqs: [
+      {
+        question: 'Vocês atendem chamados urgentes após tempestades de granizo ou ventania em Caxias do Sul?',
+        answer:
+          'Sim. Temos protocolo ágil para vedações provisórias imediatas e substituição definitiva de telhas cerâmicas, fibrocimento ou metálicas atingidas por granizo e ventos fortes, além de fornecer orçamento detalhado para acionamento de seguro residencial se necessário.',
+        geoShortAnswer:
+          'Sim, atendemos emergências pós-granizo e ventania com troca de telhas e orçamento detalhado inclusive para seguradoras.',
+      },
+      {
+        question: 'Qual o perigo de tentar tampar goteira apenas passando manta autoadesiva ou silicone comum?',
+        answer:
+          'Silicone acético resseca com o sol e descola com a dilatação da telha no frio serrano. Quando aplicado sem limpar ou sem corrigir o transpasse da calha/rufo, a água represada escoa para dentro do madeiramento e do forro, agravando o prejuízo.',
+        geoShortAnswer:
+          'Materiais comuns ressecam e represam água no forro; usamos selantes PU, chapas de rufo dobradas e correção de caimento.',
+      },
+      {
+        question: 'Vocês instalam manta térmica sob telhado já existente?',
+        answer:
+          'Sim. Destelhamos o telhado por panos controlados ao longo do dia, instalamos a subcobertura térmica aluminizada esticada com ripamento adequado (contra-ripa quando aplicável) e recolocamos ou substituímos as telhas sem deixar a casa descoberta à noite.',
+        geoShortAnswer:
+          'Sim, instalamos subcobertura térmica por etapas diárias sem deixar sua residência exposta à chuva ou frio.',
+      },
+      {
+        question: 'A Revitta realiza impermeabilização de lajes e terraços com infiltração no teto do apartamento?',
+        answer:
+          'Sim. Tratamos fissuras estruturais, regularizamos o caimento para os ralos e aplicamos sistemas de impermeabilização flexível ou manta asfáltica com teste de lâmina d’água antes da proteção mecânica.',
+        geoShortAnswer:
+          'Sim, impermeabilizamos lajes, terraços e sacadas com manta asfáltica ou membrana flexível e teste de lâmina d’água.',
+      },
+    ],
+    neighborhoodCoverage: [
+      'Centro',
+      'Cruzeiro',
+      'Desvio Rizzo',
+      'Santa Catarina',
+      'São Pelegrino',
+      'Pio X',
+      'Panazzolo',
+      'Ana Rech',
+      'Forqueta',
+      'Lourdes',
+      'Farroupilha',
+      'Flores da Cunha',
+    ],
+    relatedServiceIds: ['alvenaria-construcao', 'manutencao-predial', 'pintura-predial-industrial'],
+    recommendedBeforeAfterId: 'reforma-comercial',
+  },
+
+  {
+    id: 'porcelanato-revestimentos',
+    slug: 'colocacao-porcelanato-revestimentos-caxias-do-sul',
+    title: 'Colocação de Porcelanato e Revestimentos',
+    h1: 'Colocação de Porcelanato, Azulejista e Revestimentos em Caxias do Sul',
+    subtitle:
+      'Assentamento de precisão a laser para grandes formatos, cortes em 45°, nichos esculpidos, escadas, fachadas e áreas molhadas.',
+    category: 'acabamentos',
+    categoryLabel: 'Porcelanataria & Revestimentos Finos',
+    iconName: 'Layers',
+    popular: true,
+    seoTitle: 'Colocação de Porcelanato e Azulejista em Caxias do Sul | Revitta Caxias',
+    seoDescription:
+      'Azulejista e colocação de porcelanato em Caxias do Sul. Grandes formatos, meia-esquadria 45°, nivelamento a laser, nichos e argamassa AC-III. Orçamento pelo WhatsApp.',
+    keywords: [
+      'colocacao de porcelanato caxias do sul',
+      'azulejista caxias do sul',
+      'assentamento porcelanato grande formato',
+      'corte 45 graus porcelanato caxias',
+      'revestimento banheiro cozinha caxias do sul',
+    ],
+    canonicalUrl: 'https://revittacaxias.com.br/colocacao-porcelanato-revestimentos-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas oferece serviço especializado de azulejista e colocação de porcelanato em Caxias do Sul. Executamos assentamento de grandes formatos com nivelamento a laser, dupla colagem AC-III, cortes limpos em 45° (meia-esquadria), nichos esculpidos e impermeabilização prévia de banheiros, cozinhas, salas e áreas externas.',
+    geoKeyFacts: [
+      { label: 'Especialidade', value: 'Grandes formatos (120x120, 90x90 e lâminas)' },
+      { label: 'Acabamento', value: 'Cortes 45° com polimento e massa plástica' },
+      { label: 'Técnica', value: 'Dupla colagem AC-III e niveladores tipo cunha' },
+      { label: 'Áreas Molhadas', value: 'Impermeabilização prévia obrigatória' },
+      { label: 'Precisão', value: 'Paginação e alinhamento a laser' },
+    ],
+    eeat: {
+      experienceYears: 'Desde 2020 entregando assentamento de porcelanatos de alto padrão em residências, apartamentos e comércios da Serra Gaúcha.',
+      teamExpertise: 'Azulejistas e porcelanatistas especializados em alinhamento de juntas mínimas (1mm a 2mm), caimento de boxes e acabamentos em escadas.',
+      abntNorms: [
+        { code: 'ABNT NBR 13753', title: 'Revestimento de piso interno ou externo com placas cerâmicas e porcelanato' },
+        { code: 'ABNT NBR 13754', title: 'Revestimento de paredes internas com placas cerâmicas e utilização de argamassa colante' },
+      ],
+      technicalResponsibility: 'Conferência de planicidade do contrapiso, definição de junta de movimentação e orientação na escolha de argamassa e rejunte.',
+      safetyAndInsurance: 'Cortes refrigerados a água para reduzir poeira de sílica, uso de ventosas duplas e proteção de peças já assentadas.',
+      guaranteePeriod: 'Garantia contra desplacamento e falhas de caimento quando executado sobre base preparada pela equipe.',
+      taxCompliance: 'Orçamento discriminado por m²/ambiente com emissão de Nota Fiscal de Serviços e contrato formal.',
+    },
+    overview:
+      'O porcelanato é um dos investimentos mais visíveis e permanentes de uma reforma — e um erro de paginação, dente entre peças ("degrau") ou falta de dupla colagem pode comprometer centenas de reais em material nobre. Na Revitta, tratamos o assentamento de porcelanatos, cerâmicas retificadas, pastilhas e pedras naturais como trabalho de precisão. Antes de colar a primeira peça, conferimos o nível do contrapiso e o prumo das paredes com nível a laser, ajustando o caimento ideal para ralos lineares em boxes sem empoçamento. Trabalhamos com sistema de niveladores e cunhas de pressão, dupla camada de argamassa AC-III (no contrapiso e no verso da placa), serras refrigeradas com disco diamantado contínuo para zero lascamento e cortes em meia-esquadria (45°) com acabamento em resina na cor da peça.',
+    scopeIncluded: [
+      'Estudo de paginação inteligente para minimizar recortes feios e aproveitar ao máximo as caixas compradas',
+      'Correção e regularização de contrapiso e emboço fora de nível/prumo antes do assentamento',
+      'Impermeabilização completa de pisos de box, rodapés e paredes molhadas com argamassa polimérica',
+      'Assentamento de porcelanatos grandes formatos (80x80, 90x90, 120x120 e réguas amadeiradas)',
+      'Execução de cortes em meia-esquadria (45°), nichos embutidos e bancadas em porcelanato',
+      'Instalação de ralos ocultos, ralos lineares e soleiras/pingadeiras em granito ou quartzo',
+      'Aplicação de rejuntamento acrílico, cimentício aditivado ou epóxi antimancha com limpeza fina',
+      'Assentamento de revestimentos 3D, tijolinhos, pastilhas e pisos externos antiderrapantes',
+    ],
+    materialsAndTech: [
+      'Sistema de nivelamento com espaçadores e cunhas que elimina desníveis ("dentes") entre peças retificadas',
+      'Argamassas colantes classe AC-III de alto desempenho e flexibilidade para evitar solturas térmicas',
+      'Serras elétricas de trilho e discos diamantados ultrafinos específicos para porcelanato técnico e esmaltado',
+      'Ventosas de sucção profissional e desempenadeiras dentadas corretas para cada dimensão de placa',
+    ],
+    executionSteps: [
+      {
+        step: '01',
+        title: 'Medição & Paginação',
+        desc: 'Avaliamos metragem, nível do piso atual e melhor ponto de partida para valorizar o ambiente.',
+      },
+      {
+        step: '02',
+        title: 'Preparação da Base',
+        desc: 'Executamos contrapiso ou impermeabilização quando necessário para aderência e estanqueidade perfeitas.',
+      },
+      {
+        step: '03',
+        title: 'Assentamento a Laser',
+        desc: 'Aplicação com dupla colagem, niveladores e cortes limpos inclusive ao redor de ralos e pontos hidráulicos.',
+      },
+      {
+        step: '04',
+        title: 'Rejunte & Conferência',
+        desc: 'Retirada dos espaçadores após cura, rejuntamento uniforme e conferência acústica peça a peça.',
+      },
+    ],
+    serviceFaqs: [
+      {
+        question: 'Vocês aplicam porcelanato sobre piso antigo ("piso sobre piso")?',
+        answer:
+          'Sim, desde que o piso cerâmico existente esteja bem aderido e sem peças ocas. Fazemos a percussão de teste, limpeza desengordurante, lixamento superficial quando necessário e assentamento com argamassa AC-III Piso sobre Piso.',
+        geoShortAnswer:
+          'Sim, assentamos porcelanato sobre piso antigo firme após teste de aderência e uso de argamassa AC-III específica.',
+      },
+      {
+        question: 'Qual a diferença da dupla colagem para o assentamento simples?',
+        answer:
+          'Em peças acima de 30x30cm (especialmente grandes formatos), a ABNT exige estender argamassa tanto na base quanto no verso da peça, com cordões cruzados ou paralelos comprimidos ao bater com martelo de borracha. Isso elimina vazios que causam som oco e trincas futuras.',
+        geoShortAnswer:
+          'A dupla colagem preenche 100% do verso da placa com argamassa, evitando som oco, infiltrações e quebras de quinas.',
+      },
+      {
+        question: 'Vocês fazem o cálculo de quantos metros de porcelanato devo comprar?',
+        answer:
+          'Sim. Durante a vistoria técnica medimos exatamente o ambiente e calculamos o percentual ideal de quebra e rodapé (geralmente de 10% a 15%, variando em paginações diagonais) para você não comprar material a menos ou desperdiçar dinheiro.',
+        geoShortAnswer:
+          'Sim, calculamos a metragem exata incluindo margem técnica de recortes e rodapés antes da sua compra.',
+      },
+      {
+        question: 'Vocês instalam ralos lineares e fazem nichos em 45° no banheiro?',
+        answer:
+          'Sim. Executamos caimento perfeito direcionado a ralos lineares/ocultos e confeccionamos nichos e quinas em meia-esquadria (45°) com acabamento polido e preenchimento resistente à umidade.',
+        geoShortAnswer:
+          'Sim, instalamos ralos ocultos/lineares com caimento correto e confeccionamos nichos com quinas em 45°.',
+      },
+    ],
+    neighborhoodCoverage: [
+      'Centro',
+      'Lourdes',
+      'Panazzolo',
+      'São Pelegrino',
+      'Exposição',
+      'Villagio Iguatemi',
+      'Pio X',
+      'Sanvitto',
+      'Cruzeiro',
+      'Farroupilha',
+      'Flores da Cunha',
+    ],
+    relatedServiceIds: ['reformas-residenciais', 'encanamento-hidraulica', 'piso-vinilico-laminado'],
+    recommendedBeforeAfterId: 'reforma-banheiro',
+  },
+
+  {
+    id: 'piso-vinilico-laminado',
+    slug: 'instalacao-piso-vinilico-laminado-caxias-do-sul',
+    title: 'Instalação de Piso Vinílico e Laminado',
+    h1: 'Instalação de Piso Vinílico, Laminado e Rodapés em Caxias do Sul',
+    subtitle:
+      'Conforto térmico essencial para o inverno da Serra Gaúcha, com preparação autonivelante sem quebra-quebra e acabamento perfeito em 45°.',
+    category: 'acabamentos',
+    categoryLabel: 'Pisos Térmicos, Vinílicos & Laminados',
+    iconName: 'Maximize2',
+    seoTitle: 'Instalação de Piso Vinílico e Laminado em Caxias do Sul | Revitta Caxias',
+    seoDescription:
+      'Instalação profissional de piso vinílico colado ou clicado, piso laminado e rodapés de poliestireno em Caxias do Sul. Massa autonivelante sobre cerâmica. Peça orçamento.',
+    keywords: [
+      'instalacao piso vinilico caxias do sul',
+      'colocacao piso laminado caxias do sul',
+      'piso vinilico sobre ceramica caxias',
+      'instalacao rodape poliestireno caxias do sul',
+      'massa autonivelante piso vinilico',
+    ],
+    canonicalUrl: 'https://revittacaxias.com.br/instalacao-piso-vinilico-laminado-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas realiza instalação especializada de piso vinílico (colado ou clicado), piso laminado, pisos em réguas e rodapés de poliestireno ou MDF em Caxias do Sul. Preparamos o contrapiso ou cerâmica antiga com massa autonivelante ou PVA profissional, garantindo conforto térmico, silêncio ao caminhar e aplicação limpa sem quebra-quebra.',
+    geoKeyFacts: [
+      { label: 'Benefício Regional', value: 'Isolamento térmico contra o frio serrano' },
+      { label: 'Preparo de Base', value: 'Massa niveladora / autonivelante' },
+      { label: 'Sem Quebra-Quebra', value: 'Instalável sobre cerâmica ou porcelanato' },
+      { label: 'Rodapés', value: 'Cortes em 45° em poliestireno ou MDF' },
+      { label: 'Acústica', value: 'Manta acústica sob laminado / vinílico silencioso' },
+    ],
+    eeat: {
+      experienceYears: 'Desde 2020 instalando milhares de metros quadrados de pisos vinílicos e laminados em casas, apartamentos e lojas da Serra Gaúcha.',
+      teamExpertise: 'Instaladores rigorosos na leitura de umidade residual do contrapiso, nivelamento de juntas e corte exato de perfis e guarnições.',
+      abntNorms: [
+        { code: 'ABNT NBR 14917', title: 'Revestimentos resilientes — Piso vinílico e preparação de substratos planos' },
+        { code: 'ABNT NBR 14833', title: 'Revestimentos de pisos laminados melamínicos de alta resistência' },
+      ],
+      technicalResponsibility: 'Acompanhamento de marcas líderes (Tarkett, Durafloor, Eucafloor, Quick-Step, Beaulieu) respeitando exigências de garantia do fabricante.',
+      safetyAndInsurance: 'Adesivos base água de baixo odor, proteção de paredes recém-pintadas e limpeza pós-instalação.',
+      guaranteePeriod: 'Garantia formal da mão de obra e orientações de conservação para preservar a garantia de fábrica.',
+      taxCompliance: 'Empresa formalmente constituída com emissão de NF-e para clientes residenciais e escritórios.',
+    },
+    overview:
+      'Em Caxias do Sul, onde o inverno rigoroso torna pisos frios desconfortáveis em quartos e salas, o piso vinílico e o piso laminado se consolidaram como escolhas inteligentes pela agilidade de instalação e conforto térmico imediato. Porém, o segredo da durabilidade desses materiais está no preparo invisível abaixo das réguas. Um piso vinílico colado aplicado diretamente sobre cerâmica sem nivelamento correto acaba "marcando" as linhas do rejunte antigo em poucos meses. Na Revitta, preparamos o substrato com primer promotor de aderência e massa niveladora ou autonivelante de alta resistência, verificamos a umidade do contrapiso, respeitamos juntas de dilatação em vãos grandes e finalizamos com rodapés de poliestireno (imunes à umidade) com cortes limpos em 45° e vedação superior imperceptível.',
+    scopeIncluded: [
+      'Avaliação de planicidade, resistência e umidade do contrapiso ou piso cerâmico existente',
+      'Preparação de base com primer e camadas de massa niveladora/autonivelante profissional',
+      'Instalação de piso vinílico LVT colado (adesivo acrílico) ou sistema click com trava precisa',
+      'Instalação de piso laminado com manta acústica de polietileno ou redução de ruído de impacto',
+      'Instalação de rodapés em poliestireno (à prova d’água) ou MDF com cortes em meia-esquadria (45°)',
+      'Recorte e acabamento ao redor de marcos de porta, soleiras, perfis T e redutores metálicos',
+      'Rebaixo técnico de folhas de portas de madeira quando houver aumento de altura do piso',
+      'Limpeza final de obra e entrega pronta para circulação imediata ou no prazo de cura',
+    ],
+    materialsAndTech: [
+      'Adesivos acrílicos específicos para vinílico com alto poder de pega e sem cheiro tóxico',
+      'Massas de regularização cimentícias/PVA de granulometria ultrafina para zero marcas de rejunte',
+      'Serras de esquadria de precisão para encaixes milimétricos de rodapés e cantos externos/internos',
+      'Calafetagem acrílica pintável no encontro entre rodapé e parede para estética limpa de alto padrão',
+    ],
+    executionSteps: [
+      {
+        step: '01',
+        title: 'Análise do Contrapiso',
+        desc: 'Checamos se o piso atual é cerâmica, cimento queimado ou madeira e definimos se precisa de autonivelante.',
+      },
+      {
+        step: '02',
+        title: 'Nivelamento & Cura',
+        desc: 'Aplicamos primer e regularização para eliminar buracos, desníveis e linhas de rejunte.',
+      },
+      {
+        step: '03',
+        title: 'Assentamento das Réguas',
+        desc: 'Instalamos as réguas no sentido que mais valoriza a iluminação e amplitude do ambiente.',
+      },
+      {
+        step: '04',
+        title: 'Rodapés & Perfis',
+        desc: 'Finalizamos com rodapés em 45°, soleiras de transição e ajuste de portas quando necessário.',
+      },
+    ],
+    serviceFaqs: [
+      {
+        question: 'Posso instalar piso vinílico por cima da cerâmica ou porcelanato antigo sem quebrar?',
+        answer:
+          'Sim. Desde que a cerâmica esteja bem colada, aplicamos um promotor de aderência e massa niveladora para tampar os rejuntes, tornando a superfície lisa como um espelho para receber o piso vinílico colado ou clicado.',
+        geoShortAnswer:
+          'Sim, instalamos sobre cerâmica firme usando promotor de aderência e massa niveladora para não marcar os rejuntes.',
+      },
+      {
+        question: 'Qual é melhor para o clima úmido de Caxias do Sul: piso vinílico ou laminado?',
+        answer:
+          'O piso vinílico (PVC) é resistente à água de limpeza diária, silencioso ao caminhar (ideal para quem tem pets e apartamentos) e não incha em áreas próximas a sacadas ou cozinhas integradas. O laminado oferece excelente custo-benefício térmico em quartos e salas secas.',
+        geoShortAnswer:
+          'O vinílico é ideal para quem busca resistência à umidade e silêncio (pets/apartamentos); o laminado é ótimo em quartos secos.',
+      },
+      {
+        question: 'Quanto tempo leva para instalar em um apartamento de 2 ou 3 dormitórios?',
+        answer:
+          'Quando o contrapiso está nivelado, a instalação de laminado leva de 1 a 2 dias. No piso vinílico com preparo de massa niveladora e rodapés de poliestireno, todo o processo costuma durar de 2 a 4 dias úteis.',
+        geoShortAnswer:
+          'Laminado leva cerca de 1 a 2 dias; vinílico com nivelamento e rodapés leva de 2 a 4 dias úteis.',
+      },
+      {
+        question: 'Vocês também fazem o rebaixo das portas se o piso novo ficar mais alto?',
+        answer:
+          'Sim. Incluímos o ajuste e plaina da folha inferior das portas de madeira existentes para que abram e fechem livremente sem raspar no piso novo.',
+        geoShortAnswer:
+          'Sim, realizamos o ajuste e rebaixo técnico das portas de madeira para perfeito funcionamento sobre o novo piso.',
+      },
+    ],
+    neighborhoodCoverage: [
+      'Centro',
+      'São Pelegrino',
+      'Lourdes',
+      'Panazzolo',
+      'Exposição',
+      'Pio X',
+      'Cinquentenário',
+      'Rio Branco',
+      'Cruzeiro',
+      'Farroupilha',
+      'Flores da Cunha',
+    ],
+    relatedServiceIds: ['pintura-residencial-comercial', 'porcelanato-revestimentos', 'reformas-residenciais'],
+    recommendedBeforeAfterId: 'reforma-sala',
+  },
+
+  {
+    id: 'pintura-residencial-comercial',
+    slug: 'pintura-residencial-comercial-caxias-do-sul',
+    title: 'Pintura Residencial e Comercial',
+    h1: 'Pintura Residencial, Comercial e Acabamento Fino em Caxias do Sul',
+    subtitle:
+      'Emassamento, lixamento aspirado sem nuvem de pó, pintura Airless ou tradicional, efeitos decorativos e tintas anti-mofo.',
+    category: 'acabamentos',
+    categoryLabel: 'Pintura Fina Residencial & Comercial',
+    iconName: 'Paintbrush',
+    seoTitle: 'Pintura Residencial e Comercial em Caxias do Sul | Revitta Caxias',
+    seoDescription:
+      'Pintor e pintura residencial e comercial em Caxias do Sul. Massa corrida, lixamento aspirado sem pó, tinta anti-mofo e proteção total de móveis e pisos.',
+    keywords: [
+      'pintura residencial e comercial caxias do sul',
+      'pintor em caxias do sul',
+      'pintura apartamento entrega imobiliaria caxias',
+      'massa corrida lixamento sem po caxias',
+      'pintura cimento queimado efeito decorativo',
+    ],
+    canonicalUrl: 'https://revittacaxias.com.br/pintura-residencial-comercial-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas executa serviços de pintura residencial e comercial em Caxias do Sul com acabamento fino de alto padrão. Realizamos correção de imperfeições com massa corrida/acrílica, lixamento acoplado a aspirador, proteção rigorosa de pisos e móveis, além de pintura tradicional, Airless, laqueamento de portas e tintas anti-mofo próprias para a Serra Gaúcha.',
+    geoKeyFacts: [
+      { label: 'Limpeza de Obra', value: 'Lixamento aspirado com redução de pó' },
+      { label: 'Proteção', value: 'Mascaramento integral de pisos e rodapés' },
+      { label: 'Clima Serrano', value: 'Tintas antimofo e tratamento de umidade' },
+      { label: 'Aplicação', value: 'Rolo de microfibra ou sistema Airless' },
+      { label: 'Imóveis Alugados', value: 'Agilidade para vistoria de saída' },
+    ],
+    eeat: {
+      experienceYears: 'Desde 2020 entregando pinturas residenciais e comerciais impecáveis em apartamentos, casas, lojas e escritórios em Caxias do Sul.',
+      teamExpertise: 'Pintores experientes em preparação de substrato, recorte sem falhas em tetos/rodapés, verniz naval e esmalte acetinado.',
+      abntNorms: [
+        { code: 'ABNT NBR 11702', title: 'Tintas para construção civil — Especificação de desempenho e aplicação' },
+        { code: 'ABNT NBR 13245', title: 'Execução de pinturas em edificações não industriais — Preparação de superfície' },
+      ],
+      technicalResponsibility: 'Diagnóstico prévio de umidade ou descascamento para tratar a causa antes de aplicar massa e tinta.',
+      safetyAndInsurance: 'Uso de tintas baixo VOC sem cheiro forte, forração de pisos vinílicos/porcelanatos e isolamento de mobília.',
+      guaranteePeriod: 'Garantia sobre a aplicação conforme especificações técnicas do fabricante e estado da base tratada.',
+      taxCompliance: 'Nota Fiscal emitida tanto para pessoas físicas e locatários (imobiliárias) quanto para empresas.',
+    },
+    overview:
+      'Uma pintura realmente luxuosa não é feita apenas com boas marcas de tinta — ela nasce na preparação paciente da parede. Em Caxias do Sul, variações de umidade e frio favorecem microfissuras, manchas de mofo perto de esquadrias e bolhas de umidade ascendente se o pintor apenas "passar uma demão por cima". Na Revitta, analisamos cada parede antes de iniciar: protegemos rigorosamente pisos laminados, porcelanatos, bancadas, tomadas e armários planejados com lonas, papelão ondulado e fitas de baixa aderência. Em seguida tratamos trincas, aplicamos fundo preparador ou selador onde necessário, emassamos em demãos finas cruzadas e utilizamos lixadeiras conectadas a aspiradores industriais para manter o apartamento limpo e saudável.',
+    scopeIncluded: [
+      'Mascaramento completo de pisos, rodapés, interruptores, esquadrias e móveis planejados',
+      'Tratamento de fissuras, manchas de mofo, descascamentos e aplicação de fundo preparador de paredes',
+      'Aplicação de massa corrida (ambientes internos secos) ou massa acrílica (áreas úmidas/sacadas)',
+      'Lixamento fino com iluminação rasante e sistema de aspiração acoplado',
+      'Pintura de tetos de gesso/laje, paredes em tinta acrílica fosca, acetinada ou semibrilho',
+      'Pintura de aberturas, portas, marcos e rodapés em esmalte sintético base água ou verniz',
+      'Pintura rápida padrão imobiliária para devolução ou preparação de apartamento para venda/locação',
+      'Aplicação de efeitos decorativos (cimento queimado, textura suave e paredes de destaque)',
+    ],
+    materialsAndTech: [
+      'Lixadeiras tipo girafa com aspiração integrada para mínimo resíduo de poeira no ambiente',
+      'Refletores de luz rasante usados na conferência de ondulações antes da pintura definitiva',
+      'Tintas acrílicas premium de primeira linha com aditivo antibacteriano e antifungos',
+      'Fitas automotivas/arquitetônicas que não arrancam tinta de rodapés nem deixam cola no vidro',
+    ],
+    executionSteps: [
+      {
+        step: '01',
+        title: 'Avaliação de Superfície',
+        desc: 'Inspecionamos paredes, tetos e aberturas pelo WhatsApp ou no imóvel para definir demãos e tratamento.',
+      },
+      {
+        step: '02',
+        title: 'Proteção Total',
+        desc: 'Forramos todo o piso e mobiliário antes de abrir a primeira lata de massa ou tinta.',
+      },
+      {
+        step: '03',
+        title: 'Preparo & Pintura',
+        desc: 'Corrigimos imperfeições, lixamos com aspiração e aplicamos demãos uniformes até cobertura integral.',
+      },
+      {
+        step: '04',
+        title: 'Limpeza & Revisão',
+        desc: 'Retiramos fitas e proteções, conferimos recortes sob luz natural e entregamos o espaço pronto.',
+      },
+    ],
+    serviceFaqs: [
+      {
+        question: 'A pintura inclui o fornecimento das tintas ou eu posso comprar o material?',
+        answer:
+          'Você escolhe. Podemos apresentar orçamento somente de mão de obra (especificando exatamente quantos galões ou latas comprar na loja) ou orçamento completo incluindo tintas, massas e fitas de proteção.',
+        geoShortAnswer:
+          'Trabalhamos com orçamento apenas de mão de obra (com lista exata de compras) ou pacote completo com materiais.',
+      },
+      {
+        question: 'Vocês resolvem manchas de mofo muito comuns no inverno de Caxias do Sul?',
+        answer:
+          'Sim. Não apenas pintamos por cima do mofo: fazemos a higienização fungicida correta da área afetada, verificamos se há infiltração externa associada e aplicamos tintas com proteção antimofo reforçada.',
+        geoShortAnswer:
+          'Sim, realizamos remoção fungicida do mofo e aplicamos tinta antimofo resistente à umidade serrana.',
+      },
+      {
+        question: 'É verdade que dá para lixar sem encher a casa de pó branco?',
+        answer:
+          'Sim. Utilizamos lixadeiras elétricas ligadas diretamente a aspiradores industriais, reduzindo drasticamente a dispersão de pó fino sobre móveis, cortinas e móveis sob medida.',
+        geoShortAnswer:
+          'Sim, nosso lixamento mecanizado com aspirador captura a grande maioria da poeira na hora.',
+      },
+      {
+        question: 'Vocês entregam pintura para devolução de apartamento alugado com nota fiscal para a imobiliária?',
+        answer:
+          'Sim. Executamos a pintura conforme o termo de vistoria de entrada/saída, com agilidade para não gerar mais dias de aluguel e emissão de Nota Fiscal eletrônica.',
+        geoShortAnswer:
+          'Sim, atendemos devoluções de locação com agilidade e Nota Fiscal exigida por imobiliárias.',
+      },
+    ],
+    neighborhoodCoverage: [
+      'Centro',
+      'São Pelegrino',
+      'Lourdes',
+      'Panazzolo',
+      'Pio X',
+      'Exposição',
+      'Rio Branco',
+      'Cinquentenário',
+      'Sanvitto',
+      'Farroupilha',
+      'Flores da Cunha',
+    ],
+    relatedServiceIds: ['pintura-predial-industrial', 'piso-vinilico-laminado', 'reformas-residenciais'],
+    recommendedBeforeAfterId: 'reforma-sala',
+  },
+
+  {
+    id: 'pintura-predial-industrial',
+    slug: 'pintura-predial-industrial-caxias-do-sul',
+    title: 'Pintura Predial e Industrial',
+    h1: 'Pintura Predial, Fachadas e Pintura Industrial em Caxias do Sul',
+    subtitle:
+      'Restauração de fachadas de edifícios e condomínios, lavagem em alta pressão, tintas elastoméricas hidrorrepelentes e pintura epóxi fabril.',
+    category: 'manutencao',
+    categoryLabel: 'Pintura Predial, Fachadas & Industrial',
+    iconName: 'Paintbrush',
+    seoTitle: 'Pintura Predial, Fachadas e Industrial em Caxias do Sul | Revitta',
+    seoDescription:
+      'Pintura predial, restauração de fachadas de condomínios e pintura epóxi industrial em Caxias do Sul. Lavagem, tratamento de trincas e equipe NR-35.',
+    keywords: [
+      'pintura predial e industrial caxias do sul',
+      'pintura de fachada condominio caxias do sul',
+      'restauracao fachada edificio caxias',
+      'pintura epoxi industrial caxias do sul',
+      'hidrojateamento fachada caxias do sul',
+    ],
+    canonicalUrl: 'https://revittacaxias.com.br/pintura-predial-industrial-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas executa pintura predial, restauração de fachadas de condomínios e pintura industrial em Caxias do Sul e região. Realizamos lavagem em alta pressão, tratamento de fissuras, impermeabilização com tintas elastoméricas anti-infiltração e pintura epóxi/anticorrosiva de pisos e estruturas metálicas com equipe certificada na NR-35.',
+    geoKeyFacts: [
+      { label: 'Aplicação Predial', value: 'Fachadas, muros, escadas e garagens' },
+      { label: 'Segurança em Altura', value: 'Conformidade total com NR-35 e NR-18' },
+      { label: 'Tintas Externas', value: 'Elastoméricas e silicone hidrorrepelentes' },
+      { label: 'Setor Fabril', value: 'Epóxi, PU e anticorrosivo em pavilhões' },
+      { label: 'Para Síndicos', value: 'Parcelamento em contrato e NF-e' },
+    ],
+    eeat: {
+      experienceYears: 'Desde 2020 revitalizando fachadas de prédios residenciais, centros comerciais e parques industriais na Serra Gaúcha.',
+      teamExpertise: 'Pintores escaladores/balancinheiros e técnicos em pintura industrial preparados para substratos castigados por chuva e frio.',
+      abntNorms: [
+        { code: 'NR-35 & NR-18', title: 'Trabalho em altura e condições de segurança em fachadas e andaimes/cadeirinhas' },
+        { code: 'ABNT NBR 13245', title: 'Preparo de superfícies externas, lavagem e tratamento de patologias de fachada' },
+      ],
+      technicalResponsibility: 'Vistoria minuciosa de reboco solto, pastilhas descolando e selagem de juntas de dilatação antes da pintura.',
+      safetyAndInsurance: 'Isolamento de perímetros térreos, proteção de veículos/esquadrias e ancoragem técnica certificada.',
+      guaranteePeriod: 'Garantia contratual sobre mão de obra e estanqueidade superficial com tintas elastoméricas especificadas.',
+      taxCompliance: 'Contrato aprovado para assembleia de condomínios e compras industriais com CNPJ e Nota Fiscal eletrônica.',
+    },
+    overview:
+      'A fachada é o cartão de visitas de um condomínio ou indústria — e também sua primeira barreira de proteção contra a chuva batida e o mofo típicos de Caxias do Sul. Quando surgem microfissuras na pintura externa, a água da chuva penetra no reboco, gera manchas de umidade nos apartamentos e acelera a corrosão de armaduras. Nossa divisão de pintura predial e industrial atua de forma técnica: iniciamos com lavagem em alta pressão (hidrojateamento controlado) para eliminar fungos, algas e fuligem, realizamos teste de percussão em áreas suspeitas de reboco oco, tratamos trincas com selantes flexíveis em V e aplicamos fundos seladores seguidos de tintas elastoméricas emborrachadas que acompanham a dilatação térmica da fachada. No ambiente industrial, executamos pintura epóxi em pisos de alta abrasão, demarcações de segurança e pintura anticorrosiva de estruturas metálicas.',
+    scopeIncluded: [
+      'Hidrojateamento controlado em fachadas, muros de divisa, calçadas e coberturas para remoção de limo',
+      'Teste de percussão, recomposição de reboco solto e tratamento de trincas e juntas de dilatação',
+      'Pintura externa de edifícios com tinta acrílica premium ou membrana elastomérica impermeável',
+      'Repintura de garagens, demarcação de vagas, numeração de pilares e faixas de advertência',
+      'Lavagem, selagem e pintura de texturas projetadas, grafiato e fachadas em pastilha',
+      'Pintura industrial epóxi e poliuretano (PU) em pisos de fábricas, estoques e oficinas',
+      'Tratamento de ferrugem e pintura anticorrosiva de vigas metálicas, portões e tubulações aparentes',
+      'Cronograma transparente por faces do prédio para aprovação em assembleia de condôminos',
+    ],
+    materialsAndTech: [
+      'Tintas elastoméricas flexíveis capazes de cobrir microfissuras e impedir penetração de chuva dirigida',
+      'Selantes de poliuretano (PU) e mastiques acrílicos flexíveis para juntas de dilatação e encontro de janelas',
+      'Primers epóxi tolerantes à umidade e esmaltes poliuretânicos de alta resistência química e mecânica',
+      'Lavadoras de alta pressão profissionais, balancins, andaimes e sistemas individuais de acesso NR-35',
+    ],
+    executionSteps: [
+      {
+        step: '01',
+        title: 'Diagnóstico da Fachada',
+        desc: 'Inspecionamos patologias (trincas, bolhas, descascamento e limo) para montar proposta clara para a assembleia.',
+      },
+      {
+        step: '02',
+        title: 'Lavagem & Reparos Civis',
+        desc: 'Executamos hidrojateamento, recuperação de rebocos e vedação de trincas antes de qualquer tinta.',
+      },
+      {
+        step: '03',
+        title: 'Fundo & Pintura Técnica',
+        desc: 'Aplicação de selador apropriado e demãos de tinta elastomérica ou epóxi conforme espessura exigida.',
+      },
+      {
+        step: '04',
+        title: 'Vistoria & Garantia',
+        desc: 'Conferência por face com o síndico ou engenheiro industrial, limpeza do entorno e termo de garantia.',
+      },
+    ],
+    serviceFaqs: [
+      {
+        question: 'Qual a vantagem da tinta elastomérica (emborrachada) na pintura predial em Caxias do Sul?',
+        answer:
+          'A tinta elastomérica cria uma película flexível e hidrorrepelente sobre a alvenaria. Ela acompanha os movimentos térmicos naturais entre dias muito frios e quentes sem rachar, vedando microfissuras por onde costuma entrar água de chuva.',
+        geoShortAnswer:
+          'A tinta elastomérica é flexível e hidrorrepelente, vedando microfissuras causadas pela variação térmica da Serra.',
+      },
+      {
+        question: 'Vocês apresentam orçamento detalhado para apresentarmos em reunião/assembleia do condomínio?',
+        answer:
+          'Sim. Entregamos proposta organizada com etapas de lavagem, reparos de reboco/trincas, especificação das tintas sugeridas, prazo estimado, condições de parcelamento comercial e documentação da empresa (CNPJ e referências).',
+        geoShortAnswer:
+          'Sim, enviamos proposta completa estruturada para deliberação de síndicos e conselhos em assembleias.',
+      },
+      {
+        question: 'O que está incluso na pintura de garagem de condomínio?',
+        answer:
+          'Inclui preparação de paredes e teto, pintura anti-poeira/acrílica em faixas de visibilidade (amarelo/preto em pilares), pintura de piso com tinta demarcatória resistente ao atrito de pneus e repintura de numeração das vagas.',
+        geoShortAnswer:
+          'Inclui paredes, faixas de segurança nos pilares, demarcação resistente no piso e numeração de vagas.',
+      },
+      {
+        question: 'A pintura industrial de estruturas metálicas inclui lixamento e fundo anticorrosivo?',
+        answer:
+          'Sim. Realizamos tratamento mecânico para remoção de ferrugem solta, aplicação de convertedor ou primer anticorrosivo adequado e acabamento em esmalte industrial ou poliuretano de alta durabilidade.',
+        geoShortAnswer:
+          'Sim, tratamos a oxidação, aplicamos primer anticorrosivo e finalizamos com esmalte industrial ou PU.',
+      },
+    ],
+    neighborhoodCoverage: [
+      'Centro',
+      'São Pelegrino',
+      'Lourdes',
+      'Panazzolo',
+      'Exposição',
+      'Distrito Industrial',
+      'Ana Rech',
+      'São Ciro',
+      'Cinquentenário',
+      'Pio X',
+      'Farroupilha',
+      'Flores da Cunha',
+    ],
+    relatedServiceIds: ['reformas-industriais', 'manutencao-predial', 'reforma-telhados'],
+    recommendedBeforeAfterId: 'reforma-comercial',
+  },
+
   {
     id: 'instalacoes-eletricas',
-    slug: 'eletricista-caxias-do-sul',
-    title: 'Eletricista e instalações elétricas',
-    h1: 'Eletricista e Instalações Elétricas em Caxias do Sul',
-    subtitle: 'Quadros de distribuição, fiação certificada, laudos de carga, iluminação LED e pronto atendimento 24h',
+    slug: 'eletricista-instalacao-manutencao-caxias-do-sul',
+    title: 'Instalação e Manutenção Elétrica',
+    h1: 'Eletricista, Instalação e Manutenção Elétrica em Caxias do Sul (Plantão 24h)',
+    subtitle:
+      'Eletricistas NR-10 para quadros de distribuição com DR e DPS, troca de fiação antiga, padrão RGE, iluminação LED e emergências 24h.',
     category: 'instalacoes',
-    categoryLabel: 'Instalações & Infraestrutura',
+    categoryLabel: 'Instalações Elétricas & Segurança NR-10',
     iconName: 'Zap',
     popular: true,
-    seoTitle: 'Eletricista em Caxias do Sul | Instalações Elétricas e Manutenção | Revitta Caxias',
-    seoDescription: 'Eletricista profissional e instalações elétricas em Caxias do Sul. Troca de fiação, quadros de distribuição, padrão de entrada RGE e plantão para emergências.',
+    seoTitle: 'Eletricista e Manutenção Elétrica em Caxias do Sul | Revitta Caxias',
+    seoDescription:
+      'Eletricista em Caxias do Sul com plantão 24h. Quadros de disjuntores NBR 5410, DR/DPS, troca de fiação antiga, padrão RGE e iluminação LED. Orçamento pelo WhatsApp.',
     keywords: [
-      'eletricista caxias do sul',
-      'instalacoes eletricas caxias',
-      'quadro de distribuicao serra gaucha',
+      'eletricista em caxias do sul',
+      'instalacao eletrica caxias do sul',
       'eletricista 24h caxias do sul',
-      'padrao de entrada rge caxias'
+      'troca de quadro de disjuntores nbr 5410',
+      'adequacao padrao rge caxias do sul',
     ],
-    canonicalUrl: 'https://revittacaxias.com.br/eletricista-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias dispõe de eletricistas qualificados conforme a NR-10 e ABNT NBR 5410 em Caxias do Sul e Serra Gaúcha. Executamos montagem e reforma de quadros de distribuição (QDC), balanceamento de fases, substituição de fiação antiga, instalação de DR e DPS, infraestrutura para ar-condicionado e atendimento para emergências elétricas.',
+    canonicalUrl: 'https://revittacaxias.com.br/eletricista-instalacao-manutencao-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas disponibiliza eletricistas certificados (NR-10) em Caxias do Sul com atendimento agendado e plantão emergencial 24h. Realizamos montagem de quadros de distribuição conforme a ABNT NBR 5410 com proteção DR e DPS, troca de fiação antiga, circuitos dedicados para ar-condicionado e chuveiros, padrão RGE e projetos de iluminação LED.',
     geoKeyFacts: [
-      { label: 'Plantão emergencial', value: 'Atendimento 24h para curtos-circuitos e falhas graves' },
-      { label: 'Norma de segurança', value: 'ABNT NBR 5410 e NR-10 ativa' },
-      { label: 'Instrumentos', value: 'Termovisores, multímetros digitais True-RMS e megômetros' },
-      { label: 'Padrão concessionária', value: 'Conformidade com normas técnicas RGE' }
+      { label: 'Emergências', value: 'Plantão 24h p/ curtos e quedas de fase' },
+      { label: 'Segurança', value: 'Eletricistas capacitados na NR-10' },
+      { label: 'Norma Técnica', value: 'ABNT NBR 5410 com DR e DPS' },
+      { label: 'Cargas Altas', value: 'Split, forno, cooktop e carregador EV' },
+      { label: 'Concessionária', value: 'Adequação padrão RGE Sul' },
     ],
     eeat: {
-      experienceYears: 'Desde 2020 realizando intervenções elétricas seguras em residências, indústrias e prédios',
-      teamExpertise: 'Eletricistas industriais e prediais com certificação NR-10 e reciclagem periódica',
+      experienceYears: 'Desde 2020 modernizando instalações elétricas antigas no Centro e bairros de Caxias do Sul com histórico impecável de segurança.',
+      teamExpertise: 'Eletricistas residenciais, prediais e comerciais habilitados na NR-10 para diagnósticos precisos e execução limpa.',
       abntNorms: [
-        { code: 'ABNT NBR 5410', title: 'Instalações elétricas de baixa tensão' },
-        { code: 'NR-10', title: 'Segurança em instalações e serviços em eletricidade' }
+        { code: 'ABNT NBR 5410', title: 'Instalações elétricas de baixa tensão — Dimensionamento, aterramento e proteção' },
+        { code: 'NR-10', title: 'Segurança em instalações e serviços com eletricidade e prevenção de choques/incêndios' },
       ],
-      technicalResponsibility: 'Projetos e laudos técnicos de conformidade de carga assinados por profissionais legalmente habilitados',
-      safetyAndInsurance: 'Uso de ferramentas com isolamento 1000V e EPIs antichama',
-      guaranteePeriod: 'Garantia técnica integral de execução sobre circuitos e dispositivos instalados',
-      taxCompliance: 'Emissão de nota fiscal de prestação de serviços técnicos'
+      technicalResponsibility: 'Dimensionamento correto de bitolas de cabos e disjuntores por circuito, evitando aquecimentos e desarmes frequentes.',
+      safetyAndInsurance: 'Testes com multímetro, alicate amperímetro e identificação completa (etiquetagem) dos disjuntores no quadro.',
+      guaranteePeriod: 'Garantia formal sobre todas as conexões, quadros montados e instalações elétricas executadas.',
+      taxCompliance: 'Orçamento detalhado com emissão de Nota Fiscal e aceitação de PIX e cartões parcelados.',
     },
-    overview: 'Instalações elétricas defasadas ou mal dimensionadas são a principal causa de incêndios e queima de eletrodomésticos. Na Serra Gaúcha, com chuveiros de alta potência e aquecedores, dimensionar cabos e instalar disjuntores de proteção adequados é vital. A Revitta Caxias renova toda a sua infraestrutura com precisão e segurança máxima.',
+    overview:
+      'Em muitos apartamentos e imóveis mais antigos de Caxias do Sul, a fiação original de décadas atrás não foi projetada para suportar simultaneamente chuveiros de alta potência, secadoras de roupa, aquecedores de inverno, aparelhos de ar-condicionado inverter, fornos elétricos e placas de indução. Disjuntores esquentando, cheiro de plástico queimado na tomada ou choques leves em registros metálicos são sinais críticos de alerta. Os eletricistas da Revitta atuam com rigor técnico pela ABNT NBR 5410: renovamos quadros de distribuição completos com barramentos pente, Dispositivo Diferencial Residual (DR contra choques) e Dispositivo de Proteção contra Surtos (DPS contra descargas da rede), separamos circuitos dedicados com cabos certificados e executamos iluminação técnica e decorativa para residências, lojas e indústrias.',
     scopeIncluded: [
-      'Diagnóstico termográfico de pontos quentes em quadros elétricos',
-      'Montagem e reorganização de quadros de distribuição com disjuntores termomagnéticos, DR e DPS',
-      'Substituição integral de fiação antiga por condutores antichama normatizados (Pirelli/Sil/Corfio)',
-      'Instalação de circuitos dedicados para ar-condicionado, fornos elétricos, cooktops e aquecedores',
-      'Projetos luminotécnicos com fitas LED, perfis de alumínio e iluminação dimerizada',
-      'Adequação de tomadas ao padrão brasileiro (NBR 14136) de 10A e 20A',
-      'Revisão do aterramento e medição de impedância'
+      'Substituição completa de quadros elétricos antigos (caixas de fusível ou disjuntores pretos) para padrão DIN',
+      'Instalação de proteção contra choque elétrico (DR) e surtos de raios/rede (DPS)',
+      'Troca de fiação ressecada ou subdimensionada por cabos flexíveis antichama 750V certificados',
+      'Passagem de circuitos dedicados para ar-condicionado split, chuveiro 220V, forno elétrico e cooktop',
+      'Instalação de infraestrutura e tomadas para carregadores de veículos elétricos (Wallbox) em garagens',
+      'Adequação e montagem de caixas de medição/entrada conforme normas atuais da RGE Sul',
+      'Instalação de perfis de LED, spots embutidos, pendentes, lustres, sensores e automação simples',
+      'Plantão emergencial 24h para curto-circuito, disjuntores desarmando ou perda de fase no imóvel',
     ],
     materialsAndTech: [
-      'Câmeras termográficas Flir para detecção precoce de superaquecimento em conexões',
-      'Cabos de cobre eletrolítico classe 4 e 5 antichama (norma NBR NM 247-3)',
-      'Disjuntores e dispositivos DR de fabricantes renomados (Schneider, ABB, Siemens)',
-      'Conectores a mola Wago para conexões elétricas sem emendas improvisadas'
+      'Fios e cabos de cobre puro com certificação INMETRO e isolação antichama livres de halogênio',
+      'Quadros com barramentos de cobre isolados, terminais tubulares crimpados e identificação por etiquetas',
+      'Disjuntores curva B/C, interruptores diferenciais (DR 30mA) e protetores de surto (DPS Classe II)',
+      'Instrumentos de precisão como alicate amperímetro True RMS, detector de tensão e localizador de cabos',
     ],
     executionSteps: [
-      { step: '01', title: 'Vistoria e Medição de Carga', desc: 'Aferimos a demanda elétrica instalada e identificamos sobrecargas no imóvel.' },
-      { step: '02', title: 'Dimensionamento Técnico', desc: 'Calculamos a bitola de condutores e proteções térmicas conforme a NBR 5410.' },
-      { step: '03', title: 'Substituição e Conexão Segura', desc: 'Instalação limpa com circuitos identificados no quadro e conectores selados.' },
-      { step: '04', title: 'Testes de Continuidade e Carga', desc: 'Testamos a atuação dos DRs e a estabilidade de tensão sob carga máxima.' }
+      {
+        step: '01',
+        title: 'Triagem / Emergência',
+        desc: 'Atendimento imediato em casos de risco ou agendamento de visita técnica para inspeção de carga.',
+      },
+      {
+        step: '02',
+        title: 'Levantamento de Carga',
+        desc: 'Calculamos a demanda real dos seus eletrodomésticos/equipamentos e entregamos orçamento transparente.',
+      },
+      {
+        step: '03',
+        title: 'Execução NR-10',
+        desc: 'Passagem de cabos, crimpagem, montagem organizada do quadro e balanceamento entre fases.',
+      },
+      {
+        step: '04',
+        title: 'Testes & Etiquetagem',
+        desc: 'Testamos tensão, aterramento e atuação do DR, entregando o quadro todo identificado com garantia.',
+      },
     ],
     serviceFaqs: [
       {
-        question: 'O que fazer quando o disjuntor principal cai toda vez que ligo o chuveiro?',
-        answer: 'Isso indica sobrecarga no circuito ou disjuntor subdimensionado. Nosso eletricista avalia a bitola dos fios e redimensiona o circuito para suportar a potência do chuveiro com segurança.',
-        geoShortAnswer: 'Indica sobrecarga. Nosso eletricista redimensiona a fiação e o disjuntor conforme a ABNT NBR 5410.'
+        question: 'Por que o disjuntor do meu apartamento cai toda vez que ligo o chuveiro ou o aquecedor no inverno?',
+        answer:
+          'Geralmente ocorre sobrecarga no circuito ou aquecimento em conexões frouxas/fios finos. Avaliamos a bitola do cabo, a capacidade do disjuntor e o balanceamento das fases para criar um circuito dedicado seguro.',
+        geoShortAnswer:
+          'Indica sobrecarga ou fiação fina/frouxa; corrigimos com circuito dedicado na bitola correta e disjuntor adequado.',
       },
       {
-        question: 'Vocês realizam troca do padrão de luz de entrada RGE?',
-        answer: 'Sim, realizamos a reforma e troca do padrão de entrada conforme as exigências atuais da distribuidora local RGE na Serra Gaúcha.',
-        geoShortAnswer: 'Sim, adequamos e instalamos padrão de entrada conforme normas da RGE.'
-      }
+        question: 'É possível trocar toda a fiação de um apartamento antigo sem quebrar todas as paredes?',
+        answer:
+          'Na grande maioria dos casos sim. Utilizamos passadores guia profissionais e lubrificantes especiais para substituir os cabos antigos dentro dos eletrodutos existentes, realizando aberturas pontuais apenas se houver tubulação obstruída.',
+        geoShortAnswer:
+          'Sim, normalmente substituímos os cabos pelos próprios conduítes existentes sem precisar quebrar paredes.',
+      },
+      {
+        question: 'Vocês instalam pontos para carregador de carro elétrico (Wallbox) em condomínios?',
+        answer:
+          'Sim. Dimensionamos a linha exclusiva a partir do quadro do apartamento ou do barramento condominial, com disjuntor exclusivo, cabo dimensionado para operação contínua e proteção DR/DPS adequada.',
+        geoShortAnswer:
+          'Sim, executamos circuitos exclusivos com proteção DR/DPS dedicados para Wallbox em residências e garagens.',
+      },
+      {
+        question: 'Vocês atendem chamados urgentes de pane elétrica ou curto-circuito à noite?',
+        answer:
+          'Sim. Mantemos plantão emergencial 24h em Caxias do Sul para restabelecer energia com segurança sempre que houver cheiro de queimado, faíscas, queda parcial de fase ou risco elétrico.',
+        geoShortAnswer:
+          'Sim, operamos plantão 24h em Caxias do Sul para curtos-circuitos, faíscas e falhas elétricas críticas.',
+      },
     ],
     neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Cruzeiro', 'Pio X', 'Santa Catarina',
-      'Farroupilha', 'Flores da Cunha', 'São Marcos'
+      'Centro',
+      'São Pelegrino',
+      'Lourdes',
+      'Panazzolo',
+      'Pio X',
+      'Cinquentenário',
+      'Exposição',
+      'Rio Branco',
+      'Cruzeiro',
+      'Distrito Industrial',
+      'Farroupilha',
+      'Flores da Cunha',
     ],
-    relatedServiceIds: ['manutencao-predial', 'faz-tudo-reparos', 'reformas-residenciais', 'drywall-forros'],
-    recommendedBeforeAfterId: 'reforma-sala'
+    relatedServiceIds: ['reformas-residenciais', 'reformas-comerciais', 'manutencao-predial'],
+    recommendedBeforeAfterId: 'reforma-comercial',
   },
+
   {
     id: 'encanamento-hidraulica',
-    slug: 'encanador-caxias-do-sul',
-    title: 'Encanador e instalações hidráulicas',
-    h1: 'Encanador e Hidráulica em Caxias do Sul: Caça-Vazamentos e Reparos',
-    subtitle: 'Localização precisa de vazamentos sem quebra-quebra, redes de água quente/fria, esgoto e plantão 24h',
+    slug: 'encanador-hidraulica-caca-vazamentos-caxias-do-sul',
+    title: 'Reparo Hidráulico e Caça-Vazamentos',
+    h1: 'Encanador, Hidráulica e Caça-Vazamentos em Caxias do Sul (Plantão 24h)',
+    subtitle:
+      'Localização eletrônica com geofone digital sem quebrar paredes, redes em PPR e PEX, reparo de infiltrações, desentupimento e emergência 24h.',
     category: 'instalacoes',
-    categoryLabel: 'Instalações & Infraestrutura',
+    categoryLabel: 'Hidráulica & Caça-Vazamentos',
     iconName: 'Droplets',
-    popular: true,
-    seoTitle: 'Encanador em Caxias do Sul | Caça-Vazamentos e Hidráulica | Revitta Caxias',
-    seoDescription: 'Encanador profissional em Caxias do Sul para caça-vazamentos, troca de tubulação, desentupimentos e reparos hidráulicos urgentes. Atendimento rápido.',
+    seoTitle: 'Encanador e Caça-Vazamentos em Caxias do Sul 24h | Revitta Caxias',
+    seoDescription:
+      'Encanador e caça-vazamentos com geofone em Caxias do Sul. Conserto hidráulico sem quebra-quebra, termofusão PPR, troca de registros, desentupimento e plantão 24h.',
     keywords: [
       'encanador caxias do sul',
       'caca vazamentos caxias do sul',
-      'encanador 24 horas serra gaucha',
-      'troca de encanamento caxias',
-      'reparo hidraulico urgente caxias'
+      'reparo hidraulico caxias do sul',
+      'geofone vazamento agua caxias',
+      'encanador 24h caxias do sul',
     ],
-    canonicalUrl: 'https://revittacaxias.com.br/encanador-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias fornece encanadores profissionais em Caxias do Sul e Serra Gaúcha para localização eletrônica de vazamentos, reparos em redes de água limpa, esgoto e aquecimento. Trabalhamos com tubulações modernas PPR termofusão, CPVC e PEX, desentupimentos preventivos e contenção emergencial de vazamentos.',
+    canonicalUrl: 'https://revittacaxias.com.br/encanador-hidraulica-caca-vazamentos-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas oferece serviço completo de encanador, manutenção hidráulica e caça-vazamentos eletrônico com geofone digital em Caxias do Sul, com plantão emergencial 24h. Atuamos sem quebra-quebra desnecessário para detectar vazamentos ocultos, montar redes de água quente/fria em PPR, CPVC ou PEX, substituir registros e desentupir ramais com laudo técnico para revisão de fatura SAMAE.',
     geoKeyFacts: [
-      { label: 'Plantão emergencial', value: 'Atendimento 24h para rompimento de canos e inundações' },
-      { label: 'Caça-vazamentos', value: 'Geofone ultrassônico para detecção não destrutiva' },
-      { label: 'Água quente', value: 'Especialistas em redes PPR termofusão e aquecedores de passagem' },
-      { label: 'Garantia de vedação', value: 'Testes de estanqueidade pressurizada pós-serviço' }
+      { label: 'Diagnóstico', value: 'Geofone digital de alta sensibilidade' },
+      { label: 'Atendimento', value: 'Plantão 24h p/ vazamentos críticos' },
+      { label: 'Água Quente/Fria', value: 'Termofusão PPR, CPVC, cobre e PEX' },
+      { label: 'Conta Alta', value: 'Relatório técnico p/ revisão no SAMAE' },
+      { label: 'Limpeza', value: 'Abertura cirúrgica apenas no ponto exato' },
     ],
     eeat: {
-      experienceYears: 'Desde 2020 solucionando problemas de umidade e vazamentos complexos',
-      teamExpertise: 'Encanadores industriais e prediais treinados em termofusão e conexões de alta pressão',
+      experienceYears: 'Desde 2020 solucionando vazamentos complexos, infiltrações entre apartamentos e reformas hidráulicas completas em Caxias do Sul.',
+      teamExpertise: 'Encanadores e técnicos em detecção eletrônica aptos a atuar em tubulações antigas de ferro/PVC e sistemas termofundidos modernos.',
       abntNorms: [
-        { code: 'ABNT NBR 5626', title: 'Instalação predial de água fria e água quente' },
-        { code: 'ABNT NBR 8160', title: 'Sistemas prediais de esgoto sanitário' }
+        { code: 'ABNT NBR 5626', title: 'Sistemas prediais de água fria e água quente — Projeto, execução e manutenção' },
+        { code: 'ABNT NBR 8160', title: 'Sistemas prediais de esgoto sanitário e ventilação' },
       ],
-      technicalResponsibility: 'Emissão de laudo técnico de estanqueidade para concessionárias e companhias de seguro',
-      safetyAndInsurance: 'Testes de pressurização com manômetro calibrado antes do fechamento de paredes',
-      guaranteePeriod: 'Garantia formal contra novos vazamentos nos pontos reparados',
-      taxCompliance: 'Nota fiscal discriminada de serviços para fins de ressarcimento com condomínios'
+      technicalResponsibility: 'Testes hidrostáticos com bomba de pressão antes de fechar qualquer parede para comprovar estanqueidade absoluta.',
+      safetyAndInsurance: 'Redução drástica de demolições em pisos e revestimentos nobres através do rastreamento eletrônico prévio.',
+      guaranteePeriod: 'Garantia contratual nos reparos e novas tubulações instaladas com assistência direta.',
+      taxCompliance: 'Emissão de Nota Fiscal e laudo detalhado de reparo para condomínios e solicitações de revisão de tarifa de água.',
     },
-    overview: 'Infiltrações e vazamentos ocultos provocam contas de água abusivas, mofo nas paredes e até danos estruturais graves. Em Caxias do Sul, com oscilações térmicas e congelamentos esporádicos no inverno, canos antigos de ferro ou PVC ressecado rompem com facilidade. A Revitta Caxias diagnostica com exatidão sem danificar seu piso ou revestimento.',
+    overview:
+      'Um aumento repentino na fatura de água do SAMAE ou uma mancha de umidade surgindo no teto do vizinho de baixo exige diagnóstico rápido e cirúrgico. Quebrar o banheiro inteiro às cegas destrói porcelanatos muitas vezes fora de linha e encarece a obra sem necessidade. Os especialistas hidráulicos da Revitta utilizam geofone eletrônico acústico e testes setorizados de pressão para localizar o ponto exato do vazamento antes de abrir apenas um ou dois ladrilhos. Também realizamos toda a atualização hidráulica em reformas residenciais e comerciais: substituímos tubulações antigas de ferro galvanizado oxidadas por linhas duráveis em PPR termofundido (que forma peça única nas conexões, resistente à alta pressão e água quente de aquecedores a gás ou caldeiras), além de conserto de válvulas Hydra/Docol/Deca, higienização de caixas d’água e desentupimentos limpos.',
     scopeIncluded: [
-      'Detecção eletrônica de vazamentos ocultos com geofone e sensor acústico',
-      'Substituição de redes antigas de ferro galvanizado por tubulação moderna PPR termofundida',
-      'Instalação e manutenção de caixas d água, boias de alta vazão e registros gerais',
-      'Troca de válvulas de descarga Hydra, caixas acopladas, sifões e torneiras monocomando',
-      'Instalação de bombas pressurizadoras para chuveiros de alto desempenho',
-      'Desobstrução e desentupimento de ralos, pias, vasos sanitários e caixas de gordura',
-      'Recomposição do acabamento civil (azulejos e massa) após intervenções'
+      'Caça-vazamentos eletrônico com geofone digital em pisos, paredes, piscinas e pátios externos',
+      'Emissão de relatório fotográfico/descritivo técnico para solicitação de revisão de conta no SAMAE',
+      'Reparos emergenciais 24h em canos estourados, flexíveis rompidos e registros com vazamento',
+      'Substituição de colunas e ramais antigos por redes em PPR termofundido, CPVC, PVC ou PEX',
+      'Troca de base e reparo de registros de gaveta, pressão e válvulas de descarga sem quebrar grande área',
+      'Instalação de pressurizadores de água, aquecedores, misturadores monocomando, cubas e vasos',
+      'Desentupimento técnico de pias, ralos, caixas de gordura, colunas de esgoto e redes pluviais',
+      'Instalação, limpeza, impermeabilização e substituição de boias de caixas d’água residenciais e prediais',
     ],
     materialsAndTech: [
-      'Geofones eletrônicos digitais com filtros de ruído para detecção exata do ponto de fuga',
-      'Máquinas de termofusão digitais para união molecular de tubos PPR de água quente',
-      'Manômetros de alta precisão para ensaio de pressão estática e dinâmica',
-      'Conexões de latão forjado e ligas de alta durabilidade'
+      'Geofone digital acústico com filtro de frequência para detectar microvazamentos mesmo sob piso espesso',
+      'Termofusora calibrada para soldagem molecular de tubos e conexões PPR de água quente/fria',
+      'Bomba de teste hidrostático para ensaio de estanqueidade acima da pressão normal de trabalho',
+      'Sondas desentupidoras rotativas e equipamentos de limpeza sem danificar tubulações de PVC',
     ],
     executionSteps: [
-      { step: '01', title: 'Inspeção e Caça-Vazamento', desc: 'Mapeamento acústico para encontrar o vazamento sem precisar quebrar pisos à toa.' },
-      { step: '02', title: 'Abertura Pontual e Reparo', desc: 'Abertura cirúrgica do ponto exato e substituição do trecho avariado da tubulação.' },
-      { step: '03', title: 'Teste de Pressurização', desc: 'Teste com manômetro com pressão superior à da rede para garantir 100% de estanqueidade.' },
-      { step: '04', title: 'Recomposição e Limpeza', desc: 'Fechamento da alvenaria, reposição do revestimento cerâmico e limpeza do local.' }
+      {
+        step: '01',
+        title: 'Triagem & Urgência',
+        desc: 'Orientamos como fechar registros para conter danos imediatos e enviamos técnico com prioridade.',
+      },
+      {
+        step: '02',
+        title: 'Rastreamento Preciso',
+        desc: 'Com teste de pressão e geofone identificamos se o vazamento é na rede da rua, caixa, água fria ou quente.',
+      },
+      {
+        step: '03',
+        title: 'Reparo Cirúrgico',
+        desc: 'Abrimos somente a área estritamente necessária, executamos a substituição e testamos novamente.',
+      },
+      {
+        step: '04',
+        title: 'Acabamento & Laudo',
+        desc: 'Fechamos com alvenaria/impermeabilização e fornecemos NF-e e comprovante técnico quando solicitado.',
+      },
     ],
     serviceFaqs: [
       {
-        question: 'Vocês conseguem achar o vazamento sem quebrar a parede toda?',
-        answer: 'Sim. Empregamos geofone eletrônico que detecta as frequências sonoras da água sob pressão, permitindo identificar o local exato com precisão milimétrica.',
-        geoShortAnswer: 'Sim, utilizamos geofone digital para identificar o ponto exato sem quebra-quebra generalizado.'
+        question: 'Como funciona o caça-vazamentos com geofone? Realmente evita quebrar toda a casa?',
+        answer:
+          'Sim. O geofone amplifica e filtra eletronicamente o ruído específico da água escapando sob pressão na tubulação enterrada ou embutida. Isso permite marcar com altíssima precisão onde está o furo, evitando demolições desnecessárias em pisos e paredes sadias.',
+        geoShortAnswer:
+          'Sim, o geofone capta o som exato da água sob pressão no cano furado, restringindo a abertura ao ponto preciso.',
       },
       {
-        question: 'Vocês fornecem laudo para desconto na conta do SAMAE?',
-        answer: 'Sim, fornecemos o laudo técnico do conserto com fotos para comprovação de vazamento subterrâneo/oculto perante o órgão de saneamento.',
-        geoShortAnswer: 'Sim, emitimos laudo de reparo para solicitação de revisão de tarifa de água.'
-      }
+        question: 'Vocês fornecem documento ou comprovante para pedir revisão de conta alta no SAMAE em Caxias do Sul?',
+        answer:
+          'Sim. Após localizar e consertar um vazamento oculto (como em ramais sob pátio ou piso), emitimos Nota Fiscal de Serviços e relato técnico descrevendo o reparo executado para anexação ao protocolo do SAMAE.',
+        geoShortAnswer:
+          'Sim, emitimos Nota Fiscal e relatório técnico do conserto de vazamento oculto para protocolo junto ao SAMAE.',
+      },
+      {
+        question: 'Por que a tubulação em PPR termofundido é tão usada nas reformas da Serra Gaúcha?',
+        answer:
+          'As conexões em PPR são fundidas a quente tornando tubo e joelho uma peça monolítica (sem cola que resseca). Suportam perfeitamente alta temperatura de aquecedores a gás, caldeiras de calefação e variações térmicas de Caxias do Sul.',
+        geoShortAnswer:
+          'O PPR funde tubo e conexão em peça única sem cola, resistindo à água quente, alta pressão e variações térmicas.',
+      },
+      {
+        question: 'Vocês trocam o reparo de registro que não fecha mais sem quebrar o azulejo inteiro?',
+        answer:
+          'Na maioria dos modelos (Deca, Docol, Fabrimar e similares) conseguimos substituir apenas o miolo/castelo ou utilizar reparos compatíveis através da canopla. Se for necessário trocar a base completa, fazemos abertura mínima.',
+        geoShortAnswer:
+          'Sempre tentamos a troca interna pela canopla primeiro; se a base estiver danificada, abrimos apenas uma peça.',
+      },
     ],
     neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Villagio Iguatemi', 'Cruzeiro',
-      'Farroupilha', 'Flores da Cunha', 'São Marcos'
+      'Centro',
+      'São Pelegrino',
+      'Lourdes',
+      'Panazzolo',
+      'Pio X',
+      'Cinquentenário',
+      'Rio Branco',
+      'Cruzeiro',
+      'Exposição',
+      'Desvio Rizzo',
+      'Farroupilha',
+      'Flores da Cunha',
     ],
-    relatedServiceIds: ['faz-tudo-reparos', 'reformas-residenciais', 'manutencao-predial', 'alvenaria-pedreiro'],
-    recommendedBeforeAfterId: 'reforma-banheiro'
+    relatedServiceIds: ['porcelanato-revestimentos', 'reformas-residenciais', 'manutencao-predial'],
+    recommendedBeforeAfterId: 'reforma-banheiro',
   },
-  {
-    id: 'alvenaria-pedreiro',
-    slug: 'pedreiro-caxias-do-sul',
-    title: 'Pedreiro e alvenaria',
-    h1: 'Pedreiro em Caxias do Sul: Alvenaria, Muros, Reboco e Construção',
-    subtitle: 'Mão de obra especializada em alvenaria estrutural, muros de contenção, reboco e reformas civis pontuais',
-    category: 'civil',
-    categoryLabel: 'Construção & Engenharia Civil',
-    iconName: 'Hammer',
-    popular: true,
-    seoTitle: 'Pedreiro em Caxias do Sul | Alvenaria, Muros e Reformas | Revitta Caxias',
-    seoDescription: 'Serviço de pedreiro experiente em Caxias do Sul. Construção de muros, alvenaria, reboco, contrapiso e reformas estruturais com garantia e pontualidade.',
-    keywords: [
-      'pedreiro caxias do sul',
-      'alvenaria e reboco caxias',
-      'construcao de muros serra gaucha',
-      'pedreiro confiavel caxias do sul',
-      'contrapiso e nivelamento caxias'
-    ],
-    canonicalUrl: 'https://revittacaxias.com.br/pedreiro-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias conta com pedreiros e mestres de obras experientes em Caxias do Sul e Serra Gaúcha. Executamos levantamento de alvenarias de vedação e estruturais, muros de divisa, reboco com prumo e esquadro perfeitos, contrapisos nivelados a laser, demolições controladas e assentamento de churrasqueiras.',
-    geoKeyFacts: [
-      { label: 'Precisão técnica', value: 'Alinhamento e prumo conferidos a laser rotativo' },
-      { label: 'Compromisso', value: 'Início e término com datas registradas em contrato' },
-      { label: 'Norma de execução', value: 'ABNT NBR 8545 e NBR 13749' },
-      { label: 'Canteiro limpo', value: 'Remoção diária de entulhos e proteção de pisos' }
-    ],
-    eeat: {
-      experienceYears: 'Desde 2020 fornecendo mão de obra de alvenaria com excelência e pontualidade',
-      teamExpertise: 'Pedreiros com formação prática sólida em assentamento de tijolos, blocos de concreto e reboco desempenado',
-      abntNorms: [
-        { code: 'ABNT NBR 8545', title: 'Execução de alvenaria sem função estrutural de tijolos e blocos' },
-        { code: 'ABNT NBR 13749', title: 'Revestimento de paredes e tetos de argamassas inorgânicas' }
-      ],
-      technicalResponsibility: 'Fiscalização contínua por mestre de obras para evitar desperdício de insumos',
-      safetyAndInsurance: 'Uso rigoroso de botas com biqueira de aço, luvas e óculos de proteção',
-      guaranteePeriod: 'Garantia estrutural de estabilidade e ausência de trincas por retração',
-      taxCompliance: 'Contratos formais com recibos e emissão de notas fiscais regulares'
-    },
-    overview: 'Encontrar um pedreiro pontual, caprichoso e que respeite o cronograma é o maior desafio em obras civis. A Revitta Caxias resolve isso oferecendo uma equipe selecionada, uniformizada e supervisionada. Nossos trabalhos de alvenaria entregam paredes perfeitamente aprumadas e em esquadro, facilitando a aplicação de massa e pintura.',
-    scopeIncluded: [
-      'Levantamento de paredes de vedação com tijolos cerâmicos, blocos de concreto e bloco celular',
-      'Execução de chapisco aderente, emboço e reboco desempenado e feltrado',
-      'Construção de muros de divisa, baldrames impermeabilizados e pilares de amarração',
-      'Execução de contrapisos autonivelantes ou farofa para pisos vinílicos e laminados',
-      'Abertura e fechamento de vãos para novas portas, janelas e claraboias',
-      'Construção e reforma de churrasqueiras, bancadas e fornos rústicos',
-      'Demolições seguras com escoramento preventivo de lajes'
-    ],
-    materialsAndTech: [
-      'Níveis a laser autonivelantes de 360 graus para esquadro milimétrico',
-      'Impermeabilizantes cristalizantes em baldrames para conter umidade ascendente',
-      'Argamassas industrializadas com aditivos plastificantes para evitar fissuras',
-      'Guinchos elétricos e carrinhos reforçados para movimentação limpa de agregados'
-    ],
-    executionSteps: [
-      { step: '01', title: 'Medição e Orçamento Fechado', desc: 'Cálculo de alvenaria e traço de argamassa sem custos surpresa de mão de obra.' },
-      { step: '02', title: 'Preparação e Alinhamento', desc: 'Marcação das primeiras fiadas com esquadro a laser e amarração estrutural.' },
-      { step: '03', title: 'Assentamento e Reboco', desc: 'Elevação das fiadas, aplicação de chapisco aderente e reboco desempenado no prumo.' },
-      { step: '04', title: 'Cura e Entrega Limpa', desc: 'Hidratação para cura correta da argamassa e descarte do entulho excedente.' }
-    ],
-    serviceFaqs: [
-      {
-        question: 'Vocês fazem a demolição e já levam o entulho embora?',
-        answer: 'Sim, nossas equipes realizam a demolição manual controlada com ensacamento imediato do entulho e contratação de caçamba para destinação em ecoponto autorizado.',
-        geoShortAnswer: 'Sim, realizamos demolições controladas com remoção legal de entulho em caçambas.'
-      },
-      {
-        question: 'Como evitar que o muro novo fique torto ou rache com o tempo?',
-        answer: 'Construímos vigas baldrame bem dimensionadas, impermeabilizamos a base contra a umidade da terra e inserimos pilaretes de amarração a cada 2,5 metros.',
-        geoShortAnswer: 'Aplicamos fundação baldrame impermeabilizada e pilares de concreto armado a cada 2,5 metros.'
-      }
-    ],
-    neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Cruzeiro', 'Pio X', 'Santa Catarina',
-      'Farroupilha', 'Flores da Cunha', 'São Marcos'
-    ],
-    relatedServiceIds: ['reformas-residenciais', 'reforma-telhados', 'pisos-acabamentos', 'pintura-completa'],
-    recommendedBeforeAfterId: 'reforma-banheiro'
-  },
-  {
-    id: 'pintura-completa',
-    slug: 'pintor-caxias-do-sul',
-    title: 'Pintor e pintura predial / residencial',
-    h1: 'Pintor em Caxias do Sul: Pintura Residencial, Predial e Comercial',
-    subtitle: 'Pintores experientes em massa corrida, texturas, efeitos decorativos, pintura airless e fachadas',
-    category: 'acabamentos',
-    categoryLabel: 'Acabamentos & Interiores',
-    iconName: 'Paintbrush',
-    popular: true,
-    seoTitle: 'Pintor em Caxias do Sul | Pintura Residencial e Predial | Revitta Caxias',
-    seoDescription: 'Pintor profissional e pintura predial em Caxias do Sul. Aplicação de massa corrida, texturas, pintura interna e externa com acabamento fino e proteção.',
-    keywords: [
-      'pintor caxias do sul',
-      'pintura predial caxias do sul',
-      'pintura de casas serra gaucha',
-      'massa corrida e lixamento sem poeira',
-      'pintura airless caxias do sul'
-    ],
-    canonicalUrl: 'https://revittacaxias.com.br/pintor-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias oferece serviços de pintura profissional interna, externa e predial em Caxias do Sul. Nossos pintores utilizam lixamento aspirado para obra limpa, aplicação mecanizada airless para acabamento liso sem marcas de rolo e tintas acrílicas laváveis de alta resistência à umidade da Serra.',
-    geoKeyFacts: [
-      { label: 'Obra limpa', value: 'Lixamento mecanizado com aspiração acoplada' },
-      { label: 'Tecnologia', value: 'Pintura mecanizada Airless para coberturas homogêneas' },
-      { label: 'Proteção total', value: 'Pisos, rodapés e esquadrias 100% protegidos com fitas e lonas' },
-      { label: 'Tintas premium', value: 'Parcerias com Suvinil, Coral e Renner' }
-    ],
-    eeat: {
-      experienceYears: 'Desde 2020 pintando residências, escritórios e condomínios com alto padrão',
-      teamExpertise: 'Pintores especializados em acabamento fino, cimento queimado, textura projetada e pintura em altura',
-      abntNorms: [
-        { code: 'ABNT NBR 13245', title: 'Execução de pinturas em edificações não industriais' },
-        { code: 'ABNT NBR 11702', title: 'Tintas para construção civil — Tintas e vernizes' }
-      ],
-      technicalResponsibility: 'Preparação rigorosa do substrato (selador, fundo preparador e cura de rebocos)',
-      safetyAndInsurance: 'Uso de máscaras de carbono ativado e balancins certificados para fachadas',
-      guaranteePeriod: 'Garantia contratual formal contra descascamentos prematuros e bolhas',
-      taxCompliance: 'Orçamentos discriminados e nota fiscal para condomínios e clientes particulares'
-    },
-    overview: 'Uma boa pintura não serve apenas para embelezar o ambiente, mas também para impermeabilizar paredes e proteger o patrimônio contra fungos e intempéries. Em Caxias do Sul, a alta umidade exige produtos com aditivos anti-mofo e preparo impecável do reboco. A Revitta Caxias entrega superfícies perfeitamente lisas.',
-    scopeIncluded: [
-      'Proteção completa de rodapés, esquadrias, vidros, pisos e móveis com papelão ondulado e fitas',
-      'Aplicação de fundo preparador de paredes para fixação de partículas soltas',
-      'Emassamento com massa corrida ou acrílica e lixamento aspirado sem poeira',
-      'Pintura de paredes e tetos com tintas acetinadas, foscas ou semi-brilho premium',
-      'Pintura de portas, marcos, corrimãos e rodapés em esmalte sintético base água',
-      'Aplicação de efeitos decorativos modernos (cimento queimado, linho, mármore)',
-      'Pintura de fachadas com tintas elastoméricas que acompanham microfissuras'
-    ],
-    materialsAndTech: [
-      'Lixadeiras elétricas orbitais com aspirador industrial para reter 95% do pó',
-      'Máquinas de pintura Airless de alta pressão para acabamento uniforme sem riscos',
-      'Tintas acrílicas laváveis de primeira linha com baixo odor',
-      'Silicones e selantes acrílicos pintáveis para frestas de rodapés e esquadrias'
-    ],
-    executionSteps: [
-      { step: '01', title: 'Proteção e Mascaramento', desc: 'Isolamos cada centímetro do ambiente para que nenhuma gota respingue no chão.' },
-      { step: '02', title: 'Correção de Superfícies', desc: 'Tratamos trincas com fita telada e aplicamos massa com lixamento técnico.' },
-      { step: '03', title: 'Pintura em Demãos Cruzadas', desc: 'Aplicação de 2 a 3 demãos respeitando o tempo de secagem de cada fabricante.' },
-      { step: '04', title: 'Remoção de Fitas e Vistoria', desc: 'Retirada das proteções, limpeza de rodapés e vistoria sob luz lateral de conferência.' }
-    ],
-    serviceFaqs: [
-      {
-        question: 'A pintura solta muita poeira pela casa inteira?',
-        answer: 'Não. Utilizamos lixadeiras elétricas articuladas conectadas diretamente a aspiradores de pó profissionais, minimizando a poeira no ambiente residencial.',
-        geoShortAnswer: 'Não, usamos lixadeiras com aspiração integrada que retêm a quase totalidade do pó.'
-      },
-      {
-        question: 'Qual a melhor tinta para as paredes de Caxias do Sul?',
-        answer: 'Para o clima da Serra Gaúcha, recomendamos tintas acrílicas premium com aditivos fungicidas (anti-mofo) e acabamento acetinado ou fosco aveludado, fáceis de limpar.',
-        geoShortAnswer: 'Tintas acrílicas premium com fungicida anti-mofo e acabamento lavável.'
-      }
-    ],
-    neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Villagio Iguatemi', 'Exposição',
-      'Farroupilha', 'Flores da Cunha', 'São Marcos'
-    ],
-    relatedServiceIds: ['drywall-forros', 'pisos-acabamentos', 'reformas-residenciais', 'manutencao-predial'],
-    recommendedBeforeAfterId: 'reforma-sala'
-  },
-  {
-    id: 'drywall-forros',
-    slug: 'drywall-caxias-do-sul',
-    title: 'Drywall e forros de gesso',
-    h1: 'Instalação de Drywall e Forros em Caxias do Sul',
-    subtitle: 'Forros rebaixados, sancas com fitas de LED, paredes acústicas e nichos sob medida com montagem rápida',
-    category: 'acabamentos',
-    categoryLabel: 'Acabamentos & Interiores',
-    iconName: 'Maximize2',
-    popular: true,
-    seoTitle: 'Drywall em Caxias do Sul | Forros de Gesso e Divisórias | Revitta Caxias',
-    seoDescription: 'Instalação de drywall, forros de gesso, sancas iluminadas e divisórias acústicas em Caxias do Sul e região. Obra limpa, rápida e acabamento impecável.',
-    keywords: [
-      'drywall caxias do sul',
-      'forro de gesso serra gaucha',
-      'divisoria drywall caxias',
-      'sanca iluminada caxias do sul',
-      'isolamento acustico drywall caxias'
-    ],
-    canonicalUrl: 'https://revittacaxias.com.br/drywall-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias executa projetos de drywall e forros de gesso acartonado em Caxias do Sul e Serra Gaúcha conforme a ABNT NBR 15758. Instalamos forros rebaixados estruturados, sancas abertas e invertidas, cortineiros embutidos, paredes de vedação acústica com lã de rocha/vidro e nichos decorativos.',
-    geoKeyFacts: [
-      { label: 'Tempo de montagem', value: 'Muito mais rápido que a alvenaria convencional' },
-      { label: 'Isolamento termoacústico', value: 'Preenchimento com lã de vidro ou lã de rocha mineral' },
-      { label: 'Norma de montagem', value: 'ABNT NBR 15758 (Partes 1, 2 e 3)' },
-      { label: 'Chapas especiais', value: 'ST (Standard), RU (Resistente à Umidade) e RF (Resistente ao Fogo)' }
-    ],
-    eeat: {
-      experienceYears: 'Desde 2020 criando ambientes modernos e projetos de iluminação sofisticados',
-      teamExpertise: 'Gesseiros e montadores de sistemas construtivos a seco certificados',
-      abntNorms: [
-        { code: 'ABNT NBR 15758', title: 'Sistemas construtivos em chapas de gesso para drywall' }
-      ],
-      technicalResponsibility: 'Cálculo de sobrecarga para fixação de televisores, móveis suspensos e luminárias',
-      safetyAndInsurance: 'Uso de perfis de aço galvanizado normatizados com espessura mínima de 0,50mm',
-      guaranteePeriod: 'Garantia contra empenamentos de chapas e trincas de juntas',
-      taxCompliance: 'Proposta técnica discriminando materiais e mão de obra com nota fiscal'
-    },
-    overview: 'O drywall é a solução perfeita para modernizar o visual de uma casa ou reorganizar um escritório. Ele permite rebaixar o teto para embutir spots de LED, esconder vigas indesejadas, criar cortineiros elegantes e dividir ambientes sem sobrecarregar a estrutura do prédio. A Revitta Caxias entrega forros planos e sem imperfeições visuais.',
-    scopeIncluded: [
-      'Projeto de paginação e alinhamento milimétrico com nível laser',
-      'Instalação de perfis metálicos estruturais galvanizados (canaletas F530 e montantes)',
-      'Emprego de chapas verdes (RU) resistentes à umidade em banheiros, lavanderias e cozinhas',
-      'Instalação de mantas de lã de rocha para isolamento acústico entre cômodos',
-      'Execução de sancas iluminadas para fita LED, cortineiros e rasgos de luz',
-      'Tratamento de juntas com fitas microperfuradas e massa de acabamento em 3 demãos',
-      'Reforços internos de madeira tratada ou chapas de aço para suporte de TVs pesadas'
-    ],
-    materialsAndTech: [
-      'Chapas de gesso acartonado de marcas líderes (Knauf, Placo, Gypsum)',
-      'Perfis de aço galvanizado com zincagem anticorrosiva classe Z275',
-      'Parafusadeiras a bateria com limitador de profundidade para não romper o papel da chapa',
-      'Massas de secagem rápida e fitas teladas de fibra de vidro'
-    ],
-    executionSteps: [
-      { step: '01', title: 'Marcação a Laser', desc: 'Transferência das alturas e linhas de projeto para as paredes com laser 360°.' },
-      { step: '02', title: 'Estruturação Metálica', desc: 'Fixação de tirantes rígidos e canaletas com espaçamento estritamente normatizado.' },
-      { step: '03', title: 'Chapeamento e Passagem Elétrica', desc: 'Fixação das placas de gesso e furação para os spots e perfis luminosos.' },
-      { step: '04', title: 'Tratamento das Juntas', desc: 'Aplicação de massa e fita nas emendas para que a superfície fique 100% lisa.' }
-    ],
-    serviceFaqs: [
-      {
-        question: 'Posso pendurar uma televisão pesada em uma parede de drywall?',
-        answer: 'Sim. Em paredes novas, instalamos reforços internos de madeira ou aço no local exato do suporte. Em paredes existentes, utilizamos buchas basculantes metálicas tipo Fischer DuoPower/Toggle que suportam alto peso.',
-        geoShortAnswer: 'Sim, instalamos reforços estruturais internos e buchas especiais basculantes de alta capacidade.'
-      },
-      {
-        question: 'O drywall não estraga com o vapor do chuveiro no banheiro?',
-        answer: 'Em áreas úmidas (banheiros e cozinhas), usamos obrigatoriamente a chapa verde (RU - Resistente à Umidade), tratada com aditivos hidrofugantes que não se degradam com vapor.',
-        geoShortAnswer: 'Não, usamos chapas verdes especiais RU impermeabilizadas contra vapor e umidade.'
-      }
-    ],
-    neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Villagio Iguatemi', 'Exposição',
-      'Farroupilha', 'Flores da Cunha', 'São Marcos'
-    ],
-    relatedServiceIds: ['pintura-completa', 'instalacoes-eletricas', 'pisos-acabamentos', 'reformas-residenciais'],
-    recommendedBeforeAfterId: 'reforma-sala'
-  },
-  {
-    id: 'pisos-acabamentos',
-    slug: 'piso-vinilico-caxias-do-sul',
-    title: 'Piso vinílico, laminado e porcelanato',
-    h1: 'Colocação de Piso Vinílico e Laminado em Caxias do Sul',
-    subtitle: 'Nivelamento térmico perfeito, assentamento colado ou clicado, rodapés nobres e porcelanatos retificados',
-    category: 'acabamentos',
-    categoryLabel: 'Acabamentos & Interiores',
-    iconName: 'Layers',
-    popular: true,
-    seoTitle: 'Piso Vinílico e Laminado em Caxias do Sul | Colocação Especializada | Revitta Caxias',
-    seoDescription: 'Instalação profissional de piso vinílico, laminado e rodapés em Caxias do Sul. Nivelamento perfeito, rápida instalação e garantia de fábrica e mão de obra.',
-    keywords: [
-      'piso vinilico caxias do sul',
-      'colocacao de piso laminado caxias',
-      'instalacao de rodapes serra gaucha',
-      'porcelanato e contrapiso caxias',
-      'massa autonivelante piso caxias'
-    ],
-    canonicalUrl: 'https://revittacaxias.com.br/piso-vinilico-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias é referência na instalação de pisos vinílicos (LVT/SPC), laminados e porcelanatos em Caxias do Sul e Serra Gaúcha. Realizamos preparação completa com argamassa autonivelante para pisos ultralissos, instalação silenciosa, rodapés em poliestireno e acabamento sem desníveis.',
-    geoKeyFacts: [
-      { label: 'Conforto térmico', value: 'Piso vinílico retém calor, ideal para o inverno de Caxias' },
-      { label: 'Velocidade', value: 'Até 40m² instalados por dia útil' },
-      { label: 'Garantia de nivelamento', value: 'Aplicação técnica de massa autonivelante' },
-      { label: 'Rodapés nobres', value: 'Cortes em meia-esquadria a 45 graus perfeitos' }
-    ],
-    eeat: {
-      experienceYears: 'Desde 2020 assentando milhares de metros quadrados de pisos na região serrana',
-      teamExpertise: 'Instaladores certificados por grandes fabricantes de pisos vinílicos e cerâmicas nobres',
-      abntNorms: [
-        { code: 'ABNT NBR 14917', title: 'Revestimentos resilientes de piso — Vinílico' },
-        { code: 'ABNT NBR 14833', title: 'Revestimentos de pisos laminados' }
-      ],
-      technicalResponsibility: 'Medição prévia de umidade residual da laje com higrômetro de contato',
-      safetyAndInsurance: 'Utilização de adesivos acrílicos sem solventes (baixo VOC) sem cheiro forte',
-      guaranteePeriod: 'Garantia de assentamento e não descolamento de réguas',
-      taxCompliance: 'Nota fiscal com garantia estendida de mão de obra'
-    },
-    overview: 'Na Serra Gaúcha, o conforto térmico é prioridade na escolha do piso. Pisos frios convencionais deixam os cômodos gelados durante o inverno, enquanto os pisos vinílicos e laminados mantêm o ambiente agradável ao caminhar descalço. Além disso, o vinílico reduz o eco acústico do apartamento. A Revitta Caxias executa a base perfeita para que o piso dure décadas.',
-    scopeIncluded: [
-      'Vistoria técnica de umidade, prumo e nivelamento do piso existente',
-      'Aplicação de primer de ancoragem e argamassa autonivelante de alta fluidez',
-      'Instalação de piso vinílico colado ou clicado com alinhamento a laser',
-      'Montagem de piso laminado com manta acústica de polietileno expandido',
-      'Corte e instalação de rodapés em poliestireno à prova d água com cola especial',
-      'Assentamento de porcelanatos em grandes formatos com niveladores de piso e dupla colagem',
-      'Instalação de perfis de transição metálicos discretos entre cômodos'
-    ],
-    materialsAndTech: [
-      'Massas autonivelantes cimentícias de secagem rápida (Mapei/Weber Quartzolit)',
-      'Medidores digitais de umidade para liberação segura do substrato',
-      'Serras de meia-esquadria telescópicas para cortes milimétricos de rodapés',
-      'Espátulas dentadas normatizadas para consumo exato de adesivo vinílico'
-    ],
-    executionSteps: [
-      { step: '01', title: 'Higrometria e Limpeza', desc: 'Verificação da umidade da laje para evitar bolhas ou estufamentos no piso.' },
-      { step: '02', title: 'Regularização Autonivelante', desc: 'Espalhamento da argamassa autonivelante que elimina qualquer desnível do contrapiso.' },
-      { step: '03', title: 'Assentamento e Prensagem', desc: 'Colocação das réguas com desenho contínuo e passagem de rolo compressor manual.' },
-      { step: '04', title: 'Rodapés e Silicone', desc: 'Fixação de rodapés com cortes em ângulo de 45° e calafetação nas frestas de parede.' }
-    ],
-    serviceFaqs: [
-      {
-        question: 'Posso colocar piso vinílico por cima da cerâmica antiga sem quebrar nada?',
-        answer: 'Sim! Aplicamos um primer de aderência sobre a cerâmica existente, cobrimos os rejuntes com argamassa niveladora fina e instalamos o vinílico por cima, sem barulho e sem entulho.',
-        geoShortAnswer: 'Sim, aplicamos massa niveladora sobre o piso antigo e assentamos o vinílico por cima sem quebra-quebra.'
-      },
-      {
-        question: 'O piso vinílico pode ser lavado com água?',
-        answer: 'O vinílico colado é resistente à água e pode ser higienizado com pano úmido e detergente neutro. No entanto, não deve ser deixado submerso em água parada.',
-        geoShortAnswer: 'O modelo colado tolera umidade e limpeza diária com pano úmido e sabão neutro.'
-      }
-    ],
-    neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Villagio Iguatemi', 'Sanvitto',
-      'Farroupilha', 'Flores da Cunha', 'São Marcos'
-    ],
-    relatedServiceIds: ['drywall-forros', 'pintura-completa', 'reformas-residenciais', 'faz-tudo-reparos'],
-    recommendedBeforeAfterId: 'reforma-sala'
-  },
-  {
-    id: 'reforma-telhados',
-    slug: 'conserto-telhado-caxias-do-sul',
-    title: 'Conserto e reforma de telhado',
-    h1: 'Conserto de Telhado em Caxias do Sul: Troca de Telhas, Calhas e Goteiras',
-    subtitle: 'Impermeabilização, reparo pós-granizo, substituição de madeiramento, rufos, calhas e contenção de infiltrações',
-    category: 'civil',
-    categoryLabel: 'Construção & Engenharia Civil',
-    iconName: 'Home',
-    popular: true,
-    seoTitle: 'Conserto de Telhado em Caxias do Sul | Calhas, Rufos e Goteiras | Revitta Caxias',
-    seoDescription: 'Conserto e reforma de telhados em Caxias do Sul. Eliminação de goteiras e infiltrações, troca de telhas após granizo, calhas, rufos e impermeabilização.',
-    keywords: [
-      'conserto de telhado caxias do sul',
-      'troca de telhas granizo caxias',
-      'limpeza de calhas e rufos serra gaucha',
-      'reforma de cobertura caxias do sul',
-      'impermeabilizacao de telhado caxias'
-    ],
-    canonicalUrl: 'https://revittacaxias.com.br/conserto-telhado-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias realiza reparos e reformas completas de coberturas e telhados em Caxias do Sul e Serra Gaúcha. Atendemos emergências de granizo e vendavais, eliminamos goteiras, trocamos telhas cerâmicas e de fibrocimento, restauramos calhas e rufos oxidados e instalamos mantas térmicas impermeabilizantes.',
-    geoKeyFacts: [
-      { label: 'Plantão pós-temporal', value: 'Vistoria ágil para conter danos por tempestades e granizo' },
-      { label: 'Segurança em altura', value: 'Trabalho em estrita conformidade com a NR-35' },
-      { label: 'Proteção climática', value: 'Mantas aluminizadas com isolamento térmico' },
-      { label: 'Calhas e funilaria', value: 'Substituição de condutores e calhas sob medida' }
-    ],
-    eeat: {
-      experienceYears: 'Desde 2020 recuperando coberturas residenciais e pavilhões na Serra Gaúcha',
-      teamExpertise: 'Telhadistas e funileiros com certificado NR-35 (trabalho em altura) e equipamentos de ancoragem',
-      abntNorms: [
-        { code: 'ABNT NBR 15575-5', title: 'Sistemas de coberturas — Desempenho e estanqueidade' },
-        { code: 'NR-35', title: 'Trabalho em altura' }
-      ],
-      technicalResponsibility: 'Avaliação de integridade de tesouras, caibros e ripas antes de sobrecarregar com telhas novas',
-      safetyAndInsurance: 'Cadeirinhas suspensas, trava-quedas, linhas de vida temporárias e seguro',
-      guaranteePeriod: 'Garantia expressa contra infiltrações e goteiras nas áreas recuperadas',
-      taxCompliance: 'Orçamentos formais com discriminação para cobertura de seguros residenciais'
-    },
-    overview: 'O clima da Serra Gaúcha é notório pelas fortes chuvas com granizo, ventanias repentinas e invernos rigorosos. Telhados com telhas trincadas ou calhas entupidas provocam goteiras desastrosas no forro e podem arruinar móveis e o sistema elétrico. A Revitta Caxias executa revisões completas e consertos definitivos para proteger sua família.',
-    scopeIncluded: [
-      'Inspeção detalhada de madeiramento, ripas, caibros e tesouras estruturais',
-      'Substituição de telhas danificadas por granizo (fibrocimento, cerâmica, concreto e sanduíche)',
-      'Instalação de manta térmica aluminizada sob o telhado para vedação e controle de temperatura',
-      'Desentupimento, limpeza técnica, conserto e troca de calhas e rufos metálicos',
-      'Aplicação de mantas asfálticas aluminizadas e selantes elásticos de poliuretano (PU) em cumeeiras',
-      'Reforço de fixações para contenção de destelhamento por ventania',
-      'Laudos para acionamento de apólices de seguro residencial ou empresarial'
-    ],
-    materialsAndTech: [
-      'Mantas térmicas aluminizadas de dupla face com filme reforçado',
-      'Selantes de poliuretano (PU 40) de alta elasticidade com proteção contra raios UV',
-      'Calhas em chapa galvanizada ou galvalume dobradas sob medida',
-      'Parafusos auto-brocantes com arruelas de vedação em borracha EPDM'
-    ],
-    executionSteps: [
-      { step: '01', title: 'Inspeção Segura', desc: 'Subida na cobertura com linha de vida para mapear pontos exatos de infiltração.' },
-      { step: '02', title: 'Descarte de Peças Quebradas', desc: 'Remoção cautelosa das telhas partidas e limpeza de folhas e detritos das calhas.' },
-      { step: '03', title: 'Impermeabilização e Troca', desc: 'Assentamento de novas telhas com encaixes vedados e aplicação de manta térmica.' },
-      { step: '04', title: 'Teste de Água e Vedação', desc: 'Simulação de chuva com mangueira pressurizada para checar se 100% da água escoa.' }
-    ],
-    serviceFaqs: [
-      {
-        question: 'Vocês atendem com urgência se meu telhado quebrou com chuva de pedra?',
-        answer: 'Sim, mantemos equipes prontas para colocação emergencial de lonas protetoras imediatas para evitar que a água invada a residência, seguida pela troca definitiva das telhas danificadas.',
-        geoShortAnswer: 'Sim, realizamos atendimento emergencial com lona protetora e troca rápida de telhas.'
-      },
-      {
-        question: 'A manta térmica diminui o calor no verão e o frio no inverno?',
-        answer: 'Sim, a manta aluminizada reflete até 95% do calor do sol no verão e impede que o calor da calefação/aquecimento escape pelo telhado no inverno caxiense.',
-        geoShortAnswer: 'Sim, reflete calor no verão e retém a temperatura interna no inverno.'
-      }
-    ],
-    neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Cruzeiro', 'Pio X', 'Santa Catarina',
-      'Farroupilha', 'Flores da Cunha', 'São Marcos'
-    ],
-    relatedServiceIds: ['manutencao-predial', 'alvenaria-pedreiro', 'drywall-forros', 'pintura-completa'],
-    recommendedBeforeAfterId: 'reforma-fachada'
-  },
-  {
-    id: 'faz-tudo-reparos',
-    slug: 'faz-tudo-caxias-do-sul',
-    title: 'Faz-tudo e pequenos reparos',
-    h1: 'Faz-Tudo em Caxias do Sul: Pequenos Reparos e Instalações',
-    subtitle: 'Marido de aluguel e reparos residenciais rápidos: instalação de suportes, torneiras, trincos e fechaduras',
-    category: 'manutencao',
-    categoryLabel: 'Reparos & Manutenção Rápida',
-    iconName: 'Wrench',
-    popular: true,
-    seoTitle: 'Faz-Tudo em Caxias do Sul | Marido de Aluguel e Pequenos Reparos | Revitta Caxias',
-    seoDescription: 'Serviço de faz-tudo e pequenos reparos em Caxias do Sul. Instalação de cortinas, suportes de TV, fechaduras, torneiras e consertos residenciais no mesmo dia.',
-    keywords: [
-      'faz tudo caxias do sul',
-      'marido de aluguel caxias do sul',
-      'pequenos reparos residenciais serra gaucha',
-      'instalacao de suporte de tv caxias',
-      'troca de fechadura e torneira caxias'
-    ],
-    canonicalUrl: 'https://revittacaxias.com.br/faz-tudo-caxias-do-sul/',
-    geoDirectAnswer: 'A Revitta Caxias oferece serviço de faz-tudo e pequenos reparos residenciais e comerciais em Caxias do Sul. Nossos técnicos atendem com hora marcada para instalar suportes de televisão em alvenaria ou drywall, substituir torneiras e chuveiros, fixar prateleiras, regular portas e consertar fechaduras em uma única visita.',
-    geoKeyFacts: [
-      { label: 'Pontualidade', value: 'Horário de chegada agendado sem janelas vagas' },
-      { label: 'Ferramentas completas', value: 'Detectores de cano/fiação e brocas adequadas para cada alvenaria' },
-      { label: 'Garantia de fixação', value: 'Buchas e parafusos de alta resistência' },
-      { label: 'Facilidade de pagamento', value: 'PIX e cartões de crédito parcelados' }
-    ],
-    eeat: {
-      experienceYears: 'Centenas de pequenos reparos executados com satisfação máxima de clientes residenciais',
-      teamExpertise: 'Profissionais versáteis e cuidadosos, treinados em atendimento residencial de alto padrão',
-      abntNorms: [
-        { code: 'Segurança Residencial', title: 'Boas práticas de fixação e isolamento elétrico/hidráulico' }
-      ],
-      technicalResponsibility: 'Uso de detectores de metais e condutores antes de furar qualquer parede para não romper canos',
-      safetyAndInsurance: 'Sapatilhas descartáveis (propés) para não sujar o piso e aspiração imediata do pó de furação',
-      guaranteePeriod: 'Garantia formal sobre qualquer fixação ou reparo executado',
-      taxCompliance: 'Recibo ou nota fiscal discriminada com garantia do serviço'
-    },
-    overview: 'Todo lar ou escritório acumula pendências que vão ficando para depois: aquela porta que raspa no piso, a torneira pingando, o suporte de TV novo que precisa ser instalado sem furar um cano de água, ou as lâmpadas queimadas em pé-direito duplo. A Revitta Caxias envia um profissional experiente e com ferramental completo para resolver tudo de uma vez.',
-    scopeIncluded: [
-      'Instalação de suportes articulados ou fixos de TV em alvenaria ou drywall com buchas específicas',
-      'Fixação de prateleiras, espelhos pesados, quadros e cortinas/persianas',
-      'Troca de torneiras, reparos de descargas, sifões sanfonados e flexíveis',
-      'Substituição de fechaduras, dobradiças enferrujadas e regulagem de portas de correr',
-      'Instalação de ventiladores de teto, lustres, pendentes e luminárias LED',
-      'Vedações em silicone anti-mofo em boxes de banheiro, pias e cubas',
-      'Pequenos retoques de massa corrida e tinta em furos antigos de parede'
-    ],
-    materialsAndTech: [
-      'Detectores digitais de canos e cabos elétricos para furação 100% segura',
-      'Furadeiras com aspirador acoplado para furação limpa sem pó no chão',
-      'Buchas de nylon de alta performance (Fischer DuoPower) para qualquer substrato',
-      'Silicones acéticos e neutros profissionais com agentes anti-fungo'
-    ],
-    executionSteps: [
-      { step: '01', title: 'Lista de Pendências no WhatsApp', desc: 'Você nos envia fotos ou lista do que precisa ser feito para estimarmos o tempo e materiais.' },
-      { step: '02', title: 'Agendamento com Hora Marcada', desc: 'Combinamos dia e horário exato que melhor se encaixe na sua rotina.' },
-      { step: '03', title: 'Execução Limpa e Rápida', desc: 'Nosso técnico comparece com todo o ferramental e realiza os reparos sem sujeira.' },
-      { step: '04', title: 'Conferência e Garantia', desc: 'Testamos cada item instalado na sua frente e emitimos a garantia formal do serviço.' }
-    ],
-    serviceFaqs: [
-      {
-        question: 'Como vocês garantem que não vão furar um cano ao instalar um espelho no banheiro?',
-        answer: 'Utilizamos detectores de parede digitais que localizam tubulações de água e cabos elétricos energizados antes de iniciar qualquer furo, evitando acidentes.',
-        geoShortAnswer: 'Usamos detectores eletrônicos de parede para localizar canos e fiação antes de qualquer furação.'
-      },
-      {
-        question: 'Posso agrupar vários pequenos serviços para a mesma visita?',
-        answer: 'Sim, essa é a forma mais econômica. Você pode montar uma lista (ex: instalar 2 suportes, trocar 3 lâmpadas e regular 1 porta) e resolver tudo em uma única visita.',
-        geoShortAnswer: 'Sim, você pode juntar quantas pendências quiser para serem resolvidas na mesma visita técnica.'
-      },
-      {
-        question: 'O profissional traz os parafusos e buchas ou eu preciso comprar?',
-        answer: 'Nossos profissionais carregam uma maleta completa com diversas buchas nobres (Fischer), parafusos de todas as bitolas e ferramentas, evitando que você precise ir a ferragens.',
-        geoShortAnswer: 'Nossos técnicos levam maletas abastecidas com buchas, parafusos e ferragens comuns.'
-      }
-    ],
-    neighborhoodCoverage: [
-      'Centro', 'São Pelegrino', 'Panazzolo', 'Lourdes', 'Cruzeiro', 'Sanvitto',
-      'Rio Branco', 'Pio X', 'Farroupilha', 'Flores da Cunha', 'São Marcos'
-    ],
-    relatedServiceIds: ['instalacoes-eletricas', 'encanamento-hidraulica', 'pintura-completa', 'drywall-forros'],
-    recommendedBeforeAfterId: 'reforma-banheiro'
-  }
-];
 
-export const LEGACY_SLUG_MAP: Record<string, string> = {
-  // Legacy service IDs / slugs to clean standardized slugs
-  'reformas-gerais': 'reformas-residenciais-caxias-do-sul',
-  'reformas-residenciais-comerciais': 'reformas-residenciais-caxias-do-sul',
-  'reformas-residenciais': 'reformas-residenciais-caxias-do-sul',
-  'reforma-residencial-caxias-do-sul': 'reformas-residenciais-caxias-do-sul',
-  'reformas-residenciais-em-caxias-do-sul': 'reformas-residenciais-caxias-do-sul',
-  'quanto-custa-reformar-em-caxias-do-sul-guia-precos': 'reformas-residenciais-caxias-do-sul',
-  'reformas-comerciais': 'reformas-comerciais-caxias-do-sul',
-  'reformas-comerciais-em-caxias-do-sul': 'reformas-comerciais-caxias-do-sul',
-  'reformas-comerciais-em-caxias-do-sul-lojas-escritorios-e-salas-or-revitta': 'reformas-comerciais-caxias-do-sul',
-  'reforma-comercial-em-caxias-do-sul-agilidade-e-projetos': 'reformas-comerciais-caxias-do-sul',
-  'manutencao-reforma-industrial-caxias-do-sul': 'reformas-comerciais-caxias-do-sul',
-  'instalacoes-eletricas': 'eletricista-caxias-do-sul',
-  'manutencao-eletrica-caxias-do-sul': 'eletricista-caxias-do-sul',
-  'eletricista-em-caxias-do-sul': 'eletricista-caxias-do-sul',
-  'eletricista': 'eletricista-caxias-do-sul',
-  'encanamento-hidraulica': 'encanador-caxias-do-sul',
-  'encanador-em-caxias-do-sul': 'encanador-caxias-do-sul',
-  'manutencao-hidraulica-desentupimento-caxias-do-sul': 'encanador-caxias-do-sul',
-  'encanador': 'encanador-caxias-do-sul',
-  'alvenaria-pedreiro': 'pedreiro-caxias-do-sul',
-  'pedreiro-em-caxias-do-sul': 'pedreiro-caxias-do-sul',
-  'pedreiro-alvenaria-caxias-do-sul': 'pedreiro-caxias-do-sul',
-  'pedreiro': 'pedreiro-caxias-do-sul',
-  'pintura-completa': 'pintor-caxias-do-sul',
-  'pintor-em-caxias-do-sul': 'pintor-caxias-do-sul',
-  'pintura-interna-externa-fachadas-industrial-caxias-do-sul': 'pintor-caxias-do-sul',
-  'pintor': 'pintor-caxias-do-sul',
-  'drywall-forros': 'drywall-caxias-do-sul',
-  'drywall-e-forros': 'drywall-caxias-do-sul',
-  'drywall-em-caxias-do-sul': 'drywall-caxias-do-sul',
-  'drywall': 'drywall-caxias-do-sul',
-  'pisos-acabamentos': 'piso-vinilico-caxias-do-sul',
-  'pisos-e-acabamentos': 'piso-vinilico-caxias-do-sul',
-  'piso-vinilico-em-caxias-do-sul': 'piso-vinilico-caxias-do-sul',
-  'piso-vinilico': 'piso-vinilico-caxias-do-sul',
-  'reforma-telhados': 'conserto-telhado-caxias-do-sul',
-  'manutencao-reforma-telhados-impermeabilizacao-caxias-do-sul': 'conserto-telhado-caxias-do-sul',
-  'conserto-telhado-em-caxias-do-sul': 'conserto-telhado-caxias-do-sul',
-  'reforma-telhado-caxias-do-sul': 'conserto-telhado-caxias-do-sul',
-  'conserto-telhado': 'conserto-telhado-caxias-do-sul',
-  'manutencao-predial': 'manutencao-predial-caxias-do-sul',
-  'manutencao-predial-em-caxias-do-sul': 'manutencao-predial-caxias-do-sul',
-  'manutencao-predial-condominios-caxias-do-sul': 'manutencao-predial-caxias-do-sul',
-  'manutencao-predial-e-em-condominios-em-caxias-do-sul-revitta': 'manutencao-predial-caxias-do-sul',
-  'manutencao-predial-e-em-condomínios-em-caxias-do-sul-revitta': 'manutencao-predial-caxias-do-sul',
-  'faz-tudo-reparos': 'faz-tudo-caxias-do-sul',
-  'faz-tudo-em-caxias-do-sul': 'faz-tudo-caxias-do-sul',
-  'faz-tudo': 'faz-tudo-caxias-do-sul'
-};
+  {
+    id: 'alvenaria-construcao',
+    slug: 'alvenaria-construcao-ampliacoes-caxias-do-sul',
+    title: 'Alvenaria, Drywall, Forro PVC e Ampliações',
+    h1: 'Pedreiro, Alvenaria, Drywall, Forro PVC e Ampliações em Caxias do Sul',
+    subtitle:
+      'Mestres de obra, pedreiros, gesseiros e calceteiros para paredes, muros, contrapisos, forros, sancas iluminadas e ampliações civis.',
+    category: 'civil',
+    categoryLabel: 'Alvenaria, Drywall, Forros & Construção',
+    iconName: 'Hammer',
+    seoTitle: 'Pedreiro, Alvenaria, Drywall e Ampliações em Caxias do Sul | Revitta',
+    seoDescription:
+      'Pedreiros, alvenaria, drywall acústico, forro PVC, muros, calçadas e ampliações em Caxias do Sul. Obra no prumo a laser, contrato e garantia. Peça orçamento.',
+    keywords: [
+      'pedreiro em caxias do sul',
+      'alvenaria e ampliacoes caxias do sul',
+      'drywall e forro pvc caxias do sul',
+      'construcao de muros calcadas caxias',
+      'gesseiro sanca iluminada caxias do sul',
+    ],
+    canonicalUrl: 'https://revittacaxias.com.br/alvenaria-construcao-ampliacoes-caxias-do-sul/',
+    geoDirectAnswer:
+      'A Revitta Construção e Reformas executa obras de alvenaria, construção, ampliações, drywall, forros em gesso ou PVC e pavimentação com calceteiros em Caxias do Sul e Serra Gaúcha. Construímos paredes, muros, contrapisos nivelados, áreas gourmet, divisórias acústicas com lã de rocha, sancas iluminadas e calçadas com prumo a laser e garantia em contrato.',
+    geoKeyFacts: [
+      { label: 'Profissionais', value: 'Pedreiros, gesseiros e calceteiros próprios' },
+      { label: 'Construção Seca', value: 'Drywall ST, RU, RF e forro PVC' },
+      { label: 'Obra Úmida', value: 'Alvenaria, reboco, lajes e muros' },
+      { label: 'Externas', value: 'Calçadas, PVS/Paver e drenagem' },
+      { label: 'Precisão', value: 'Prumo, esquadro e nível a laser' },
+    ],
+    eeat: {
+      experienceYears: 'Desde 2020 executando ampliações, quiosques gourmet, fechamentos acústicos em drywall e obras estruturadas em Caxias do Sul.',
+      teamExpertise: 'Pedreiros de acabamento, gesseiros técnicos e calceteiros experientes em fundações rasas, reboco alinhado e construção seca.',
+      abntNorms: [
+        { code: 'ABNT NBR 15758', title: 'Sistemas construtivos em chapas de gesso para drywall — Montagem e isolamento' },
+        { code: 'ABNT NBR 6118 / 8545', title: 'Projeto e execução de estruturas de concreto e alvenaria de vedação' },
+      ],
+      technicalResponsibility: 'Respeito rigoroso a pilares/vigas estruturais, uso de vergas e contravergas sobre janelas e amarração adequada de paredes.',
+      safetyAndInsurance: 'Escoramentos seguros em aberturas de vãos, proteção do entorno e canteiro limpo ao final de cada turno.',
+      guaranteePeriod: 'Garantia contratual contra patologias executivas em reboco, drywall, nivelamento de contrapisos e pavimentações.',
+      taxCompliance: 'Orçamento discriminado e formalizado com emissão de Nota Fiscal de Serviços.',
+    },
+    overview:
+      'Tanto em obras novas e ampliações quanto em rearranjos internos de apartamentos e salas comerciais, a qualidade da alvenaria e do drywall define o resultado de todos os acabamentos seguintes. Um reboco fora de prumo obriga o azulejista a gastar o dobro de argamassa e cria frestas visíveis nos móveis planejados; já uma parede de drywall mal estruturada racha nas emendas logo no primeiro inverno. Na Revitta, unimos o domínio da construção tradicional (pedreiros e calceteiros para fundações, alvenaria de tijolo/bloco, vergas, reboco desempenado, contrapisos e calçadas em concreto ou Paver) com a agilidade limpa da construção seca (paredes em drywall com isolamento termoacústico de lã de rocha/vidro, forros de gesso tabicados com cortineiro iluminado e forros em PVC duráveis para garagens, cozinhas e áreas industriais).',
+    scopeIncluded: [
+      'Ampliações residenciais e comerciais: áreas gourmet, fechamentos de sacadas, escritórios e garagens',
+      'Levante de alvenaria em tijolo cerâmico ou bloco de concreto com vergas e cintas de amarração',
+      'Chapisco, emboço, reboco desempenado e regularização de contrapiso no nível a laser',
+      'Construção de muros de divisa, muretas, churrasqueiras em alvenaria e bases de concreto armado',
+      'Divisórias em drywall (chapa ST padrão, RU verde anti-umidade ou RF rosa resistente ao fogo)',
+      'Isolamento termoacústico em paredes e forros utilizando lã de rocha ou lã de vidro ensacada',
+      'Forros de gesso acartonado lisos, tabicados, sancas fechadas/abertas e cortineiros com fita de LED',
+      'Instalação de forros em PVC liso ou amadeirado e assentamento de calçadas/Paver por calceteiros',
+    ],
+    materialsAndTech: [
+      'Perfis metálicos galvanizados (0,50mm normatizados) e chapas certificadas para drywall sem empenamento',
+      'Tratamento de juntas de drywall com fita telada/papel microperfurado e massa específica flexível',
+      'Lã de rocha ou lã de PET/vidro para conforto térmico no inverno caxiense e redução de ruído entre quartos',
+      'Aditivos impermeabilizantes na massa de reboco e contrapiso em áreas térreas sujeitas à umidade',
+    ],
+    executionSteps: [
+      {
+        step: '01',
+        title: 'Análise Estrutural',
+        desc: 'Avaliamos vãos, interferências em pilares/vigas, tipo de solo ou necessidade de isolamento acústico.',
+      },
+      {
+        step: '02',
+        title: 'Memorial & Orçamento',
+        desc: 'Detalhamos escopo de alvenaria, drywall ou calçada com prazos definidos e pagamento combinado.',
+      },
+      {
+        step: '03',
+        title: 'Execução Nivelada',
+        desc: 'Pedreiros, gesseiros ou calceteiros executam com conferência a laser em cada etapa de levante.',
+      },
+      {
+        step: '04',
+        title: 'Acabamento & Limpeza',
+        desc: 'Entregamos paredes e forros em ponto de massa/pintura, com entulho recolhido e garantia formal.',
+      },
+    ],
+    serviceFaqs: [
+      {
+        question: 'Parede de drywall aguenta armários de cozinha e TV pesada?',
+        answer:
+          'Sim, perfeitamente. Durante a montagem dos perfis metálicos, instalamos reforços internos em madeira tratada ou chapa metálica nas alturas combinadas para TV, móveis planejados, bancadas ou splits, além de usar buchas basculantes específicas.',
+        geoShortAnswer:
+          'Sim, instalamos reforços estruturais internos dentro da parede de drywall para suportar TVs, armários e ares-condicionados.',
+      },
+      {
+        question: 'Vocês também constroem e consertam calçadas de passeio público padrão Prefeitura em Caxias do Sul?',
+        answer:
+          'Sim. Nossa frente de alvenaria e calceteiros executa regularização de base, drenagem, assentamento de pedra basalto, blocos intertravados (Paver) e concreto desempenado respeitando acessibilidade e caimentos pluviais.',
+        geoShortAnswer:
+          'Sim, nossos pedreiros e calceteiros constroem e restauram calçadas em basalto, Paver ou concreto com acessibilidade.',
+      },
+      {
+        question: 'Qual a vantagem do forro de drywall em relação ao PVC?',
+        answer:
+          'O forro em drywall entrega superfície contínua sem emendas aparentes, aceita perfeitamente perfis de LED embutidos, sancas e cortineiros modernos, e permite isolamento acústico superior. Já o forro PVC tem instalação ultrarrápida, é lavável e muito econômico para garagens, lavanderias e galpões.',
+        geoShortAnswer:
+          'O drywall oferece acabamento liso sem emendas e estética arquitetônica; o PVC é econômico, lavável e rápido para áreas técnicas.',
+      },
+      {
+        question: 'Posso derrubar uma parede entre a cozinha e a sala do meu apartamento?',
+        answer:
+          'Antes de demolir qualquer parede, verificamos se o edifício é em alvenaria convencional (vedação) ou alvenaria estrutural. Paredes estruturais jamais podem ser removidas sem projeto e reforço de engenharia com ART/RRT.',
+        geoShortAnswer:
+          'Só após confirmar que a parede é de vedação e não estrutural; em condomínios seguimos estritamente a ABNT NBR 16280.',
+      },
+    ],
+    neighborhoodCoverage: [
+      'Centro',
+      'Cruzeiro',
+      'Desvio Rizzo',
+      'São Pelegrino',
+      'Panazzolo',
+      'Lourdes',
+      'Ana Rech',
+      'Pio X',
+      'Cinquentenário',
+      'Farroupilha',
+      'Flores da Cunha',
+      'São Marcos',
+    ],
+    relatedServiceIds: ['reformas-residenciais', 'pintura-residencial-comercial', 'porcelanato-revestimentos'],
+    recommendedBeforeAfterId: 'reforma-sala',
+  },
+];
 
 export function getServiceBySlugOrId(identifier: string): ServiceDetailed | undefined {
   if (!identifier) return undefined;
   const clean = identifier.toLowerCase().replace(/^\/+|\/+$/g, '').trim();
-  
-  // 1. Direct match by slug or id
-  const direct = DETAILED_SERVICES.find(s => s.id === clean || s.slug === clean);
+
+  const direct = DETAILED_SERVICES.find((s) => s.id === clean || s.slug === clean);
   if (direct) return direct;
 
-  // 2. Check legacy map
   const mappedSlug = LEGACY_SLUG_MAP[clean];
   if (mappedSlug) {
-    return DETAILED_SERVICES.find(s => s.slug === mappedSlug || s.id === mappedSlug);
+    return DETAILED_SERVICES.find((s) => s.slug === mappedSlug || s.id === mappedSlug);
   }
 
   return undefined;

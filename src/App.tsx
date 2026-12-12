@@ -31,6 +31,12 @@ const PrivacyPolicyModal = lazy(() =>
 const LazyBioPage = lazy(() =>
   import('./components/BioPage').then((module) => ({ default: module.BioPage }))
 );
+const LazyIaPage = lazy(() =>
+  import('./components/IaPage').then((module) => ({ default: module.IaPage }))
+);
+const LazyComparacaoPage = lazy(() =>
+  import('./components/ComparacaoPage').then((module) => ({ default: module.ComparacaoPage }))
+);
 
 export interface AppSsrComponents {
   ServicePage?: React.ComponentType<{
@@ -43,6 +49,16 @@ export interface AppSsrComponents {
   }>;
   NotFoundPage?: React.ComponentType;
   BioPage?: React.ComponentType;
+  IaPage?: React.ComponentType<{
+    onBackToHome: () => void;
+    onNavigateToService?: (serviceId: string) => void;
+    onNavigateToComparacao?: () => void;
+  }>;
+  ComparacaoPage?: React.ComponentType<{
+    onBackToHome: () => void;
+    onNavigateToIa?: () => void;
+    onNavigateToService?: (serviceId: string) => void;
+  }>;
 }
 
 interface AppProps {
@@ -98,6 +114,14 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
 
     if (trimmed === 'bio') {
       return { type: 'bio' as const, serviceId: null };
+    }
+
+    if (trimmed === 'ia') {
+      return { type: 'ia' as const, serviceId: null };
+    }
+
+    if (trimmed === 'comparacao-reformas-caxias-do-sul') {
+      return { type: 'comparacao' as const, serviceId: null };
     }
 
     if (trimmed === '404' || trimmed === '404.html') {
@@ -161,24 +185,46 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
     }
   };
 
+  const navigateToIa = () => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/ia/');
+    }
+    setRouteState({ type: 'ia', serviceId: null });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const navigateToComparacao = () => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/comparacao-reformas-caxias-do-sul/');
+    }
+    setRouteState({ type: 'comparacao', serviceId: null });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const ActiveServicePage = ssrComponents?.ServicePage ?? LazyServicePage;
   const ActiveTrabalheConosco = ssrComponents?.TrabalheConosco ?? LazyTrabalheConosco;
   const ActiveNotFoundPage = ssrComponents?.NotFoundPage ?? LazyNotFoundPage;
   const ActiveBioPage = ssrComponents?.BioPage ?? LazyBioPage;
+  const ActiveIaPage = ssrComponents?.IaPage ?? LazyIaPage;
+  const ActiveComparacaoPage = ssrComponents?.ComparacaoPage ?? LazyComparacaoPage;
 
   if (routeState.type === 'bio') {
     if (ssrComponents?.BioPage) {
       return <ActiveBioPage />;
     }
     return (
-      <Suspense fallback={<div className="min-h-screen bg-[#170F3D]" />}>
+      <Suspense fallback={<div className="min-h-screen bg-[#0D0F12]" />}>
         <ActiveBioPage />
       </Suspense>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-mist text-indigo-950 font-sans selection:bg-indigo-200 selection:text-indigo-950 relative">
+    <div className="min-h-screen flex flex-col bg-ivory text-obsidian font-sans selection:bg-amber-luxury/25 selection:text-obsidian relative">
       <Header
         onNavigateHome={navigateToHome}
         onNavigateTrabalheConosco={navigateToTrabalheConosco}
@@ -186,12 +232,12 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
         isTrabalheConosco={routeState.type === 'trabalhe-conosco'}
       />
 
-      <main id="main-content" className="flex-grow pt-16 sm:pt-20">
+      <main id="main-content" className="flex-grow pt-16 sm:pt-[72px]">
         {routeState.type === 'trabalhe-conosco' ? (
           ssrComponents?.TrabalheConosco ? (
             <ActiveTrabalheConosco onBackToHome={navigateToHome} />
           ) : (
-            <Suspense fallback={<div className="min-h-[60vh] bg-mist" />}>
+            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
               <ActiveTrabalheConosco onBackToHome={navigateToHome} />
             </Suspense>
           )
@@ -203,10 +249,42 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
               onNavigateToService={navigateToService}
             />
           ) : (
-            <Suspense fallback={<div className="min-h-[60vh] bg-mist" />}>
+            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
               <ActiveServicePage
                 serviceId={routeState.serviceId}
                 onBackToHome={navigateToHome}
+                onNavigateToService={navigateToService}
+              />
+            </Suspense>
+          )
+        ) : routeState.type === 'ia' ? (
+          ssrComponents?.IaPage ? (
+            <ActiveIaPage
+              onBackToHome={navigateToHome}
+              onNavigateToService={navigateToService}
+              onNavigateToComparacao={navigateToComparacao}
+            />
+          ) : (
+            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
+              <ActiveIaPage
+                onBackToHome={navigateToHome}
+                onNavigateToService={navigateToService}
+                onNavigateToComparacao={navigateToComparacao}
+              />
+            </Suspense>
+          )
+        ) : routeState.type === 'comparacao' ? (
+          ssrComponents?.ComparacaoPage ? (
+            <ActiveComparacaoPage
+              onBackToHome={navigateToHome}
+              onNavigateToIa={navigateToIa}
+              onNavigateToService={navigateToService}
+            />
+          ) : (
+            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
+              <ActiveComparacaoPage
+                onBackToHome={navigateToHome}
+                onNavigateToIa={navigateToIa}
                 onNavigateToService={navigateToService}
               />
             </Suspense>
@@ -215,7 +293,7 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
           ssrComponents?.NotFoundPage ? (
             <ActiveNotFoundPage />
           ) : (
-            <Suspense fallback={<div className="min-h-[60vh] bg-mist" />}>
+            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
               <ActiveNotFoundPage />
             </Suspense>
           )
@@ -240,6 +318,8 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
         onOpenPrivacyPolicy={() => setPrivacyModalOpen(true)}
         onSelectService={navigateToService}
         onNavigateTrabalheConosco={navigateToTrabalheConosco}
+        onNavigateIa={navigateToIa}
+        onNavigateComparacao={navigateToComparacao}
       />
 
       <FloatingWhatsApp />

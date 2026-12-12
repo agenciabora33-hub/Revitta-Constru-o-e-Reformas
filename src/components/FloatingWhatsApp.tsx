@@ -1,14 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { createWhatsAppUrl } from '../data/revittaData';
+import { createWhatsAppUrl, createServiceCityWhatsAppUrl } from '../data/revittaData';
+import { resolveServiceLink } from '../data/serviceLinks';
 
 export const FloatingWhatsApp: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipDismissed, setTooltipDismissed] = useState(false);
+  const [waUrl, setWaUrl] = useState(() => createWhatsAppUrl());
 
   useEffect(() => {
-    // Show button after 600ms or on scroll as specified in PRD §8
+    // Update contextual WhatsApp message based on current route
+    if (typeof window !== 'undefined') {
+      const slug = window.location.pathname.replace(/^\/+|\/+$/g, '');
+      const matched = resolveServiceLink(slug);
+      if (matched) {
+        setWaUrl(createServiceCityWhatsAppUrl(matched.title, 'Caxias do Sul'));
+      } else if (slug === 'trabalhe-conosco') {
+        setWaUrl(
+          createWhatsAppUrl(
+            'Olá! Vi a página Trabalhe Conosco da Revitta e gostaria de informações sobre cadastro de parceiro.'
+          )
+        );
+      } else {
+        setWaUrl(createWhatsAppUrl());
+      }
+    }
+
     const timer = setTimeout(() => {
       setIsVisible(true);
     }, 600);
@@ -19,7 +37,6 @@ export const FloatingWhatsApp: React.FC = () => {
 
     window.addEventListener('scroll', handleScroll, { once: true, passive: true });
 
-    // Show tooltip after 4s (if not dismissed)
     const tooltipTimer = setTimeout(() => {
       setShowTooltip(true);
     }, 4000);
@@ -32,17 +49,15 @@ export const FloatingWhatsApp: React.FC = () => {
   }, []);
 
   const handleClick = () => {
-    // Dismiss tooltip on click
     setShowTooltip(false);
     setTooltipDismissed(true);
 
-    // Trigger analytics event as specified in PRD §8
     try {
       if (typeof window !== 'undefined') {
         const win = window as unknown as { gtag?: (...args: unknown[]) => void };
         win.gtag?.('event', 'whatsapp_click', {
           source: 'floating',
-          event_category: 'conversion'
+          event_category: 'conversion',
         });
       }
     } catch {
@@ -57,35 +72,30 @@ export const FloatingWhatsApp: React.FC = () => {
     setTooltipDismissed(true);
   };
 
-  const waUrl = createWhatsAppUrl();
-
   return (
     <div
       className={`fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-50 flex items-center gap-3 transition-all duration-500 pointer-events-auto ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >
-      {/* Tooltip popping after 4s as specified in PRD §8 */}
       {showTooltip && !tooltipDismissed && (
-        <div 
-          className="relative hidden sm:flex items-center gap-2 bg-indigo-950 text-white text-xs font-semibold py-2 px-3.5 rounded-xl shadow-xl border border-indigo-800 animate-in fade-in slide-in-from-right-3 duration-300 select-none max-w-xs"
+        <div
+          className="relative hidden sm:flex items-center gap-2 bg-obsidian text-ivory text-xs font-semibold py-2 px-3.5 rounded-xl shadow-xl border border-white/15 select-none max-w-xs"
           role="status"
         >
           <span>Orçamento no WhatsApp</span>
           <button
             type="button"
             onClick={handleDismissTooltip}
-            className="text-indigo-400 hover:text-white p-0.5 rounded-md focus:outline-none"
+            className="text-stone-400 hover:text-white p-0.5 rounded-md focus:outline-none cursor-pointer"
             aria-label="Fechar aviso"
           >
             <X className="w-3 h-3" />
           </button>
-          {/* Tooltip triangle indicator */}
-          <div className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-0 h-0 border-y-[6px] border-y-transparent border-l-[6px] border-l-indigo-950" />
+          <div className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-0 h-0 border-y-[6px] border-y-transparent border-l-[6px] border-l-obsidian" />
         </div>
       )}
 
-      {/* Floating Action Button */}
       <a
         id="wa-float"
         href={waUrl}
@@ -93,9 +103,8 @@ export const FloatingWhatsApp: React.FC = () => {
         rel="noopener noreferrer"
         onClick={handleClick}
         aria-label="Pedir orçamento no WhatsApp"
-        className="wa-pulse relative flex items-center justify-center w-[60px] h-[60px] sm:w-[64px] sm:h-[64px] rounded-full bg-wa-green hover:bg-[#20bd5a] text-white shadow-2xl shadow-wa-green/40 active:scale-95 transition-all focus:outline-none focus:ring-4 focus:ring-wa-green/30"
+        className="wa-pulse relative flex items-center justify-center w-[60px] h-[60px] sm:w-[64px] sm:h-[64px] rounded-full bg-wa-green hover:bg-wa-green-dark text-white shadow-2xl shadow-wa-green/40 active:scale-95 transition-all focus:outline-none focus:ring-4 focus:ring-wa-green/30"
       >
-        {/* Official WhatsApp Glyph specified in PRD §8 */}
         <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true">
           <path
             fill="#fff"
@@ -103,7 +112,6 @@ export const FloatingWhatsApp: React.FC = () => {
           />
         </svg>
 
-        {/* Small live badge */}
         <span className="absolute -top-1 -right-1 flex h-4 w-4">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
           <span className="relative inline-flex rounded-full h-4 w-4 bg-white border-2 border-wa-green" />

@@ -19,11 +19,9 @@ import {
 import {
   SERVICES,
   CITIES,
-  createWhatsAppUrl,
   createServiceCityWhatsAppUrl,
 } from '../data/revittaData';
 import { resolveServiceLink } from '../data/serviceLinks';
-import { SparkleIcon } from './SparkleIcon';
 import { SectionReveal } from './SectionReveal';
 
 const iconMap: Record<string, React.ElementType> = {
@@ -49,11 +47,11 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
   const [selectedCity, setSelectedCity] = useState<string>(CITIES[0].name);
 
   const categories = [
-    { id: 'todos', label: 'Todos os 10 serviços' },
-    { id: 'civil', label: 'Construção & Civil' },
+    { id: 'todos', label: 'Todas as 12 Especialidades' },
+    { id: 'civil', label: 'Obras, Telhados & Industrial' },
     { id: 'instalacoes', label: 'Elétrica & Hidráulica' },
-    { id: 'acabamentos', label: 'Pisos, Drywall & Pintura' },
-    { id: 'manutencao', label: 'Manutenção & Reparos' },
+    { id: 'acabamentos', label: 'Porcelanato, Pisos & Pintura' },
+    { id: 'manutencao', label: 'Condomínios & Fachadas' },
   ];
 
   const filteredServices =
@@ -66,46 +64,44 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
   return (
     <section
       id="servicos"
-      className="bg-mist relative"
-      style={{ paddingTop: '30px', paddingBottom: '30px' }}
+      className="bg-ivory relative py-14 sm:py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionReveal>
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100/90 text-indigo-700 text-xs font-bold tracking-wide uppercase mb-3 border border-indigo-200/50">
-              <SparkleIcon className="w-3.5 h-3.5 text-indigo-700" />
-              <span>Soluções Especializadas em Caxias do Sul</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-indigo-950 tracking-tight">
-              Obras e reformas sob medida para o padrão da Serra Gaúcha
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+            <span className="inline-block border-b-2 border-amber-luxury pb-1 text-amber-luxury text-xs font-bold tracking-[0.16em] uppercase mb-3">
+              Hub Técnico em Caxias do Sul
+            </span>
+            <h2 className="text-fluid-h2 font-bold font-display text-obsidian tracking-tight">
+              12 frentes especializadas sob uma única coordenação de engenharia
             </h2>
-            <p className="text-base sm:text-lg text-gray-600 mt-4 leading-relaxed">
-              Equipe própria para instalações elétricas, hidráulica, reformas completas, telhados resistentes a granizo e ventanias, e acabamentos finos. Atendimento rápido em Caxias do Sul, Farroupilha, Flores da Cunha e São Marcos.
+            <p className="text-base sm:text-lg text-stone-600 mt-4 leading-relaxed">
+              Do apartamento no Centro ao pavilhão no Distrito Industrial: atuamos com pedreiros, eletricistas, encanadores, azulejistas, pintores, telhadistas e calceteiros próprios em Caxias do Sul, Farroupilha e Flores da Cunha.
             </p>
 
-            {/* Interactive Fast Estimator Selector Tool */}
-            <div className="mt-8 p-6 sm:p-7 bg-white rounded-3xl border border-indigo-100 shadow-xl shadow-indigo-950/5 text-left transition-all hover:shadow-2xl hover:shadow-indigo-950/10">
-              <div className="flex items-center gap-2 text-indigo-950 font-bold text-sm sm:text-base mb-2">
-                <Sparkles className="w-4.5 h-4.5 text-wa-green" />
-                <span>Simulador Rápido de Orçamento por Cidade</span>
+            {/* Fast Estimator Selector */}
+            <div className="mt-8 p-6 sm:p-7 bg-white rounded-2xl border border-stone-200/90 shadow-lg shadow-obsidian/5 text-left">
+              <div className="flex items-center gap-2 text-obsidian font-bold text-sm sm:text-base mb-1.5">
+                <Sparkles className="w-4 h-4 text-amber-luxury" />
+                <span>Simulador Direto de Orçamento por Cidade</span>
               </div>
-              <p className="text-xs sm:text-sm text-gray-600 mb-4">
-                Selecione o serviço e sua cidade para gerar o link direto do WhatsApp já com a solicitação técnica pré-preenchida:
+              <p className="text-xs sm:text-sm text-stone-600 mb-5">
+                Escolha a especialidade e a cidade para abrir o WhatsApp com sua solicitação técnica pronta:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-center">
                 <div>
                   <label
                     htmlFor="service-select"
-                    className="block text-xs font-bold text-indigo-950 mb-1.5 uppercase tracking-wide"
+                    className="block text-[11px] font-bold text-obsidian mb-1.5 uppercase tracking-wider"
                   >
-                    Serviço Solicitado
+                    Especialidade
                   </label>
                   <select
                     id="service-select"
                     value={selectedService}
                     onChange={(e) => setSelectedService(e.target.value)}
-                    className="w-full bg-mist border border-indigo-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-indigo-950 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-700 cursor-pointer"
+                    className="w-full bg-ivory border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-obsidian font-semibold focus:outline-none focus:ring-2 focus:ring-amber-luxury cursor-pointer"
                   >
                     {SERVICES.map((s) => (
                       <option key={s.id} value={s.title}>
@@ -118,15 +114,15 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                 <div>
                   <label
                     htmlFor="city-select"
-                    className="block text-xs font-bold text-indigo-950 mb-1.5 uppercase tracking-wide"
+                    className="block text-[11px] font-bold text-obsidian mb-1.5 uppercase tracking-wider"
                   >
-                    Cidade de Atendimento:
+                    Cidade de Atendimento
                   </label>
                   <select
                     id="city-select"
                     value={selectedCity}
                     onChange={(e) => setSelectedCity(e.target.value)}
-                    className="w-full bg-mist border border-indigo-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-indigo-950 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-700 cursor-pointer"
+                    className="w-full bg-ivory border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-obsidian font-semibold focus:outline-none focus:ring-2 focus:ring-amber-luxury cursor-pointer"
                   >
                     {CITIES.map((c) => (
                       <option key={c.name} value={c.name}>
@@ -142,7 +138,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                     href={fastWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 bg-wa-green hover:bg-[#20bd5a] text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 bg-wa-green hover:bg-wa-green-dark text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md transition-all duration-200 active:scale-[0.98] cursor-pointer"
                   >
                     <MessageSquare className="w-4 h-4 fill-white" />
                     <span>Pedir Proposta no WhatsApp</span>
@@ -150,15 +146,15 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3.5 border-t border-indigo-50 flex items-center gap-2 text-xs text-gray-500">
-                <MapPin className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
+              <div className="mt-4 pt-3.5 border-t border-stone-100 flex items-center gap-2 text-xs text-stone-500">
+                <MapPin className="w-3.5 h-3.5 text-amber-luxury shrink-0" />
                 <span>
-                  Atendimento presencial em todos os bairros de Caxias do Sul e cidades conurbadas da Serra
+                  Base operacional na Rua Pinheiro Machado, 1640 – Centro, Caxias do Sul
                 </span>
               </div>
             </div>
 
-            {/* Filter tabs */}
+            {/* Category Filter Tabs */}
             <div className="flex flex-wrap items-center justify-center gap-2 mt-10">
               {categories.map((cat) => (
                 <button
@@ -167,8 +163,8 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     activeCategory === cat.id
-                      ? 'bg-indigo-700 text-white shadow-md shadow-indigo-700/20'
-                      : 'bg-white text-indigo-950 hover:bg-indigo-50 border border-indigo-100 shadow-sm'
+                      ? 'bg-obsidian text-ivory shadow-md'
+                      : 'bg-white text-obsidian hover:bg-stone-100 border border-stone-200'
                   }`}
                 >
                   {cat.label}
@@ -178,11 +174,11 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
           </div>
         </SectionReveal>
 
-        {/* 10 Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* 12 Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filteredServices.map((service) => {
             const IconComponent = iconMap[service.iconName] || Building2;
-            const serviceWaUrl = createWhatsAppUrl();
+            const serviceWaUrl = createServiceCityWhatsAppUrl(service.title, 'Caxias do Sul');
             const detailedSrv = resolveServiceLink(service.id);
             const targetSlug = detailedSrv?.slug || service.id;
 
@@ -190,34 +186,34 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
               <div
                 key={service.id}
                 id={`card-servico-${service.id}`}
-                className="bg-white rounded-3xl p-6 sm:p-7 border border-indigo-100 shadow-sm hover:shadow-xl hover:shadow-indigo-950/8 hover:border-indigo-300 hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between group"
+                className="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200/90 shadow-sm hover:shadow-xl hover:shadow-obsidian/8 hover:border-amber-luxury/50 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-indigo-100/80 text-indigo-700 flex items-center justify-center group-hover:bg-indigo-700 group-hover:text-white transition-colors duration-300 shadow-sm">
+                    <div className="w-12 h-12 rounded-xl bg-obsidian text-amber-bright flex items-center justify-center group-hover:bg-amber-luxury group-hover:text-white transition-colors duration-200">
                       <IconComponent className="w-6 h-6" />
                     </div>
 
                     {service.popular && (
-                      <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-100">
-                        Mais Solicitado na Serra
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-luxury border-b border-amber-luxury/40 pb-0.5">
+                        Alta Demanda
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold font-display text-indigo-950 group-hover:text-indigo-700 transition-colors">
+                  <h3 className="text-lg sm:text-xl font-bold font-display text-obsidian group-hover:text-amber-luxury transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 mt-2.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
                     {service.shortDesc}
                   </p>
-                  <p className="text-xs text-gray-600/90 mt-2 font-normal leading-relaxed border-t border-indigo-50 pt-2">
+                  <p className="text-xs text-stone-500 mt-2 font-normal leading-relaxed border-t border-stone-100 pt-2">
                     {service.longDesc}
                   </p>
 
-                  <div className="mt-4 space-y-1.5 border-t border-indigo-50 pt-3">
+                  <div className="mt-4 space-y-1.5 border-t border-stone-100 pt-3">
                     {service.highlights.map((item, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-indigo-950">
+                      <div key={i} className="flex items-center gap-2 text-xs text-obsidian">
                         <Check className="w-3.5 h-3.5 text-wa-green shrink-0" />
                         <span>{item}</span>
                       </div>
@@ -225,57 +221,26 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-indigo-100 space-y-2.5">
-                  {service.id === 'reformas-gerais' ? (
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <a
-                        href="/reformas-residenciais-caxias-do-sul/"
-                        onClick={(e) => {
-                          if (onSelectService) {
-                            e.preventDefault();
-                            onSelectService('reformas-residenciais');
-                          }
-                        }}
-                        className="flex items-center justify-center gap-1 text-[11px] font-bold text-indigo-700 hover:text-indigo-950 py-1.5 px-2 rounded-lg bg-indigo-50/70 hover:bg-indigo-100/80 transition-colors cursor-pointer"
-                      >
-                        <span>Residenciais</span>
-                        <ArrowRight className="w-3 h-3 shrink-0" />
-                      </a>
-                      <a
-                        href="/reformas-comerciais-caxias-do-sul/"
-                        onClick={(e) => {
-                          if (onSelectService) {
-                            e.preventDefault();
-                            onSelectService('reformas-comerciais');
-                          }
-                        }}
-                        className="flex items-center justify-center gap-1 text-[11px] font-bold text-indigo-700 hover:text-indigo-950 py-1.5 px-2 rounded-lg bg-indigo-50/70 hover:bg-indigo-100/80 transition-colors cursor-pointer"
-                      >
-                        <span>Comerciais</span>
-                        <ArrowRight className="w-3 h-3 shrink-0" />
-                      </a>
-                    </div>
-                  ) : (
-                    <a
-                      href={`/${targetSlug}/`}
-                      onClick={(e) => {
-                        if (onSelectService) {
-                          e.preventDefault();
-                          onSelectService(detailedSrv?.id || service.id);
-                        }
-                      }}
-                      className="w-full flex items-center justify-center gap-1.5 text-xs font-bold text-indigo-700 hover:text-indigo-950 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors cursor-pointer"
-                    >
-                      <span>Ver especificações e normas técnicas</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
+                <div className="mt-6 pt-4 border-t border-stone-100 space-y-2.5">
+                  <a
+                    href={`/${targetSlug}/`}
+                    onClick={(e) => {
+                      if (onSelectService) {
+                        e.preventDefault();
+                        onSelectService(detailedSrv?.id || service.id);
+                      }
+                    }}
+                    className="w-full flex items-center justify-center gap-1.5 text-xs font-bold text-obsidian hover:text-amber-luxury py-2 rounded-xl bg-ivory hover:bg-stone-100 border border-stone-200/70 transition-colors cursor-pointer"
+                  >
+                    <span>Ver detalhes e normas técnicas</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
 
                   <a
                     href={serviceWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 bg-wa-green hover:bg-[#20bd5a] text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-sm hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 bg-wa-green hover:bg-wa-green-dark text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-sm transition-all active:scale-[0.98] cursor-pointer"
                     aria-label={`Orçar ${service.title} no WhatsApp`}
                   >
                     <MessageSquare className="w-4 h-4 fill-white" />

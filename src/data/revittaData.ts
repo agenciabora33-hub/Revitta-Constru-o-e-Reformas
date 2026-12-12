@@ -1,9 +1,9 @@
 import { ServiceItem, CityCoverage, ProcessStep, FaqItem, ReviewItem, BeforeAfterItem } from '../types';
 
 export const COMPANY_INFO = {
-  name: "Revitta Caxias",
+  name: "Revitta Construção e Reformas | P/ Comércio, Indústria e Residência",
   shortName: "Revitta Caxias",
-  brand: "Revitta Caxias",
+  brand: "Revitta Construção e Reformas",
   cnpj: "50.463.095/0001-58",
   foundedDate: "Abril de 2020",
   phoneRaw: "5554992162361",
@@ -25,7 +25,8 @@ export const COMPANY_INFO = {
     instagram: "https://www.instagram.com/revittacaxias/",
     facebook: "https://www.facebook.com/revittacaxias",
     linkedin: "https://www.linkedin.com/company/revittacaxias/",
-    google: "https://share.google/ucyC2x8xcNpm4zoXG"
+    google: "https://profile.google.com/@revittacaxias",
+    googleShare: "https://share.google/ucyC2x8xcNpm4zoXG"
   },
   technicalManagerPlaceholder: "[NOME + REGISTRO CREA/CFT]"
 };
@@ -34,122 +35,143 @@ export const CITIES: CityCoverage[] = [
   {
     name: "Caxias do Sul",
     cep: "95020-170",
-    highlight: "Sede central com atendimento presencial e avaliação rápida.",
-    focus: "Residencial, Comercial e Predial no Centro e bairros"
+    highlight: "Foco principal: sede no Centro com equipes dedicadas em todos os bairros e distritos industriais.",
+    focus: "Reformas residenciais, lojas, indústrias, condomínios e imobiliárias"
   },
   {
     name: "Farroupilha",
     cep: "95180-000",
-    highlight: "Equipe volante com deslocamento diário e pontual.",
-    focus: "Reformas completas, telhados, alvenaria e elétrica"
-  },
-  {
-    name: "São Marcos",
-    cep: "95190-000",
-    highlight: "Atendimento ágil para imóveis residenciais e galpões.",
-    focus: "Manutenção estrutural, hidráulica e acabamentos"
+    highlight: "Atendimento complementar diário com deslocamento direto de Caxias do Sul.",
+    focus: "Reformas completas, galpões, telhados, alvenaria e elétrica"
   },
   {
     name: "Flores da Cunha",
     cep: "95270-000",
-    highlight: "Atendimento no local mediante agendamento e avaliação prévia pelo WhatsApp.",
-    focus: "Pinturas, forros, pisos vinílicos e restauração"
+    highlight: "Atendimento complementar programado para obras residenciais e comerciais.",
+    focus: "Pinturas, porcelanatos, pisos vinílicos e restauração"
+  },
+  {
+    name: "São Marcos",
+    cep: "95190-000",
+    highlight: "Cobertura regional agendada para pavilhões, condomínios e residências.",
+    focus: "Manutenção industrial, elétrica, hidráulica e coberturas"
   }
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "reformas-gerais",
-    title: "Reformas residenciais e comerciais",
-    shortDesc: "Gestão completa da obra da demolição ao acabamento de alto padrão sem dor de cabeça.",
-    longDesc: "Planejamento estruturado com cronograma físico-financeiro, compra consciente de insumos, acompanhamento técnico rigoroso e equipe própria multidisciplinar.",
-    highlights: ["Gestão completa da obra", "Projetos residenciais e comerciais", "Cronograma com prazos fixos", "Sem cobranças surpresa"],
+    id: "reformas-residenciais",
+    title: "Reformas Residenciais",
+    shortDesc: "Gestão completa de casas e apartamentos em Caxias do Sul, da demolição ao acabamento de alto padrão.",
+    longDesc: "Hub multidisciplinar com equipe própria de pedreiros, eletricistas, encanadores, azulejistas e pintores sob cronograma contratual.",
+    highlights: ["Gestão única de ponta a ponta", "Conformidade ABNT NBR 16280", "Cronograma fixo em contrato", "Canteiro isolado e limpo"],
     iconName: "Building2",
     category: "civil",
     popular: true
   },
   {
+    id: "reformas-comerciais",
+    title: "Reformas Comerciais e Empresariais",
+    shortDesc: "Obras ágeis para lojas, escritórios, clínicas e salas comerciais sem atrasar sua inauguração.",
+    longDesc: "Execução coordenada inclusive em turnos noturnos e fins de semana, integrando layout, elétrica comercial, drywall e pisos.",
+    highlights: ["Turnos estendidos e noturnos", "Elétrica comercial e luminotécnica", "Acessibilidade NBR 9050", "Nota Fiscal PJ e documentação"],
+    iconName: "Building2",
+    category: "civil",
+    popular: true
+  },
+  {
+    id: "reformas-industriais",
+    title: "Reformas e Manutenção Industrial",
+    shortDesc: "Adequação de pavilhões, pisos industriais, telhados metálicos e infraestrutura em distritos fabris.",
+    longDesc: "Equipes habilitadas em NR-10 e NR-35 para intervir com segurança em fábricas, galpões logísticos e indústrias metalmecânicas.",
+    highlights: ["Pisos epóxi e alta resistência", "Coberturas metálicas e exaustores", "Infraestrutura elétrica pesada", "Segurança NR-10 / NR-35"],
+    iconName: "ShieldCheck",
+    category: "civil"
+  },
+  {
+    id: "manutencao-predial",
+    title: "Manutenção Predial e Condomínios",
+    shortDesc: "Planos preventivos e corretivos para síndicos, condomínios e imobiliárias em Caxias do Sul.",
+    longDesc: "Vistorias técnicas, reparos em áreas comuns, vistorias de saída de locação, fachadas e plantão emergencial estruturado.",
+    highlights: ["Contratos para condomínios", "Suporte ágil para imobiliárias", "Relatórios fotográficos e ART", "Prioridade em emergências"],
+    iconName: "ShieldCheck",
+    category: "manutencao",
+    popular: true
+  },
+  {
+    id: "reforma-telhados",
+    title: "Conserto e Reparo de Telhados e Calhas",
+    shortDesc: "Contenção definitiva de goteiras, troca de telhas pós-granizo, rufos, calhas e manta térmica.",
+    longDesc: "Vedação completa para resistir às tempestades e amplitudes térmicas de Caxias do Sul com equipes certificadas em altura.",
+    highlights: ["Atendimento pós-granizo e ventania", "Calhas e rufos em galvalume", "Manta térmica aluminizada", "Teste de estanqueidade"],
+    iconName: "Home",
+    category: "civil",
+    popular: true
+  },
+  {
+    id: "porcelanato-revestimentos",
+    title: "Colocação de Porcelanato e Revestimentos",
+    shortDesc: "Azulejistas especializados em grandes formatos, cortes em 45°, nichos esculpidos e nivelamento a laser.",
+    longDesc: "Assentamento com dupla colagem, argamassa AC-III e niveladores de precisão para banheiros, cozinhas, salas e fachadas.",
+    highlights: ["Grandes formatos e retificados", "Cortes em meia-esquadria (45°)", "Impermeabilização de áreas úmidas", "Rejunte epóxi ou acrílico"],
+    iconName: "Layers",
+    category: "acabamentos",
+    popular: true
+  },
+  {
+    id: "piso-vinilico-laminado",
+    title: "Instalação de Piso Vinílico e Laminado",
+    shortDesc: "Conforto térmico para o inverno caxiense com argamassa autonivelante e rodapés impecáveis.",
+    longDesc: "Preparação de contrapiso sem poeira excessiva, instalação colada ou clicada sobre cerâmica antiga e acabamento em 45 graus.",
+    highlights: ["Argamassa autonivelante de base", "Sobre cerâmica sem quebra-quebra", "Rodapés em poliestireno", "Isolamento térmico e acústico"],
+    iconName: "Layers",
+    category: "acabamentos"
+  },
+  {
+    id: "pintura-residencial-comercial",
+    title: "Pintura Residencial e Comercial",
+    shortDesc: "Massa corrida com lixamento aspirado, pintura Airless, efeitos decorativos e tintas laváveis.",
+    longDesc: "Proteção rigorosa de pisos, rodapés e esquadrias com tintas anti-mofo preparadas para a umidade da Serra Gaúcha.",
+    highlights: ["Lixamento aspirado sem pó", "Acabamento liso sistema Airless", "Proteção 100% de móveis e pisos", "Tintas premium anti-mofo"],
+    iconName: "Paintbrush",
+    category: "acabamentos"
+  },
+  {
+    id: "pintura-predial-industrial",
+    title: "Pintura Predial e Industrial",
+    shortDesc: "Restauração de fachadas de edifícios, lavagem em alta pressão, tratamento de trincas e pintura epóxi.",
+    longDesc: "Equipes com certificação NR-35 para pintura externa elastomérica, demarcação fabril e proteção anticorrosiva de estruturas.",
+    highlights: ["Fachadas de condomínios e prédios", "Tintas elastoméricas hidrorrepelentes", "Epóxi e poliuretano industrial", "Ancoragem e balancim NR-35"],
+    iconName: "Paintbrush",
+    category: "manutencao"
+  },
+  {
     id: "instalacoes-eletricas",
-    title: "Instalações elétricas",
-    shortDesc: "Quadros de distribuição, fiação certificada, iluminação técnica e segurança total.",
-    longDesc: "Dimensionamento correto de circuitos para residências, escritórios e indústrias, substituição de fiação antiga, DPS, tomadas 20A e plantão de emergência.",
-    highlights: ["Quadros de comando e DR", "Iluminação LED e perfis embutidos", "Revisão e laudo de carga", "Emergência 24h para curto-circuito"],
+    title: "Instalação e Manutenção Elétrica",
+    shortDesc: "Eletricistas NR-10 para quadros de distribuição, fiação certificada, iluminação LED e emergência 24h.",
+    longDesc: "Dimensionamento de carga NBR 5410, proteção DR e DPS, circuitos dedicados para ar-condicionado e adequação padrão RGE.",
+    highlights: ["Quadros de comando com DR e DPS", "Troca de fiação e padrão RGE", "Termografia de conexões", "Plantão emergencial 24h"],
     iconName: "Zap",
     category: "instalacoes",
     popular: true
   },
   {
     id: "encanamento-hidraulica",
-    title: "Encanamento e hidráulica",
-    shortDesc: "Localização precisa de vazamentos, novas redes de água quente/fria e esgoto.",
-    longDesc: "Instalação de tubulações termofusão (PPR/PEX), caixas d'água, registros, louças sanitárias, desentupimentos preventivos e contenção de vazamentos 24h.",
-    highlights: ["Caça-vazamentos estruturado", "Redes PPR, CPVC e PVC", "Instalação de válvulas e metais", "Atendimento emergencial 24h"],
+    title: "Reparo Hidráulico e Caça-Vazamentos",
+    shortDesc: "Localização de vazamentos com geofone digital sem quebra-quebra, termofusão PPR e desentupimentos.",
+    longDesc: "Atendimento rápido para redes de água quente/fria, esgoto, caixas d'água e laudo técnico para revisão de fatura SAMAE.",
+    highlights: ["Geofone sem quebrar paredes", "Redes em PPR, CPVC e PEX", "Desentupimento técnico limpo", "Atendimento emergencial 24h"],
     iconName: "Droplets",
     category: "instalacoes"
   },
   {
-    id: "reforma-telhados",
-    title: "Reforma de telhados",
-    shortDesc: "Impermeabilização, troca de telhas, rufos, calhas e contenção de goteiras.",
-    longDesc: "Restauração de madeiramento e estrutura metálica, instalação de manta térmica e asfáltica, limpeza técnica e vedação completa contra o clima da Serra Gaúcha.",
-    highlights: ["Substituição de telhas e telhas sanduíche", "Calhas, rufos e condutores", "Manta térmica e isolamento", "Manutenção preventiva pós-inverno"],
-    iconName: "Home",
-    category: "civil"
-  },
-  {
-    id: "pisos-acabamentos",
-    title: "Pisos e acabamentos (laminados, vinílicos, parquet)",
-    shortDesc: "Nivelamento térmico, assentamento milimétrico e restauração de madeiras nobres.",
-    longDesc: "Aplicação profissional de porcelanatos em grandes formatos, pisos vinílicos colados ou clicados, laminados de alta resistência e sinteco/raspagem de parquets.",
-    highlights: ["Pisos vinílicos e laminados", "Porcelanatos e cerâmicas retificadas", "Nivelamento autonivelante", "Rodapés em poliestireno e MDF"],
-    iconName: "Layers",
-    category: "acabamentos",
-    popular: true
-  },
-  {
-    id: "drywall-forros",
-    title: "Drywall e forros",
-    shortDesc: "Divisórias acústicas, rebaixo de gesso tabicado, sancas iluminadas e forros modulares.",
-    longDesc: "Soluções rápidas e limpas para transformar ambientes residenciais ou corporativos, com isolamento acústico em lã de vidro/rocha e nichos decorativos.",
-    highlights: ["Paredes e divisórias em drywall", "Forro tabicado com cortineiro", "Isolamento termoacústico", "Forro mineral para comércios"],
-    iconName: "Maximize2",
-    category: "acabamentos"
-  },
-  {
-    id: "pintura-completa",
-    title: "Pintura completa",
-    shortDesc: "Pintura interna, externa, massa corrida, efeitos texturizados e restauração de fachadas.",
-    longDesc: "Tratamento prévio de trincas e umidade, proteção de pisos e móveis com lona e fita crepe, aplicação com rolos especiais ou sistema airless de alta precisão.",
-    highlights: ["Massa corrida e acrílica nivelada", "Pintura externa impermeabilizante", "Efeitos cimento queimado e texturas", "Isolamento e proteção impecáveis"],
-    iconName: "Paintbrush",
-    category: "acabamentos"
-  },
-  {
-    id: "alvenaria-pedreiro",
-    title: "Alvenaria e pedreiro",
-    shortDesc: "Abertura de vãos, construção de paredes, reboco sarrafeado e reforço estrutural.",
-    longDesc: "Serviços essenciais de alvenaria com amarração técnica, vigamento, contrapisos nivelados, bancadas de alvenaria e adaptações de layout.",
-    highlights: ["Demolição controlada e descarte legal", "Reboco e contrapiso no prumo", "Abertura para portas e janelas", "Bancadas e muretas estruturadas"],
+    id: "alvenaria-construcao",
+    title: "Alvenaria, Drywall, Forro PVC e Ampliações",
+    shortDesc: "Pedreiros, gesseiros e calceteiros para paredes, muros, sancas iluminadas, forros e pavimentações.",
+    longDesc: "Execução estruturada de ampliações, abertura de vãos, reboco no prumo a laser, divisórias acústicas em drywall e calçadas.",
+    highlights: ["Alvenaria, reboco e muros", "Drywall acústico e forro PVC", "Sancas iluminadas e cortineiros", "Calceteiros e ampliações civis"],
     iconName: "Hammer",
     category: "civil"
-  },
-  {
-    id: "manutencao-predial",
-    title: "Manutenção predial",
-    shortDesc: "Contratos preventivos e corretivos para condomínios, lojas e indústrias.",
-    longDesc: "Equipe técnica unificada para zelar pela integridade de prédios comerciais e residenciais, laudos visuais, reparo em áreas comuns e adequações às normas.",
-    highlights: ["Atendimento a condomínios e síndicos", "Rotinas preventivas periódicas", "Emissão de relatórios técnicos", "Prioridade no atendimento emergencial"],
-    iconName: "ShieldCheck",
-    category: "manutencao"
-  },
-  {
-    id: "faz-tudo-reparos",
-    title: "Faz-tudo e pequenos reparos",
-    shortDesc: "Instalação de suportes, conserto de portas, luminárias, torneiras e ajustes pontuais.",
-    longDesc: "Para aquelas pendências da casa ou empresa que demandam mão de obra confiável, pontual e que deixa o ambiente perfeitamente limpo ao sair.",
-    highlights: ["Instalação de cortinas, quadros e TV", "Ajuste de fechaduras e dobradiças", "Troca de torneiras e sifões", "Pequenos retoques de gesso e tinta"],
-    iconName: "Wrench",
-    category: "manutencao"
   }
 ];
 
@@ -157,161 +179,163 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
     title: "Avaliação & Triagem",
-    description: "Avaliação prévia pelo WhatsApp sempre que possível e atendimento no endereço do cliente mediante agendamento para entender o problema e avaliar a situação.",
+    description: "Avaliação prévia pelo WhatsApp sempre que possível e atendimento no endereço do cliente mediante agendamento em Caxias do Sul e região.",
     tag: "Triagem ágil pelo WhatsApp"
   },
   {
     step: "02",
     title: "Orçamento com Transparência",
-    description: "Apresentamos as informações necessárias para que você decida sobre o reparo: escopo detalhado, materiais recomendados, prazos e condições comerciais.",
+    description: "Apresentamos memorial descritivo claro com escopo detalhado, materiais recomendados, cronograma fixo e condições comerciais.",
     tag: "Transparência total e sem surpresas"
   },
   {
     step: "03",
-    title: "Execução no Local",
-    description: "Equipe própria especializada com ferramentas adequadas. Isenção da taxa técnica de deslocamento quando o conserto é realizado no ato da visita.",
-    tag: "Isenção de taxa no conserto aprovado"
+    title: "Gestão Única e Execução",
+    description: "Hub multidisciplinar próprio sob coordenação única: pedreiros, eletricistas, encanadores, azulejistas, pintores e telhadistas alinhados.",
+    tag: "Equipe própria sem terceirizações soltas"
   },
   {
     step: "04",
     title: "Entrega com Garantia",
-    description: "Checklist final na companhia do cliente, garantia de serviços conforme a legislação aplicável e termos da ordem de serviço, com suporte contínuo no WhatsApp.",
+    description: "Checklist final na companhia do cliente, emissão de nota fiscal e garantia formal prevista em lei com suporte direto no WhatsApp.",
     tag: "Garantia formal e suporte"
   }
 ];
 
 export const STATS = [
-  { value: "+6", label: "Anos de atuação", detail: "Desde abril de 2020 construindo história e confiança na Serra Gaúcha" },
-  { value: "+1200", label: "Obras & atendimentos", detail: "Casos residenciais, comerciais e prediais concluídos com sucesso" },
-  { value: "+50", label: "Especialistas na equipe", detail: "Eletricistas, encanadores, pedreiros, telhadistas e pintores" },
-  { value: "4", label: "Cidades da Serra", detail: "Caxias do Sul, Farroupilha, São Marcos e Flores da Cunha" }
+  { value: "+6", label: "Anos de atuação", detail: "Desde abril de 2020 construindo solidez e confiança em Caxias do Sul" },
+  { value: "+1200", label: "Obras & atendimentos", detail: "Projetos residenciais, comerciais, industriais e condominiais entregues" },
+  { value: "+50", label: "Especialistas no hub", detail: "Pedreiros, eletricistas, encanadores, pintores, azulejistas, telhadistas e calceteiros" },
+  { value: "12", label: "Frentes especializadas", detail: "Tudo resolvido em um só lugar com gestão técnica única" }
 ];
 
 export const TESTIMONIALS: ReviewItem[] = [
   {
     name: "Rodrigo Meneghel",
     location: "Centro, Caxias do Sul",
-    date: "Agosto/2024",
+    date: "Agosto/2025",
     rating: 5,
     service: "Reforma Completa de Apartamento",
-    text: "Contratei a Revitta para uma reforma completa de 110m². O diferencial foi o cumprimento à risca do cronograma e a limpeza ao final de cada dia. A equipe própria de elétrica e drywall resolveu tudo sem intermediários."
+    text: "Contratei a Revitta para uma reforma completa de 110m². O diferencial foi reunir pedreiro, eletricista, gesseiro e azulejista sob um único cronograma, com limpeza diária exemplar."
   },
   {
     name: "Mariana Silveira",
     location: "Bairro Panazzolo, Caxias do Sul",
-    date: "Novembro/2024",
+    date: "Novembro/2025",
     rating: 5,
-    service: "Instalação Elétrica & Iluminação",
-    text: "Precisava refazer todo o quadro elétrico e a iluminação em trilho da minha loja. Responderam no WhatsApp em menos de 10 minutos, fizeram a visita no dia seguinte e entregaram o trabalho com nota fiscal e garantia."
+    service: "Reforma Comercial & Elétrica",
+    text: "Precisava adequar o quadro elétrico trifásico, drywall e iluminação da minha loja em tempo recorde. Entregaram no prazo exato da inauguração com nota fiscal e garantia."
   },
   {
     name: "Carlos Eduardo Boff",
-    location: "Bairro Pio X, Farroupilha",
-    date: "Janeiro/2025",
+    location: "Distrito Industrial, Caxias do Sul",
+    date: "Janeiro/2026",
     rating: 5,
-    service: "Reforma de Telhado & Calhas",
-    text: "Depois de um vendaval, tivemos infiltrações sérias no telhado. A equipe da Revitta veio rapidamente, trocou as telhas trincadas e refez a calha com manta térmica. Trabalho impecável e preço justo."
+    service: "Telhado & Manutenção Industrial",
+    text: "Após vendaval no pavilhão, a equipe da Revitta trocou telhas metálicas danificadas, revisou as calhas e reforçou a impermeabilização sem parar nossa produção."
   },
   {
     name: "Luciana Perini",
-    location: "Centro, Flores da Cunha",
-    date: "Março/2025",
+    location: "Bairro Lourdes, Caxias do Sul",
+    date: "Março/2026",
     rating: 5,
-    service: "Pisos Vinílicos & Pintura",
-    text: "Instalaram piso vinílico em toda a casa e fizeram a pintura interna com massa corrida. O acabamento dos rodapés e cantos ficou perfeito. Recomendo de olhos fechados pela pontualidade e respeito."
+    service: "Porcelanato, Vinílico & Pintura",
+    text: "Fizeram assentamento de porcelanato nos banheiros, piso vinílico nos quartos e pintura completa com lixamento aspirado. Acabamento impecável e pontualidade rigorosa."
   }
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "Como funciona o atendimento a domicílio e a taxa de deslocamento?",
-    answer: "Quando necessário, a Revitta realiza atendimento no endereço do cliente mediante agendamento. Quando é necessária uma visita e o serviço não é realizado, poderá haver cobrança referente ao deslocamento e diagnóstico. Quando o conserto é aprovado e realizado no momento da visita, essa taxa é isenta, conforme as condições da empresa. Sempre que possível, realizamos a avaliação prévia pelo WhatsApp.",
-    tag: "Atendimento & Taxa"
+    question: "Como funciona o atendimento da Revitta em Caxias do Sul?",
+    answer: "Operamos como um hub integrado de engenharia, reformas e manutenção predial com base no Centro de Caxias do Sul. Reunimos em uma única gestão pedreiros, eletricistas, encanadores, telhadistas, pintores, calceteiros e azulejistas para atender residências, comércios, indústrias, condomínios e imobiliárias em todos os bairros e distritos industriais, além de atendimento complementar em Farroupilha e Flores da Cunha.",
+    tag: "Modelo Hub Integrado"
   },
   {
-    question: "Quanto custa uma reforma em Caxias do Sul e região?",
-    answer: "O custo depende do escopo, dos materiais e do estado do imóvel. Realizamos avaliação prévia pelo WhatsApp com fotos/vídeos e, quando necessário, visita técnica no endereço mediante agendamento, com isenção da taxa no conserto aprovado. Enviamos proposta clara e detalhada para você decidir com segurança.",
-    tag: "Valores & Proposta"
+    question: "Quanto custa uma reforma em Caxias do Sul?",
+    answer: "O investimento varia conforme metragem, complexidade técnica e especificações de acabamento. Fazemos triagem inicial com fotos e medidas pelo WhatsApp e agendamos vistoria técnica presencial para entregar um orçamento fechado, transparente e sem cobranças ocultas.",
+    tag: "Valores & Orçamento"
   },
   {
-    question: "Quais regiões a Revitta atende?",
-    answer: "Atendemos Caxias do Sul, Farroupilha (95180-000), São Marcos (95190-000) e Flores da Cunha (95270-000), no Rio Grande do Sul, para reformas, manutenções e construções residenciais, comerciais e industriais.",
-    tag: "Cobertura Regional"
+    question: "Quais segmentos a Revitta atende além de casas e apartamentos?",
+    answer: "Atendemos reformas residenciais, adequações comerciais (lojas, clínicas, escritórios), reformas e manutenção industrial em pavilhões, contratos preventivos para condomínios e reparos rápidos de entrada/saída de imóveis para imobiliárias.",
+    tag: "Comércio, Indústria & Condomínios"
   },
   {
     question: "A Revitta atende emergências 24h?",
-    answer: "Sim. Nossa equipe presta atendimento de emergência 24h para vazamentos graves, falhas elétricas e imprevistos que ofereçam risco ao imóvel. Chame no WhatsApp, descreva a situação e receba orientação e agendamento prioritário.",
+    answer: "Sim. Mantemos plantão emergencial 24h em Caxias do Sul para vazamentos graves, panes elétricas com risco de curto-circuito e danos urgentes em coberturas pós-temporal.",
     tag: "Plantão 24h"
   },
   {
+    question: "Vocês emitem ART/RRT e Nota Fiscal?",
+    answer: "Sim. Somos empresa formalmente constituída (CNPJ 50.463.095/0001-58), com emissão de Nota Fiscal de Serviços para pessoas físicas, condomínios, comércios e indústrias, além de plano de reforma conforme a ABNT NBR 16280.",
+    tag: "Conformidade & NF-e"
+  },
+  {
     question: "Quais formas de pagamento são aceitas?",
-    answer: "Aceitamos Dinheiro, PIX e Cartão de crédito (com parcelamento conforme condições comerciais). Tudo é informado com transparência prévia no orçamento.",
+    answer: "Aceitamos PIX, dinheiro e cartões de débito e crédito (com parcelamento conforme condições comerciais descritas no orçamento).",
     tag: "Pagamento"
   },
   {
-    question: "Como funciona a garantia dos serviços?",
-    answer: "As condições de garantia dos serviços prestados pela Revitta seguem rigorosamente a legislação aplicável (Código de Defesa do Consumidor) e as condições informadas no orçamento e/ou ordem de serviço, com suporte pós-obra direto pelo WhatsApp.",
-    tag: "Garantia & Legislação"
+    question: "Como funciona a taxa de deslocamento na visita técnica?",
+    answer: "Sempre que possível fazemos uma pré-avaliação gratuita pelo WhatsApp. Quando há necessidade de visita técnica presencial e o serviço não é executado, pode haver cobrança referente ao deslocamento e diagnóstico — valor totalmente isento quando o orçamento é aprovado e realizado.",
+    tag: "Atendimento & Transparência"
   },
   {
-    question: "Quais serviços a Revitta realiza?",
-    answer: "Reformas residenciais e comerciais, instalação elétrica, encanamento e hidráulica, reforma de telhados, pisos laminados, vinílicos e parquet, drywall, forros, pintura, alvenaria e manutenção predial, com gestão completa.",
-    tag: "Serviços"
-  },
-  {
-    question: "Como pedir atendimento ou orçamento?",
-    answer: "Clique no botão de WhatsApp do site, chame no (54) 99216-2361 ou selecione seu serviço. Realizamos avaliação prévia com fotos e medidas pelo WhatsApp para facilitar sua rotina e agendamos atendimento quando necessário.",
-    tag: "Como Solicitar"
+    question: "Como solicitar orçamento rápido agora?",
+    answer: "Chame pelo WhatsApp (54) 99216-2361 ou ligue diretamente. Nossa coordenação técnica responde rapidamente em horário comercial (seg–sex 07h30–20h30 e sáb 08h00–14h30).",
+    tag: "Contato Direto"
   }
 ];
 
 export const BEFORE_AFTER_ITEMS: BeforeAfterItem[] = [
   {
     id: "reforma-sala",
-    title: "Reforma Residencial Integrada & Iluminação",
+    title: "Reforma Residencial Integrada & Porcelanato",
     category: "Residencial",
     location: "Centro, Caxias do Sul",
-    description: "Eliminação de parede divisória, forro tabicado de gesso com iluminação cênica e piso laminado de alta resistência.",
+    description: "Abertura de vão estrutural, forro tabicado em drywall com iluminação cênica, porcelanato retificado e pintura Airless.",
     beforeImg: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=720&q=70&fm=webp",
     afterImg: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=720&q=70&fm=webp",
-    beforeLabel: "Antes (Estado original desgastado)",
-    afterLabel: "Depois (Entrega Revitta com garantia)"
+    beforeLabel: "Antes (Estrutura original)",
+    afterLabel: "Depois (Entrega Revitta)"
   },
   {
-    id: "banheiro-porcelanato",
-    title: "Banheiro Moderno em Grandes Formatos",
-    category: "Acabamentos",
-    location: "Bairro Cinquentenário, Caxias do Sul",
-    description: "Substituição completa de encanamento antigo por tubulações PPR, nicho embutido esculpido e porcelanato 90x90 retificado.",
+    id: "reforma-banheiro",
+    title: "Banheiro Alto Padrão em Grandes Formatos",
+    category: "Porcelanato & Hidráulica",
+    location: "Bairro Panazzolo, Caxias do Sul",
+    description: "Nova rede hidráulica PPR termofundida, impermeabilização rígida, nicho em 45° e porcelanato acetinado 90x90.",
     beforeImg: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=720&q=70&fm=webp",
     afterImg: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=720&q=70&fm=webp",
-    beforeLabel: "Antes (Tubulação aparente e cerâmica antiga)",
-    afterLabel: "Depois (Nicho iluminado e porcelanato acetinado)"
+    beforeLabel: "Antes (Tubulação antiga)",
+    afterLabel: "Depois (Porcelanato e nicho 45°)"
   },
   {
     id: "reforma-comercial",
-    title: "Espaço Corporativo e Forro Acústico",
-    category: "Comercial",
-    location: "Farroupilha - RS",
-    description: "Divisórias em drywall acústico com lã de vidro, nova fiação trifásica e pintura corporativa de alta durabilidade.",
+    title: "Infraestrutura Comercial, Industrial & Drywall",
+    category: "Comercial & Industrial",
+    location: "Distrito Industrial, Caxias do Sul",
+    description: "Divisórias acústicas com lã de rocha, quadro elétrico trifásico NBR 5410, piso vinílico alto tráfego e pintura corporativa.",
     beforeImg: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=720&q=70&fm=webp",
     afterImg: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=720&q=70&fm=webp",
-    beforeLabel: "Antes (Galpão desestruturado)",
-    afterLabel: "Depois (Escritório executivo pronto para uso)"
+    beforeLabel: "Antes (Pavilhão bruto)",
+    afterLabel: "Depois (Espaço corporativo pronto)"
   }
 ];
 
-// Ready-made text specified for ALL WhatsApp messages
-export const STANDARD_WHATSAPP_MESSAGE = "Olá! Encontrei a Revitta no Google e gostaria de mais informações.";
+export const STANDARD_WHATSAPP_MESSAGE =
+  "Olá! Encontrei a Revitta Construção e Reformas e gostaria de solicitar um orçamento em Caxias do Sul.";
 
-// Helper to generate WhatsApp URL with sanitized encoding
-export function createWhatsAppUrl(_customMessage?: string): string {
-  const text = STANDARD_WHATSAPP_MESSAGE;
+export function createWhatsAppUrl(customMessage?: string): string {
+  const text = customMessage && customMessage.trim() ? customMessage.trim() : STANDARD_WHATSAPP_MESSAGE;
   return `https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(text)}`;
 }
 
-export function createServiceCityWhatsAppUrl(_serviceTitle?: string, _cityName?: string): string {
-  const text = STANDARD_WHATSAPP_MESSAGE;
-  return `https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(text)}`;
+export function createServiceCityWhatsAppUrl(serviceTitle?: string, cityName?: string): string {
+  if (serviceTitle && cityName) {
+    return createWhatsAppUrl(
+      `Olá! Gostaria de um orçamento para ${serviceTitle} em ${cityName}.`
+    );
+  }
+  return createWhatsAppUrl();
 }
-

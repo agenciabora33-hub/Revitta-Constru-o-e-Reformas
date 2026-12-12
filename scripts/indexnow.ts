@@ -10,16 +10,20 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const URLS = [
   `https://${HOST}/`,
   `https://${HOST}/reformas-residenciais-caxias-do-sul/`,
-  `https://${HOST}/reformas-comerciais-caxias-do-sul/`,
-  `https://${HOST}/manutencao-predial-caxias-do-sul/`,
-  `https://${HOST}/eletricista-caxias-do-sul/`,
-  `https://${HOST}/encanador-caxias-do-sul/`,
-  `https://${HOST}/pedreiro-caxias-do-sul/`,
-  `https://${HOST}/pintor-caxias-do-sul/`,
-  `https://${HOST}/drywall-caxias-do-sul/`,
-  `https://${HOST}/piso-vinilico-caxias-do-sul/`,
-  `https://${HOST}/conserto-telhado-caxias-do-sul/`,
-  `https://${HOST}/faz-tudo-caxias-do-sul/`,
+  `https://${HOST}/reformas-comerciais-empresariais-caxias-do-sul/`,
+  `https://${HOST}/reformas-manutencao-industrial-caxias-do-sul/`,
+  `https://${HOST}/manutencao-predial-condominios-caxias-do-sul/`,
+  `https://${HOST}/conserto-reparo-telhados-calhas-caxias-do-sul/`,
+  `https://${HOST}/colocacao-porcelanato-revestimentos-caxias-do-sul/`,
+  `https://${HOST}/instalacao-piso-vinilico-laminado-caxias-do-sul/`,
+  `https://${HOST}/pintura-residencial-comercial-caxias-do-sul/`,
+  `https://${HOST}/pintura-predial-industrial-caxias-do-sul/`,
+  `https://${HOST}/eletricista-instalacao-manutencao-caxias-do-sul/`,
+  `https://${HOST}/encanador-hidraulica-caca-vazamentos-caxias-do-sul/`,
+  `https://${HOST}/alvenaria-construcao-ampliacoes-caxias-do-sul/`,
+  `https://${HOST}/comparacao-reformas-caxias-do-sul/`,
+  `https://${HOST}/ia/`,
+  `https://${HOST}/bio/`,
   `https://${HOST}/trabalhe-conosco/`
 ];
 
@@ -31,7 +35,7 @@ async function submitIndexNow() {
     urlList: URLS
   };
 
-  console.log(`[IndexNow] Submitting ${URLS.length} URLs to api.indexnow.org...`);
+  console.log(`[IndexNow] Submitting ${URLS.length} canonical URLs to api.indexnow.org...`);
 
   try {
     const res = await fetch('https://api.indexnow.org/indexnow', {

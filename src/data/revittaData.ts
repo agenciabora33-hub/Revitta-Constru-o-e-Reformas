@@ -31,6 +31,8 @@ export const COMPANY_INFO = {
   technicalManagerPlaceholder: "[NOME + REGISTRO CREA/CFT]"
 };
 
+export const PARTNER_REGISTRATION_URL = "https://app.pipefy.com/public/form/2UH7gpVR";
+
 export const CITIES: CityCoverage[] = [
   {
     name: "Caxias do Sul",

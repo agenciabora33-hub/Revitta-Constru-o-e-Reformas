@@ -1,5 +1,5 @@
 import React from 'react';
-import { COMPANY_INFO } from '../data/revittaData';
+import { COMPANY_INFO, PARTNER_REGISTRATION_URL } from '../data/revittaData';
 import { SERVICE_LINKS } from '../data/serviceLinks';
 import { RevittaLogo } from './RevittaLogo';
 import { SocialLinksRow } from './SocialLogos';
@@ -16,7 +16,6 @@ import {
 interface FooterProps {
   onOpenPrivacyPolicy: () => void;
   onSelectService?: (serviceId: string) => void;
-  onNavigateTrabalheConosco?: () => void;
   onNavigateIa?: () => void;
   onNavigateComparacao?: () => void;
 }
@@ -24,7 +23,6 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({
   onOpenPrivacyPolicy,
   onSelectService,
-  onNavigateTrabalheConosco,
   onNavigateIa,
   onNavigateComparacao,
 }) => {
@@ -45,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({
     { label: 'Comparativo Regional', href: '/comparacao-reformas-caxias-do-sul/' },
     { label: 'Dados para IA (/ia/)', href: '/ia/' },
     { label: 'Links Oficiais (/bio/)', href: '/bio/' },
-    { label: 'Trabalhe Conosco', href: '/trabalhe-conosco/' },
+    { label: 'Trabalhe Conosco', href: PARTNER_REGISTRATION_URL, external: true },
   ];
 
   return (
@@ -155,11 +153,10 @@ export const Footer: React.FC<FooterProps> = ({
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
                     onClick={(e) => {
-                      if (link.href === '/trabalhe-conosco/' && onNavigateTrabalheConosco) {
-                        e.preventDefault();
-                        onNavigateTrabalheConosco();
-                      } else if (link.href === '/ia/' && onNavigateIa) {
+                      if (link.href === '/ia/' && onNavigateIa) {
                         e.preventDefault();
                         onNavigateIa();
                       } else if (
@@ -171,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({
                       }
                     }}
                     className={`transition-colors ${
-                      link.href === '/trabalhe-conosco/' || link.href === '/bio/'
+                      link.external || link.href === '/bio/'
                         ? 'text-amber-bright font-semibold hover:text-white'
                         : 'text-stone-300 hover:text-white'
                     }`}
@@ -207,13 +204,9 @@ export const Footer: React.FC<FooterProps> = ({
 
             <div className="pt-2">
               <a
-                href="/trabalhe-conosco/"
-                onClick={(e) => {
-                  if (onNavigateTrabalheConosco) {
-                    e.preventDefault();
-                    onNavigateTrabalheConosco();
-                  }
-                }}
+                href={PARTNER_REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="block p-3.5 rounded-xl bg-graphite hover:bg-graphite-light border border-white/10 hover:border-amber-bright/50 transition-all text-xs group cursor-pointer"
               >
                 <div className="text-amber-bright font-bold flex items-center justify-between">
@@ -221,7 +214,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <span className="group-hover:translate-x-0.5 transition-transform text-ivory">→</span>
                 </div>
                 <p className="text-[11px] text-stone-400 mt-1">
-                  Seja prestador parceiro MEI em Caxias do Sul.
+                  Cadastre-se como prestador parceiro MEI no formulário oficial.
                 </p>
               </a>
             </div>

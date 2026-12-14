@@ -5,7 +5,6 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App';
 import { ServicePage } from '../src/components/ServicePage';
-import { TrabalheConosco } from '../src/components/TrabalheConosco';
 import { NotFoundPage } from '../src/components/NotFoundPage';
 import { BioPage } from '../src/components/BioPage';
 import { IaPage } from '../src/components/IaPage';
@@ -29,29 +28,6 @@ interface RouteConfig {
   serviceData?: (typeof DETAILED_SERVICES)[number];
 }
 
-const TRABALHE_FAQS = [
-  {
-    q: 'Preciso ter CNPJ ou MEI ativo para prestar serviços?',
-    a: 'Preferencialmente sim. A grande maioria de nossos parceiros atua como MEI (Microempreendedor Individual), o que agiliza as notas fiscais e os pagamentos diretos. Caso ainda não tenha MEI, você pode se cadastrar como autônomo enquanto orientamos os passos para regularização.',
-  },
-  {
-    q: 'Como e quando são realizados os pagamentos?',
-    a: 'Os pagamentos são efetuados pontualmente via PIX ou transferência bancária, conforme cronograma de medição pré-estabelecido em contrato para cada etapa concluída e aprovada pela nossa fiscalização técnica.',
-  },
-  {
-    q: 'Quem é responsável pela compra e entrega dos materiais?',
-    a: 'A Revitta cuida de 100% da compra, especificação e entrega dos materiais no canteiro da obra. Você e sua equipe não precisam se preocupar com logística pesada ou faturamento de insumos: você foca exclusivamente na excelência da mão de obra técnica.',
-  },
-  {
-    q: 'Como funciona o processo de seleção após o envio do formulário?',
-    a: 'Nossa coordenação técnica avalia seu perfil em até 2 dias úteis. Entraremos em contato via WhatsApp ou telefone para alinhar detalhes de experiências anteriores, apresentação de obras e agendamento de uma reunião técnica no nosso escritório em Caxias do Sul.',
-  },
-  {
-    q: 'Posso continuar atendendo meus próprios clientes particulares?',
-    a: 'Sim, com total liberdade! Trabalhamos com profissionais parceiros em regime de prestação de serviços por empreitada e projetos contratados, respeitando sua agenda e sua autonomia profissional.',
-  },
-];
-
 async function runPrerender() {
   console.log('[SSG Prerender] Starting static HTML generation...');
 
@@ -70,14 +46,6 @@ async function runPrerender() {
       description:
         'Reformas residenciais e comerciais, manutenção predial, elétrica, hidráulica e pedreiro em Caxias do Sul e Serra Gaúcha. Orçamento rápido pelo WhatsApp.',
       canonical: 'https://revittacaxias.com.br/',
-    },
-    {
-      path: '/trabalhe-conosco/',
-      outputFile: path.resolve(distDir, 'trabalhe-conosco', 'index.html'),
-      title: 'Trabalhe Conosco | Seja Prestador Parceiro | Revitta Caxias',
-      description:
-        'Cadastre-se na rede de especialistas da Revitta Caxias. Obras contínuas, materiais no canteiro e pagamento pontual por etapa para eletricistas, pedreiros e encanadores.',
-      canonical: 'https://revittacaxias.com.br/trabalhe-conosco/',
     },
     {
       path: '/bio/',
@@ -139,7 +107,6 @@ async function runPrerender() {
           ssrPath: route.path,
           ssrComponents: {
             ServicePage,
-            TrabalheConosco,
             NotFoundPage,
             BioPage,
             IaPage,
@@ -310,56 +277,6 @@ async function runPrerender() {
 
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(serviceSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/trabalhe-conosco/') {
-        const trabalheSchema = {
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'WebPage',
-              '@id': 'https://revittacaxias.com.br/trabalhe-conosco/#webpage',
-              url: 'https://revittacaxias.com.br/trabalhe-conosco/',
-              name: route.title,
-              description: route.description,
-              inLanguage: 'pt-BR',
-              isPartOf: {
-                '@type': 'WebSite',
-                url: COMPANY_INFO.website,
-                name: COMPANY_INFO.brand,
-              },
-            },
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                {
-                  '@type': 'ListItem',
-                  position: 1,
-                  name: 'Início',
-                  item: 'https://revittacaxias.com.br/',
-                },
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: 'Trabalhe Conosco',
-                  item: 'https://revittacaxias.com.br/trabalhe-conosco/',
-                },
-              ],
-            },
-            {
-              '@type': 'FAQPage',
-              '@id': 'https://revittacaxias.com.br/trabalhe-conosco/#faq',
-              mainEntity: TRABALHE_FAQS.map((f) => ({
-                '@type': 'Question',
-                name: f.q,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: f.a,
-                },
-              })),
-            },
-          ],
-        };
-        const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(trabalheSchema, null, 2)}\n    </script>`;
-        html = html.replace(homeJsonLdRegex, jsonLdTag);
       } else if (route.path === '/bio/') {
         html = html.replace(
           /<meta name="robots" content=".*?" \/>/i,
@@ -512,13 +429,12 @@ function generateSitemap(canonicalRoutes: RouteConfig[]) {
 
   for (const route of canonicalRoutes) {
     const isHome = route.path === '/';
-    const isTrabalhe = route.path === '/trabalhe-conosco/';
     const isBio = route.path === '/bio/';
     const isIa = route.path === '/ia/';
     const isComp = route.path === '/comparacao-reformas-caxias-do-sul/';
     const priority = isHome
       ? '1.0'
-      : isTrabalhe || isComp
+      : isComp
       ? '0.8'
       : isBio || isIa
       ? '0.7'

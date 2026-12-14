@@ -23,8 +23,7 @@ const URLS = [
   `https://${HOST}/alvenaria-construcao-ampliacoes-caxias-do-sul/`,
   `https://${HOST}/comparacao-reformas-caxias-do-sul/`,
   `https://${HOST}/ia/`,
-  `https://${HOST}/bio/`,
-  `https://${HOST}/trabalhe-conosco/`
+  `https://${HOST}/bio/`
 ];
 
 async function submitIndexNow() {

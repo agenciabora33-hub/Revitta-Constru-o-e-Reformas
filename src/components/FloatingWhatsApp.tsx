@@ -16,12 +16,6 @@ export const FloatingWhatsApp: React.FC = () => {
       const matched = resolveServiceLink(slug);
       if (matched) {
         setWaUrl(createServiceCityWhatsAppUrl(matched.title, 'Caxias do Sul'));
-      } else if (slug === 'trabalhe-conosco') {
-        setWaUrl(
-          createWhatsAppUrl(
-            'Olá! Vi a página Trabalhe Conosco da Revitta e gostaria de informações sobre cadastro de parceiro.'
-          )
-        );
       } else {
         setWaUrl(createWhatsAppUrl());
       }

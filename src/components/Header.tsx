@@ -5,9 +5,7 @@ import { COMPANY_INFO, createWhatsAppUrl } from '../data/revittaData';
 
 interface HeaderProps {
   onNavigateHome?: () => void;
-  onNavigateTrabalheConosco?: () => void;
   isServicePage?: boolean;
-  isTrabalheConosco?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({ onNavigateHome }) => {

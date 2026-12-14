@@ -13,8 +13,17 @@ async function bootstrap() {
   let preloadedComponents: AppSsrComponents | undefined;
 
   if (trimmed === 'trabalhe-conosco' || hash === '#/trabalhe-conosco' || hash === '#trabalhe-conosco') {
-    const mod = await import('./components/TrabalheConosco');
-    preloadedComponents = { TrabalheConosco: mod.TrabalheConosco };
+    window.location.replace('https://app.pipefy.com/public/form/2UH7gpVR');
+    return;
+  } else if (trimmed === 'bio') {
+    const mod = await import('./components/BioPage');
+    preloadedComponents = { BioPage: mod.BioPage };
+  } else if (trimmed === 'ia') {
+    const mod = await import('./components/IaPage');
+    preloadedComponents = { IaPage: mod.IaPage };
+  } else if (trimmed === 'comparacao-reformas-caxias-do-sul') {
+    const mod = await import('./components/ComparacaoPage');
+    preloadedComponents = { ComparacaoPage: mod.ComparacaoPage };
   } else if (trimmed === '404' || trimmed === '404.html') {
     const mod = await import('./components/NotFoundPage');
     preloadedComponents = { NotFoundPage: mod.NotFoundPage };

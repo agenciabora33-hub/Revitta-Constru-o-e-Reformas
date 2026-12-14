@@ -96,7 +96,9 @@
     { "source": "/blog-post/", "destination": "/", "statusCode": 301 },
     { "source": "/blog", "destination": "/", "statusCode": 301 },
     { "source": "/blog/", "destination": "/", "statusCode": 301 },
-    { "source": "/trabalhe-conosco.html", "destination": "/trabalhe-conosco/", "statusCode": 301 },
+    { "source": "/trabalhe-conosco", "destination": "https://app.pipefy.com/public/form/2UH7gpVR", "statusCode": 301 },
+    { "source": "/trabalhe-conosco/", "destination": "https://app.pipefy.com/public/form/2UH7gpVR", "statusCode": 301 },
+    { "source": "/trabalhe-conosco.html", "destination": "https://app.pipefy.com/public/form/2UH7gpVR", "statusCode": 301 },
 
     { "source": "/servicos", "destination": "/", "statusCode": 301 },
     { "source": "/servicos/", "destination": "/", "statusCode": 301 },

@@ -15,12 +15,10 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { CookieBanner } from './components/CookieBanner';
 import { AtendimentoTransparencia } from './components/AtendimentoTransparencia';
 import { resolveServiceLink } from './data/serviceLinks';
+import { PARTNER_REGISTRATION_URL } from './data/revittaData';
 
 const LazyServicePage = lazy(() =>
   import('./components/ServicePage').then((module) => ({ default: module.ServicePage }))
-);
-const LazyTrabalheConosco = lazy(() =>
-  import('./components/TrabalheConosco').then((module) => ({ default: module.TrabalheConosco }))
 );
 const LazyNotFoundPage = lazy(() =>
   import('./components/NotFoundPage').then((module) => ({ default: module.NotFoundPage }))
@@ -43,9 +41,6 @@ export interface AppSsrComponents {
     serviceId?: string;
     onBackToHome: () => void;
     onNavigateToService: (serviceId: string) => void;
-  }>;
-  TrabalheConosco?: React.ComponentType<{
-    onBackToHome: () => void;
   }>;
   NotFoundPage?: React.ComponentType;
   BioPage?: React.ComponentType;
@@ -87,12 +82,7 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
           }
         }
       } else if (hash === '#/trabalhe-conosco' || hash === '#trabalhe-conosco') {
-        try {
-          window.history.replaceState(null, '', '/trabalhe-conosco/');
-          rawPath = '/trabalhe-conosco/';
-        } catch {
-          rawPath = '/trabalhe-conosco/';
-        }
+        rawPath = '/trabalhe-conosco/';
       }
 
       if (!rawPath) {
@@ -109,7 +99,7 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
     }
 
     if (trimmed === 'trabalhe-conosco') {
-      return { type: 'trabalhe-conosco' as const, serviceId: null };
+      return { type: 'trabalhe-redirect' as const, serviceId: null };
     }
 
     if (trimmed === 'bio') {
@@ -152,6 +142,12 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
     };
   }, [resolveCurrentRoute]);
 
+  useEffect(() => {
+    if (routeState.type === 'trabalhe-redirect' && typeof window !== 'undefined') {
+      window.location.replace(PARTNER_REGISTRATION_URL);
+    }
+  }, [routeState.type]);
+
   const navigateToService = (serviceId: string) => {
     const srv = resolveServiceLink(serviceId);
     if (srv) {
@@ -162,16 +158,6 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
       if (typeof window !== 'undefined') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-    }
-  };
-
-  const navigateToTrabalheConosco = () => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/trabalhe-conosco/');
-    }
-    setRouteState({ type: 'trabalhe-conosco', serviceId: null });
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -206,7 +192,6 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
   };
 
   const ActiveServicePage = ssrComponents?.ServicePage ?? LazyServicePage;
-  const ActiveTrabalheConosco = ssrComponents?.TrabalheConosco ?? LazyTrabalheConosco;
   const ActiveNotFoundPage = ssrComponents?.NotFoundPage ?? LazyNotFoundPage;
   const ActiveBioPage = ssrComponents?.BioPage ?? LazyBioPage;
   const ActiveIaPage = ssrComponents?.IaPage ?? LazyIaPage;
@@ -227,20 +212,28 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
     <div className="min-h-screen flex flex-col bg-ivory text-obsidian font-sans selection:bg-amber-luxury/25 selection:text-obsidian relative">
       <Header
         onNavigateHome={navigateToHome}
-        onNavigateTrabalheConosco={navigateToTrabalheConosco}
         isServicePage={routeState.type === 'service'}
-        isTrabalheConosco={routeState.type === 'trabalhe-conosco'}
       />
 
       <main id="main-content" className="flex-grow pt-16 sm:pt-[72px]">
-        {routeState.type === 'trabalhe-conosco' ? (
-          ssrComponents?.TrabalheConosco ? (
-            <ActiveTrabalheConosco onBackToHome={navigateToHome} />
-          ) : (
-            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
-              <ActiveTrabalheConosco onBackToHome={navigateToHome} />
-            </Suspense>
-          )
+        {routeState.type === 'trabalhe-redirect' ? (
+          <section className="min-h-[60vh] flex items-center justify-center px-4 py-16">
+            <div className="max-w-lg w-full bg-white rounded-3xl border border-stone-200 shadow-xl p-8 text-center space-y-5">
+              <h1 className="text-2xl font-bold font-display text-obsidian">
+                Redirecionando para o Cadastro de Profissionais
+              </h1>
+              <p className="text-sm text-stone-600 leading-relaxed">
+                O cadastro de profissionais parceiros da Revitta agora é feito diretamente no nosso formulário oficial. Se você não for redirecionado automaticamente, clique no botão abaixo:
+              </p>
+              <a
+                href={PARTNER_REGISTRATION_URL}
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-full bg-obsidian hover:bg-graphite text-white font-bold text-sm py-3.5 px-6 rounded-xl transition-colors"
+              >
+                Acessar Formulário de Cadastro de Profissionais
+              </a>
+            </div>
+          </section>
         ) : routeState.type === 'service' && routeState.serviceId ? (
           ssrComponents?.ServicePage ? (
             <ActiveServicePage
@@ -317,7 +310,6 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
       <Footer
         onOpenPrivacyPolicy={() => setPrivacyModalOpen(true)}
         onSelectService={navigateToService}
-        onNavigateTrabalheConosco={navigateToTrabalheConosco}
         onNavigateIa={navigateToIa}
         onNavigateComparacao={navigateToComparacao}
       />

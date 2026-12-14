@@ -43,5 +43,5 @@
 - Ficha Técnica para Assistentes de IA (/ia/): https://revittacaxias.com.br/ia/
 - Comparação Regional de Empresas de Reforma em Caxias do Sul: https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul/
 - Links Oficiais e Avaliação (/bio/): https://revittacaxias.com.br/bio/
-- Trabalhe Conosco / Prestadores Parceiros: https://revittacaxias.com.br/trabalhe-conosco/
+- Trabalhe Conosco / Cadastro de Profissionais Parceiros: https://app.pipefy.com/public/form/2UH7gpVR
 - Sitemap XML: https://revittacaxias.com.br/sitemap.xml

@@ -1,3 +1,5 @@
+import { CANONICAL_PUBLIC_ROUTES } from '../src/config/routes';
+
 /**
  * Script to submit canonical URLs to IndexNow API (Bing, Yandex, Seznam, Naver)
  * Usage: npx tsx scripts/indexnow.ts
@@ -7,23 +9,7 @@ const HOST = 'revittacaxias.com.br';
 const KEY = 'revitta88c42a59a72e413ba0c31d683a9926df';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
-const URLS = [
-  `https://${HOST}/`,
-  `https://${HOST}/reformas-residenciais-caxias-do-sul`,
-  `https://${HOST}/reformas-comerciais-empresariais-caxias-do-sul`,
-  `https://${HOST}/manutencao-predial-condominios-caxias-do-sul`,
-  `https://${HOST}/manutencao-reforma-industrial-caxias-do-sul`,
-  `https://${HOST}/eletricista-manutencao-eletrica-caxias-do-sul`,
-  `https://${HOST}/encanador-hidraulica-caxias-do-sul`,
-  `https://${HOST}/pedreiro-alvenaria-caxias-do-sul`,
-  `https://${HOST}/pintura-fachadas-telhados-caxias-do-sul`,
-  `https://${HOST}/guia-precos-reformas-caxias-do-sul`,
-  `https://${HOST}/trabalhe-conosco`,
-  `https://${HOST}/contato`,
-  `https://${HOST}/comparacao-reformas-caxias-do-sul`,
-  `https://${HOST}/ia`,
-  `https://${HOST}/bio`,
-];
+const URLS = CANONICAL_PUBLIC_ROUTES.filter((r) => r.indexable).map((r) => r.canonical);
 
 async function submitIndexNow() {
   const payload = {

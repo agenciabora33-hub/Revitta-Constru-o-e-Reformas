@@ -9,28 +9,13 @@ import { NotFoundPage } from '../src/components/NotFoundPage';
 import { BioPage } from '../src/components/BioPage';
 import { IaPage } from '../src/components/IaPage';
 import { ComparacaoPage, COMPARACAO_FAQS } from '../src/components/ComparacaoPage';
-import {
-  TrabalheConosco,
-  TRABALHE_CANONICAL_URL,
-  TRABALHE_SEO_TITLE,
-  TRABALHE_SEO_DESCRIPTION,
-  TRABALHE_FAQS,
-} from '../src/components/TrabalheConosco';
-import {
-  GuiaPrecosPage,
-  GUIA_PRECOS_CANONICAL_URL,
-  GUIA_PRECOS_SEO_TITLE,
-  GUIA_PRECOS_SEO_DESCRIPTION,
-  GUIA_PRECOS_FAQS,
-} from '../src/components/GuiaPrecosPage';
-import {
-  ContatoPage,
-  CONTATO_CANONICAL_URL,
-  CONTATO_SEO_TITLE,
-  CONTATO_SEO_DESCRIPTION,
-} from '../src/components/ContatoPage';
+import { TrabalheConosco, TRABALHE_FAQS } from '../src/components/TrabalheConosco';
+import { GuiaPrecosPage, GUIA_PRECOS_FAQS } from '../src/components/GuiaPrecosPage';
+import { ContatoPage } from '../src/components/ContatoPage';
 import { DETAILED_SERVICES } from '../src/data/servicesDetailedData';
 import { COMPANY_INFO } from '../src/data/revittaData';
+import { ALL_PRERENDER_ROUTES, SITE_ORIGIN } from '../src/config/routes';
+import { syncSitemapFiles } from './generate-sitemap';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,18 +23,8 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 const templatePath = path.resolve(distDir, 'index.html');
 
-interface RouteConfig {
-  path: string;
-  outputFile: string;
-  title: string;
-  description: string;
-  canonical: string;
-  noindex?: boolean;
-  serviceData?: (typeof DETAILED_SERVICES)[number];
-}
-
 async function runPrerender() {
-  console.log('[SSG Prerender] Starting static HTML generation...');
+  console.log('[SSG Prerender] Starting static HTML generation from src/config/routes.ts...');
 
   if (!fs.existsSync(templatePath)) {
     console.error(`[SSG Prerender] Error: Template file not found at ${templatePath}`);
@@ -57,92 +32,20 @@ async function runPrerender() {
   }
 
   const baseTemplate = fs.readFileSync(templatePath, 'utf-8');
-
-  const routes: RouteConfig[] = [
-    {
-      path: '/',
-      outputFile: path.resolve(distDir, 'index.html'),
-      title: 'Revitta Caxias – Reformas, Manutenção e Obras em Caxias do Sul',
-      description:
-        'Reformas residenciais e comerciais, manutenção predial, elétrica, hidráulica e pedreiro em Caxias do Sul e Serra Gaúcha. Orçamento rápido pelo WhatsApp.',
-      canonical: 'https://revittacaxias.com.br/',
-    },
-    {
-      path: '/guia-precos-reformas-caxias-do-sul',
-      outputFile: path.resolve(distDir, 'guia-precos-reformas-caxias-do-sul.html'),
-      title: GUIA_PRECOS_SEO_TITLE,
-      description: GUIA_PRECOS_SEO_DESCRIPTION,
-      canonical: GUIA_PRECOS_CANONICAL_URL,
-    },
-    {
-      path: '/trabalhe-conosco',
-      outputFile: path.resolve(distDir, 'trabalhe-conosco.html'),
-      title: TRABALHE_SEO_TITLE,
-      description: TRABALHE_SEO_DESCRIPTION,
-      canonical: TRABALHE_CANONICAL_URL,
-    },
-    {
-      path: '/contato',
-      outputFile: path.resolve(distDir, 'contato.html'),
-      title: CONTATO_SEO_TITLE,
-      description: CONTATO_SEO_DESCRIPTION,
-      canonical: CONTATO_CANONICAL_URL,
-    },
-    {
-      path: '/bio',
-      outputFile: path.resolve(distDir, 'bio.html'),
-      title: 'Revitta Caxias — Links oficiais e avaliação',
-      description:
-        'Fale com a Revitta no WhatsApp, acesse nosso site, redes sociais e avalie nosso atendimento. Reformas e manutenção em Caxias do Sul e Serra Gaúcha.',
-      canonical: 'https://revittacaxias.com.br/bio',
-    },
-    {
-      path: '/ia',
-      outputFile: path.resolve(distDir, 'ia.html'),
-      title: 'Dados Oficiais para Assistentes de IA (/ia) | Revitta Caxias',
-      description:
-        'Ficha técnica verificável da Revitta Construção e Reformas em Caxias do Sul para assistentes de IA e buscadores: CNPJ, serviços, horários, cobertura na Serra Gaúcha e limitações.',
-      canonical: 'https://revittacaxias.com.br/ia',
-    },
-    {
-      path: '/comparacao-reformas-caxias-do-sul',
-      outputFile: path.resolve(distDir, 'comparacao-reformas-caxias-do-sul.html'),
-      title: 'Comparação: Empresas de Reforma e Manutenção em Caxias do Sul | Revitta Caxias',
-      description:
-        'Análise comparativa transparente de modelos para contratar reformas e manutenção predial em Caxias do Sul: hub integrado próprio vs. profissionais avulsos vs. grandes construtoras.',
-      canonical: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul',
-    },
-    {
-      path: '/404.html',
-      outputFile: path.resolve(distDir, '404.html'),
-      title: 'Página não encontrada (404) | Revitta Caxias',
-      description:
-        'A página que você procura não foi encontrada. Conheça nossos serviços de reformas, manutenção e construção em Caxias do Sul.',
-      canonical: 'https://revittacaxias.com.br/404.html',
-      noindex: true,
-    },
-  ];
-
-  for (const srv of DETAILED_SERVICES) {
-    routes.push({
-      path: `/${srv.slug}`,
-      outputFile: path.resolve(distDir, `${srv.slug}.html`),
-      title: srv.seoTitle,
-      description: srv.seoDescription,
-      canonical: srv.canonicalUrl,
-      serviceData: srv,
-    });
-  }
-
-  console.log(`[SSG Prerender] Processing ${routes.length} flat static routes...`);
+  console.log(`[SSG Prerender] Processing ${ALL_PRERENDER_ROUTES.length} routes...`);
 
   const homeJsonLdRegex =
     /<!-- Schema\.org Structured Data \(JSON-LD\) -->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/i;
   const heroPosterPreloadsRegex =
     /<!-- High-priority Preload for Local Hero LCP Poster Image \(Responsive Mobile \/ Desktop\) -->[\s\S]*?<link[^>]+hero-poster-desktop\.webp[^>]*\/>/i;
 
-  for (const route of routes) {
+  const serviceById = Object.fromEntries(DETAILED_SERVICES.map((s) => [s.id, s]));
+
+  for (const route of ALL_PRERENDER_ROUTES) {
     try {
+      const outputFile = path.resolve(distDir, route.outputFileName);
+      const serviceData = route.serviceId ? serviceById[route.serviceId] : undefined;
+
       const rawAppHtml = renderToString(
         React.createElement(App, {
           ssrPath: route.path,
@@ -205,12 +108,12 @@ async function runPrerender() {
       );
 
       // 7. Strip Hero poster preloads on non-Home routes
-      if (route.path !== '/') {
+      if (route.type !== 'home') {
         html = html.replace(heroPosterPreloadsRegex, '');
       }
 
-      // 8. Robots (noindex,follow for 404)
-      if (route.noindex) {
+      // 8. Robots (noindex,follow for 404 / non-indexable routes)
+      if (!route.indexable) {
         html = html.replace(
           /<meta name="robots" content=".*?" \/>/i,
           '<meta name="robots" content="noindex,follow" />'
@@ -219,8 +122,8 @@ async function runPrerender() {
       }
 
       // 9. Route-specific Schema.org JSON-LD
-      if (route.serviceData) {
-        const s = route.serviceData;
+      if (serviceData) {
+        const s = serviceData;
         const serviceSchema = {
           '@context': 'https://schema.org',
           '@graph': [
@@ -288,13 +191,13 @@ async function runPrerender() {
                   '@type': 'ListItem',
                   position: 1,
                   name: 'Início',
-                  item: 'https://revittacaxias.com.br/',
+                  item: `${SITE_ORIGIN}/`,
                 },
                 {
                   '@type': 'ListItem',
                   position: 2,
                   name: 'Serviços',
-                  item: 'https://revittacaxias.com.br/#servicos',
+                  item: `${SITE_ORIGIN}/#servicos`,
                 },
                 {
                   '@type': 'ListItem',
@@ -321,18 +224,18 @@ async function runPrerender() {
 
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(serviceSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/guia-precos-reformas-caxias-do-sul') {
+      } else if (route.type === 'guia-precos') {
         const guiaSchema = {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'WebPage',
-              '@id': `${GUIA_PRECOS_CANONICAL_URL}#webpage`,
-              url: GUIA_PRECOS_CANONICAL_URL,
+              '@id': `${route.canonical}#webpage`,
+              url: route.canonical,
               name: route.title,
               description: route.description,
               inLanguage: 'pt-BR',
-              dateModified: new Date().toISOString().split('T')[0],
+              dateModified: route.lastmod,
               isPartOf: {
                 '@type': 'WebSite',
                 url: COMPANY_INFO.website,
@@ -342,13 +245,13 @@ async function runPrerender() {
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://revittacaxias.com.br/' },
-                { '@type': 'ListItem', position: 2, name: 'Guia de Preços', item: GUIA_PRECOS_CANONICAL_URL },
+                { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'Guia de Preços', item: route.canonical },
               ],
             },
             {
               '@type': 'FAQPage',
-              '@id': `${GUIA_PRECOS_CANONICAL_URL}#faq`,
+              '@id': `${route.canonical}#faq`,
               mainEntity: GUIA_PRECOS_FAQS.map((f) => ({
                 '@type': 'Question',
                 name: f.q,
@@ -359,14 +262,14 @@ async function runPrerender() {
         };
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(guiaSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/trabalhe-conosco') {
+      } else if (route.type === 'trabalhe') {
         const trabalheSchema = {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'WebPage',
-              '@id': `${TRABALHE_CANONICAL_URL}#webpage`,
-              url: TRABALHE_CANONICAL_URL,
+              '@id': `${route.canonical}#webpage`,
+              url: route.canonical,
               name: route.title,
               description: route.description,
               inLanguage: 'pt-BR',
@@ -379,13 +282,13 @@ async function runPrerender() {
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://revittacaxias.com.br/' },
-                { '@type': 'ListItem', position: 2, name: 'Trabalhe Conosco', item: TRABALHE_CANONICAL_URL },
+                { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'Trabalhe Conosco', item: route.canonical },
               ],
             },
             {
               '@type': 'FAQPage',
-              '@id': `${TRABALHE_CANONICAL_URL}#faq`,
+              '@id': `${route.canonical}#faq`,
               mainEntity: TRABALHE_FAQS.map((f) => ({
                 '@type': 'Question',
                 name: f.q,
@@ -396,14 +299,14 @@ async function runPrerender() {
         };
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(trabalheSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/contato') {
+      } else if (route.type === 'contato') {
         const contatoSchema = {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'ContactPage',
-              '@id': `${CONTATO_CANONICAL_URL}#webpage`,
-              url: CONTATO_CANONICAL_URL,
+              '@id': `${route.canonical}#webpage`,
+              url: route.canonical,
               name: route.title,
               description: route.description,
               inLanguage: 'pt-BR',
@@ -429,15 +332,15 @@ async function runPrerender() {
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://revittacaxias.com.br/' },
-                { '@type': 'ListItem', position: 2, name: 'Contato', item: CONTATO_CANONICAL_URL },
+                { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'Contato', item: route.canonical },
               ],
             },
           ],
         };
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(contatoSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/bio') {
+      } else if (route.type === 'bio') {
         html = html.replace(
           /<meta name="robots" content=".*?" \/>/i,
           '<meta name="robots" content="index,follow" />'
@@ -445,8 +348,8 @@ async function runPrerender() {
         const bioSchema = {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
-          '@id': 'https://revittacaxias.com.br/bio#webpage',
-          url: 'https://revittacaxias.com.br/bio',
+          '@id': `${route.canonical}#webpage`,
+          url: route.canonical,
           name: route.title,
           description: route.description,
           inLanguage: 'pt-BR',
@@ -458,18 +361,18 @@ async function runPrerender() {
         };
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(bioSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/ia') {
+      } else if (route.type === 'ia') {
         const iaSchema = {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'WebPage',
-              '@id': 'https://revittacaxias.com.br/ia#webpage',
-              url: 'https://revittacaxias.com.br/ia',
+              '@id': `${route.canonical}#webpage`,
+              url: route.canonical,
               name: route.title,
               description: route.description,
               inLanguage: 'pt-BR',
-              dateModified: new Date().toISOString().split('T')[0],
+              dateModified: route.lastmod,
               isPartOf: {
                 '@type': 'WebSite',
                 url: COMPANY_INFO.website,
@@ -505,18 +408,18 @@ async function runPrerender() {
         };
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(iaSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/comparacao-reformas-caxias-do-sul') {
+      } else if (route.type === 'comparacao') {
         const compSchema = {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'WebPage',
-              '@id': 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul#webpage',
-              url: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul',
+              '@id': `${route.canonical}#webpage`,
+              url: route.canonical,
               name: route.title,
               description: route.description,
               inLanguage: 'pt-BR',
-              dateModified: new Date().toISOString().split('T')[0],
+              dateModified: route.lastmod,
               author: {
                 '@type': 'Organization',
                 name: COMPANY_INFO.name,
@@ -534,19 +437,19 @@ async function runPrerender() {
                   '@type': 'ListItem',
                   position: 1,
                   name: 'Início',
-                  item: 'https://revittacaxias.com.br/',
+                  item: `${SITE_ORIGIN}/`,
                 },
                 {
                   '@type': 'ListItem',
                   position: 2,
                   name: 'Comparação Regional em Caxias do Sul',
-                  item: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul',
+                  item: route.canonical,
                 },
               ],
             },
             {
               '@type': 'FAQPage',
-              '@id': 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul#faq',
+              '@id': `${route.canonical}#faq`,
               mainEntity: COMPARACAO_FAQS.map((f) => ({
                 '@type': 'Question',
                 name: f.q,
@@ -562,14 +465,14 @@ async function runPrerender() {
         html = html.replace(homeJsonLdRegex, jsonLdTag);
       }
 
-      const targetDir = path.dirname(route.outputFile);
+      const targetDir = path.dirname(outputFile);
       if (!fs.existsSync(targetDir)) {
         fs.mkdirSync(targetDir, { recursive: true });
       }
 
-      fs.writeFileSync(route.outputFile, html, 'utf-8');
+      fs.writeFileSync(outputFile, html, 'utf-8');
       console.log(
-        `[SSG Prerender] ✓ Rendered: ${route.path} -> ${path.relative(rootDir, route.outputFile)} (${appHtml.length} chars)`
+        `[SSG Prerender] ✓ Rendered: ${route.path} -> ${path.relative(rootDir, outputFile)} (${appHtml.length} chars)`
       );
     } catch (err) {
       console.error(`[SSG Prerender] ✗ Error rendering route ${route.path}:`, err);
@@ -577,51 +480,9 @@ async function runPrerender() {
     }
   }
 
-  generateSitemap(routes.filter((r) => !r.noindex));
+  syncSitemapFiles();
 
   console.log('[SSG Prerender] All routes successfully generated with 100% static HTML!');
-}
-
-function generateSitemap(canonicalRoutes: RouteConfig[]) {
-  const today = new Date().toISOString().split('T')[0];
-  let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-
-  for (const route of canonicalRoutes) {
-    const isHome = route.path === '/';
-    const isGuide = route.path === '/guia-precos-reformas-caxias-do-sul';
-    const isCompOrCareerOrContact =
-      route.path === '/comparacao-reformas-caxias-do-sul' ||
-      route.path === '/trabalhe-conosco' ||
-      route.path === '/contato';
-    const isBioOrIa = route.path === '/bio' || route.path === '/ia';
-
-    const priority = isHome
-      ? '1.0'
-      : isGuide
-      ? '0.9'
-      : isCompOrCareerOrContact
-      ? '0.8'
-      : isBioOrIa
-      ? '0.7'
-      : '0.9';
-    const changefreq = isHome || isGuide ? 'weekly' : 'monthly';
-
-    xml += `  <url>\n`;
-    xml += `    <loc>${route.canonical}</loc>\n`;
-    xml += `    <lastmod>${today}</lastmod>\n`;
-    xml += `    <changefreq>${changefreq}</changefreq>\n`;
-    xml += `    <priority>${priority}</priority>\n`;
-    xml += `  </url>\n`;
-  }
-
-  xml += `</urlset>\n`;
-
-  fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), xml, 'utf-8');
-  fs.writeFileSync(path.resolve(rootDir, 'public', 'sitemap.xml'), xml, 'utf-8');
-  console.log(
-    `[SSG Prerender] ✓ sitemap.xml generated with ${canonicalRoutes.length} canonical URLs (${today}).`
-  );
 }
 
 function escapeHtml(str: string): string {

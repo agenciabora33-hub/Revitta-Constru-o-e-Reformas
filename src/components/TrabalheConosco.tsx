@@ -18,17 +18,17 @@ import {
   PARTNER_REGISTRATION_URL,
   createWhatsAppUrl,
 } from '../data/revittaData';
+import { ROUTE_BY_ID } from '../config/routes';
 
 interface TrabalheConoscoProps {
   onBackToHome: () => void;
   onNavigateToContato?: () => void;
 }
 
-export const TRABALHE_CANONICAL_URL = 'https://revittacaxias.com.br/trabalhe-conosco';
-export const TRABALHE_SEO_TITLE =
-  'Trabalhe Conosco | Cadastro de Profissionais e Parceiros em Caxias do Sul — Revitta';
-export const TRABALHE_SEO_DESCRIPTION =
-  'Vagas e credenciamento para pedreiros, eletricistas, encanadores, telhadistas, pintores, calceteiros e azulejistas em Caxias do Sul e Serra Gaúcha. Cadastre-se na Revitta.';
+const TRABALHE_ROUTE = ROUTE_BY_ID['trabalhe-conosco'];
+export const TRABALHE_CANONICAL_URL = TRABALHE_ROUTE.canonical;
+export const TRABALHE_SEO_TITLE = TRABALHE_ROUTE.title;
+export const TRABALHE_SEO_DESCRIPTION = TRABALHE_ROUTE.description;
 
 export const TRABALHE_FAQS = [
   {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { COMPANY_INFO } from '../data/revittaData';
-import { SERVICE_LINKS } from '../data/serviceLinks';
+import { SERVICE_ROUTES, STANDALONE_PUBLIC_ROUTES, HOME_ROUTE } from '../config/routes';
 import { RevittaLogo } from './RevittaLogo';
 import { SocialLinksRow } from './SocialLogos';
 import {
@@ -36,20 +36,28 @@ export const Footer: React.FC<FooterProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const routeNavigationMap: Record<string, (() => void) | undefined> = {
+    ia: onNavigateIa,
+    comparacao: onNavigateComparacao,
+    'trabalhe-conosco': onNavigateTrabalhe,
+    'guia-precos': onNavigateGuiaPrecos,
+    contato: onNavigateContato,
+  };
+
   const internalLinks = [
-    { label: 'Início', href: '/' },
-    { label: '8 Núcleos de Serviços', href: '/#servicos' },
-    { label: 'Guia de Preços', href: '/guia-precos-reformas-caxias-do-sul' },
-    { label: 'Contato & Orçamento', href: '/contato' },
-    { label: 'Trabalhe Conosco', href: '/trabalhe-conosco' },
-    { label: 'Atendimento a Domicílio', href: '/#atendimento' },
-    { label: 'Método de Execução', href: '/#processo' },
-    { label: 'Obras Antes/Depois', href: '/#obras' },
-    { label: 'Sobre Nós', href: '/#sobre' },
-    { label: 'Dúvidas (FAQ)', href: '/#faq' },
-    { label: 'Comparativo Regional', href: '/comparacao-reformas-caxias-do-sul' },
-    { label: 'Dados para IA (/ia)', href: '/ia' },
-    { label: 'Links Oficiais (/bio)', href: '/bio' },
+    { id: HOME_ROUTE.id, label: HOME_ROUTE.navLabel || 'Início', href: HOME_ROUTE.path, highlight: false },
+    { id: 'servicos-ancora', label: '8 Núcleos de Serviços', href: '/#servicos', highlight: false },
+    ...STANDALONE_PUBLIC_ROUTES.map((route) => ({
+      id: route.id,
+      label: route.navLabel || route.title,
+      href: route.path,
+      highlight: Boolean(route.highlightInNav),
+    })),
+    { id: 'atendimento-ancora', label: 'Atendimento a Domicílio', href: '/#atendimento', highlight: false },
+    { id: 'processo-ancora', label: 'Método de Execução', href: '/#processo', highlight: false },
+    { id: 'obras-ancora', label: 'Obras Antes/Depois', href: '/#obras', highlight: false },
+    { id: 'sobre-ancora', label: 'Sobre Nós', href: '/#sobre', highlight: false },
+    { id: 'faq-ancora', label: 'Dúvidas (FAQ)', href: '/#faq', highlight: false },
   ];
 
   return (
@@ -149,52 +157,35 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Column 3: Internal Quick Links */}
+          {/* Column 3: Internal Quick Links synced with routes manifest */}
           <div className="lg:col-span-3 space-y-3">
             <p className="text-sm font-bold uppercase tracking-wider text-ivory font-display">
               Navegação do Site
             </p>
             <ul className="grid grid-cols-2 gap-y-2 gap-x-3 text-xs">
-              {internalLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => {
-                      if (link.href === '/ia' && onNavigateIa) {
-                        e.preventDefault();
-                        onNavigateIa();
-                      } else if (
-                        link.href === '/comparacao-reformas-caxias-do-sul' &&
-                        onNavigateComparacao
-                      ) {
-                        e.preventDefault();
-                        onNavigateComparacao();
-                      } else if (link.href === '/trabalhe-conosco' && onNavigateTrabalhe) {
-                        e.preventDefault();
-                        onNavigateTrabalhe();
-                      } else if (
-                        link.href === '/guia-precos-reformas-caxias-do-sul' &&
-                        onNavigateGuiaPrecos
-                      ) {
-                        e.preventDefault();
-                        onNavigateGuiaPrecos();
-                      } else if (link.href === '/contato' && onNavigateContato) {
-                        e.preventDefault();
-                        onNavigateContato();
-                      }
-                    }}
-                    className={`transition-colors ${
-                      link.href === '/bio' ||
-                      link.href === '/trabalhe-conosco' ||
-                      link.href === '/guia-precos-reformas-caxias-do-sul'
-                        ? 'text-amber-bright font-semibold hover:text-white'
-                        : 'text-stone-300 hover:text-white'
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                  </a>
-                </li>
-              ))}
+              {internalLinks.map((link) => {
+                const navAction = routeNavigationMap[link.id];
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        if (navAction) {
+                          e.preventDefault();
+                          navAction();
+                        }
+                      }}
+                      className={`transition-colors ${
+                        link.highlight
+                          ? 'text-amber-bright font-semibold hover:text-white'
+                          : 'text-stone-300 hover:text-white'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="pt-3">
@@ -254,31 +245,31 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Dedicated 8 Service Pages Directory */}
+        {/* Dedicated Service Pages Directory synced from routes manifest */}
         <div className="py-8 border-b border-white/10">
           <div className="flex items-center justify-between gap-4 mb-4">
             <p className="text-xs font-bold uppercase tracking-wider text-amber-bright font-display">
               Páginas de Serviços Especializados em Caxias do Sul
             </p>
             <span className="text-[11px] text-stone-400 hidden sm:inline">
-              {SERVICE_LINKS.length} núcleos especializados com atendimento local
+              {SERVICE_ROUTES.length} núcleos especializados com atendimento local
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs">
-            {SERVICE_LINKS.map((s) => (
+            {SERVICE_ROUTES.map((s) => (
               <a
                 key={s.id}
-                href={`/${s.slug}`}
+                href={s.path}
                 onClick={(e) => {
-                  if (onSelectService) {
+                  if (onSelectService && s.serviceId) {
                     e.preventDefault();
-                    onSelectService(s.id);
+                    onSelectService(s.serviceId);
                   }
                 }}
                 className="p-2.5 rounded-xl bg-graphite/80 hover:bg-graphite border border-white/10 hover:border-amber-bright/50 text-stone-200 hover:text-white transition-all flex items-center justify-between group"
               >
-                <span className="truncate">{s.title}</span>
+                <span className="truncate">{s.navLabel}</span>
                 <ChevronRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-amber-bright shrink-0 ml-1" />
               </a>
             ))}

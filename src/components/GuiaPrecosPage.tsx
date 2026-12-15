@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, CITIES, createWhatsAppUrl } from '../data/revittaData';
 import { AtendimentoTransparencia } from './AtendimentoTransparencia';
+import { ROUTE_BY_ID } from '../config/routes';
 
 interface GuiaPrecosPageProps {
   onBackToHome: () => void;
@@ -21,12 +22,10 @@ interface GuiaPrecosPageProps {
   onNavigateToContato?: () => void;
 }
 
-export const GUIA_PRECOS_CANONICAL_URL =
-  'https://revittacaxias.com.br/guia-precos-reformas-caxias-do-sul';
-export const GUIA_PRECOS_SEO_TITLE =
-  'Quanto Custa Reformar em Caxias do Sul? Guia de Preços | Revitta Caxias';
-export const GUIA_PRECOS_SEO_DESCRIPTION =
-  'Guia completo e transparente de preços de reformas, pedreiro, porcelanato, elétrica, hidráulica e pintura em Caxias do Sul, Farroupilha e Flores da Cunha. Simule e peça orçamento.';
+const GUIA_ROUTE = ROUTE_BY_ID['guia-precos'];
+export const GUIA_PRECOS_CANONICAL_URL = GUIA_ROUTE.canonical;
+export const GUIA_PRECOS_SEO_TITLE = GUIA_ROUTE.title;
+export const GUIA_PRECOS_SEO_DESCRIPTION = GUIA_ROUTE.description;
 
 export const GUIA_PRECOS_FAQS = [
   {

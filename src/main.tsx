@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App, { AppSsrComponents } from './App.tsx';
+import { resolveRouteFromPath } from './config/routes';
 import { resolveServiceLink } from './data/serviceLinks';
 import './index.css';
 
@@ -8,51 +9,43 @@ async function bootstrap() {
   const rootEl = document.getElementById('root')!;
   const pathname = window.location.pathname || '/';
   const hash = window.location.hash || '';
-  const trimmed = pathname.replace(/^\/+|\/+$/g, '').trim();
 
+  let rawPath = pathname;
+  if (hash.startsWith('#/servicos/')) {
+    const slug = hash.replace('#/servicos/', '').split('?')[0].split('/')[0];
+    const srv = resolveServiceLink(slug);
+    if (srv) rawPath = `/${srv.slug}`;
+  } else if (hash === '#/trabalhe-conosco' || hash === '#trabalhe-conosco') {
+    rawPath = '/trabalhe-conosco';
+  }
+
+  const resolved = resolveRouteFromPath(rawPath);
   let preloadedComponents: AppSsrComponents | undefined;
 
-  if (
-    trimmed === 'trabalhe-conosco' ||
-    trimmed === 'trabalhe-conosco.html' ||
-    hash === '#/trabalhe-conosco' ||
-    hash === '#trabalhe-conosco'
-  ) {
+  if (resolved.type === 'trabalhe') {
     const mod = await import('./components/TrabalheConosco');
     preloadedComponents = { TrabalheConosco: mod.TrabalheConosco };
-  } else if (
-    trimmed === 'guia-precos-reformas-caxias-do-sul' ||
-    trimmed === 'quanto-custa-reformar-em-caxias-do-sul-guia-precos'
-  ) {
+  } else if (resolved.type === 'guia-precos') {
     const mod = await import('./components/GuiaPrecosPage');
     preloadedComponents = { GuiaPrecosPage: mod.GuiaPrecosPage };
-  } else if (trimmed === 'contato') {
+  } else if (resolved.type === 'contato') {
     const mod = await import('./components/ContatoPage');
     preloadedComponents = { ContatoPage: mod.ContatoPage };
-  } else if (trimmed === 'bio') {
+  } else if (resolved.type === 'bio') {
     const mod = await import('./components/BioPage');
     preloadedComponents = { BioPage: mod.BioPage };
-  } else if (trimmed === 'ia') {
+  } else if (resolved.type === 'ia') {
     const mod = await import('./components/IaPage');
     preloadedComponents = { IaPage: mod.IaPage };
-  } else if (trimmed === 'comparacao-reformas-caxias-do-sul') {
+  } else if (resolved.type === 'comparacao') {
     const mod = await import('./components/ComparacaoPage');
     preloadedComponents = { ComparacaoPage: mod.ComparacaoPage };
-  } else if (trimmed === '404' || trimmed === '404.html') {
-    const mod = await import('./components/NotFoundPage');
-    preloadedComponents = { NotFoundPage: mod.NotFoundPage };
-  } else if (trimmed && trimmed !== 'index.html') {
-    const isService = resolveServiceLink(trimmed);
-    if (isService) {
-      const mod = await import('./components/ServicePage');
-      preloadedComponents = { ServicePage: mod.ServicePage };
-    } else {
-      const mod = await import('./components/NotFoundPage');
-      preloadedComponents = { NotFoundPage: mod.NotFoundPage };
-    }
-  } else if (hash.startsWith('#/servicos/')) {
+  } else if (resolved.type === 'service') {
     const mod = await import('./components/ServicePage');
     preloadedComponents = { ServicePage: mod.ServicePage };
+  } else if (resolved.type === '404') {
+    const mod = await import('./components/NotFoundPage');
+    preloadedComponents = { NotFoundPage: mod.NotFoundPage };
   }
 
   const appTree = (

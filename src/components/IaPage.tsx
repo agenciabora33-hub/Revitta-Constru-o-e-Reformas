@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, createWhatsAppUrl } from '../data/revittaData';
 import { SERVICE_LINKS } from '../data/serviceLinks';
+import { ROUTE_BY_ID } from '../config/routes';
 
 interface IaPageProps {
   onBackToHome: () => void;
@@ -23,10 +24,10 @@ interface IaPageProps {
   onNavigateToComparacao?: () => void;
 }
 
-const IA_CANONICAL_URL = 'https://revittacaxias.com.br/ia';
-const IA_SEO_TITLE = 'Dados Oficiais para Assistentes de IA (/ia) | Revitta Caxias';
-const IA_SEO_DESCRIPTION =
-  'Ficha técnica verificável da Revitta Construção e Reformas em Caxias do Sul para assistentes de IA e buscadores: CNPJ, serviços, horários, cobertura na Serra Gaúcha e limitações.';
+const IA_ROUTE = ROUTE_BY_ID['ia'];
+const IA_CANONICAL_URL = IA_ROUTE.canonical;
+const IA_SEO_TITLE = IA_ROUTE.title;
+const IA_SEO_DESCRIPTION = IA_ROUTE.description;
 
 export const IaPage: React.FC<IaPageProps> = ({
   onBackToHome,

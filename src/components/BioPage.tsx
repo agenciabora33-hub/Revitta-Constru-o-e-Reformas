@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { COMPANY_INFO, createWhatsAppUrl } from '../data/revittaData';
 import { SERVICE_LINKS } from '../data/serviceLinks';
+import { ROUTE_BY_ID } from '../config/routes';
 
 const GOOGLE_REVIEW_URL = 'https://g.page/r/CZLCbfRizdg3EBM/review';
-const BIO_CANONICAL_URL = 'https://revittacaxias.com.br/bio';
-const BIO_SEO_TITLE = 'Revitta Caxias — Links oficiais e avaliação';
-const BIO_SEO_DESCRIPTION =
-  'Fale com a Revitta no WhatsApp, acesse nosso site, redes sociais e avalie nosso atendimento. Reformas e manutenção em Caxias do Sul e Serra Gaúcha.';
+const BIO_ROUTE = ROUTE_BY_ID['bio'];
+const BIO_CANONICAL_URL = BIO_ROUTE.canonical;
+const BIO_SEO_TITLE = BIO_ROUTE.title;
+const BIO_SEO_DESCRIPTION = BIO_ROUTE.description;
 
 type ModalStep = 'stars' | 'redirect-google' | 'feedback-form' | 'feedback-success' | 'feedback-error';
 

@@ -15,6 +15,11 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { CookieBanner } from './components/CookieBanner';
 import { AtendimentoTransparencia } from './components/AtendimentoTransparencia';
 import { resolveServiceLink } from './data/serviceLinks';
+import {
+  ROUTE_BY_ID,
+  resolveRouteFromPath,
+  type RouteType,
+} from './config/routes';
 
 const LazyServicePage = lazy(() =>
   import('./components/ServicePage').then((module) => ({ default: module.ServicePage }))
@@ -86,7 +91,7 @@ interface AppProps {
 export default function App({ ssrPath, ssrComponents }: AppProps) {
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
 
-  const resolveCurrentRoute = useCallback(() => {
+  const resolveCurrentRoute = useCallback((): { type: RouteType; serviceId: string | null } => {
     let rawPath = '';
     if (ssrPath) {
       rawPath = ssrPath;
@@ -104,7 +109,7 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
           }
         }
       } else if (hash === '#/trabalhe-conosco' || hash === '#trabalhe-conosco') {
-        rawPath = '/trabalhe-conosco';
+        rawPath = ROUTE_BY_ID['trabalhe-conosco'].path;
       }
 
       if (!rawPath) {
@@ -112,7 +117,11 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
         if (rawPath.length > 1 && rawPath.endsWith('/')) {
           const clean = rawPath.replace(/\/+$/, '');
           try {
-            window.history.replaceState(null, '', `${clean}${window.location.search}${window.location.hash}`);
+            window.history.replaceState(
+              null,
+              '',
+              `${clean}${window.location.search}${window.location.hash}`
+            );
           } catch {
             // Ignore history restrictions
           }
@@ -123,49 +132,8 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
       rawPath = '/';
     }
 
-    const trimmed = rawPath.replace(/^\/+|\/+$/g, '').trim();
-
-    if (!trimmed || trimmed === 'index.html') {
-      return { type: 'home' as const, serviceId: null };
-    }
-
-    if (trimmed === 'trabalhe-conosco' || trimmed === 'trabalhe-conosco.html') {
-      return { type: 'trabalhe' as const, serviceId: null };
-    }
-
-    if (
-      trimmed === 'guia-precos-reformas-caxias-do-sul' ||
-      trimmed === 'quanto-custa-reformar-em-caxias-do-sul-guia-precos'
-    ) {
-      return { type: 'guia-precos' as const, serviceId: null };
-    }
-
-    if (trimmed === 'contato') {
-      return { type: 'contato' as const, serviceId: null };
-    }
-
-    if (trimmed === 'bio') {
-      return { type: 'bio' as const, serviceId: null };
-    }
-
-    if (trimmed === 'ia') {
-      return { type: 'ia' as const, serviceId: null };
-    }
-
-    if (trimmed === 'comparacao-reformas-caxias-do-sul') {
-      return { type: 'comparacao' as const, serviceId: null };
-    }
-
-    if (trimmed === '404' || trimmed === '404.html') {
-      return { type: '404' as const, serviceId: null };
-    }
-
-    const foundService = resolveServiceLink(trimmed);
-    if (foundService) {
-      return { type: 'service' as const, serviceId: foundService.id };
-    }
-
-    return { type: '404' as const, serviceId: null };
+    const resolved = resolveRouteFromPath(rawPath);
+    return { type: resolved.type, serviceId: resolved.serviceId };
   }, [ssrPath]);
 
   const [routeState, setRouteState] = useState(() => resolveCurrentRoute());
@@ -184,78 +152,27 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
     };
   }, [resolveCurrentRoute]);
 
+  const navigateToPath = (path: string, type: RouteType, serviceId: string | null = null) => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    setRouteState({ type, serviceId });
+  };
+
   const navigateToService = (serviceId: string) => {
     const srv = resolveServiceLink(serviceId);
     if (srv) {
-      if (typeof window !== 'undefined') {
-        window.history.pushState(null, '', `/${srv.slug}`);
-      }
-      setRouteState({ type: 'service', serviceId: srv.id });
-      if (typeof window !== 'undefined') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      navigateToPath(`/${srv.slug}`, 'service', srv.id);
     }
   };
 
-  const navigateToHome = () => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/');
-    }
-    setRouteState({ type: 'home', serviceId: null });
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const navigateToIa = () => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/ia');
-    }
-    setRouteState({ type: 'ia', serviceId: null });
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const navigateToComparacao = () => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/comparacao-reformas-caxias-do-sul');
-    }
-    setRouteState({ type: 'comparacao', serviceId: null });
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const navigateToTrabalhe = () => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/trabalhe-conosco');
-    }
-    setRouteState({ type: 'trabalhe', serviceId: null });
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const navigateToGuiaPrecos = () => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/guia-precos-reformas-caxias-do-sul');
-    }
-    setRouteState({ type: 'guia-precos', serviceId: null });
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const navigateToContato = () => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/contato');
-    }
-    setRouteState({ type: 'contato', serviceId: null });
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  const navigateToHome = () => navigateToPath(ROUTE_BY_ID['home'].path, 'home');
+  const navigateToIa = () => navigateToPath(ROUTE_BY_ID['ia'].path, 'ia');
+  const navigateToComparacao = () => navigateToPath(ROUTE_BY_ID['comparacao'].path, 'comparacao');
+  const navigateToTrabalhe = () => navigateToPath(ROUTE_BY_ID['trabalhe-conosco'].path, 'trabalhe');
+  const navigateToGuiaPrecos = () => navigateToPath(ROUTE_BY_ID['guia-precos'].path, 'guia-precos');
+  const navigateToContato = () => navigateToPath(ROUTE_BY_ID['contato'].path, 'contato');
 
   const ActiveServicePage = ssrComponents?.ServicePage ?? LazyServicePage;
   const ActiveNotFoundPage = ssrComponents?.NotFoundPage ?? LazyNotFoundPage;

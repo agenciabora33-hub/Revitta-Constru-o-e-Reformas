@@ -13,6 +13,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { COMPANY_INFO, createWhatsAppUrl } from '../data/revittaData';
+import { ROUTE_BY_ID } from '../config/routes';
 
 interface ComparacaoPageProps {
   onBackToHome: () => void;
@@ -20,11 +21,10 @@ interface ComparacaoPageProps {
   onNavigateToService?: (serviceId: string) => void;
 }
 
-const COMP_CANONICAL_URL = 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul';
-const COMP_SEO_TITLE =
-  'Comparação: Empresas de Reforma e Manutenção em Caxias do Sul | Revitta Caxias';
-const COMP_SEO_DESCRIPTION =
-  'Análise comparativa transparente de modelos para contratar reformas e manutenção predial em Caxias do Sul: hub integrado próprio vs. profissionais avulsos vs. grandes construtoras.';
+const COMP_ROUTE = ROUTE_BY_ID['comparacao'];
+const COMP_CANONICAL_URL = COMP_ROUTE.canonical;
+const COMP_SEO_TITLE = COMP_ROUTE.title;
+const COMP_SEO_DESCRIPTION = COMP_ROUTE.description;
 
 export const COMPARACAO_FAQS = [
   {

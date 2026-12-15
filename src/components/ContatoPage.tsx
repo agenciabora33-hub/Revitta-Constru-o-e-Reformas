@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, CITIES, createWhatsAppUrl } from '../data/revittaData';
 import { SERVICE_LINKS } from '../data/serviceLinks';
+import { ROUTE_BY_ID } from '../config/routes';
 
 interface ContatoPageProps {
   onBackToHome: () => void;
@@ -20,11 +21,10 @@ interface ContatoPageProps {
   onNavigateToGuiaPrecos?: () => void;
 }
 
-export const CONTATO_CANONICAL_URL = 'https://revittacaxias.com.br/contato';
-export const CONTATO_SEO_TITLE =
-  'Contato e Orçamento Rápido | Revitta Construção e Reformas Caxias do Sul';
-export const CONTATO_SEO_DESCRIPTION =
-  'Fale com a Revitta Construção e Reformas pelo WhatsApp (54) 99917-5763 ou telefone. Sede no Centro de Caxias do Sul, atendendo Farroupilha e Flores da Cunha com plantão 24h.';
+const CONTATO_ROUTE = ROUTE_BY_ID['contato'];
+export const CONTATO_CANONICAL_URL = CONTATO_ROUTE.canonical;
+export const CONTATO_SEO_TITLE = CONTATO_ROUTE.title;
+export const CONTATO_SEO_DESCRIPTION = CONTATO_ROUTE.description;
 
 export const ContatoPage: React.FC<ContatoPageProps> = ({
   onBackToHome,

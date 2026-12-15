@@ -228,7 +228,7 @@ export const Hero: React.FC = () => {
                 href="#servicos"
                 className="inline-flex items-center justify-center gap-2 bg-graphite/90 hover:bg-graphite-light text-ivory font-bold text-base px-6 py-4 rounded-xl border border-white/15 hover:border-amber-bright/60 shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer backdrop-blur-md"
               >
-                <span>Explorar as 12 Especialidades</span>
+                <span>Explorar Nossos Serviços</span>
                 <ChevronRight className="w-4 h-4 text-amber-bright" />
               </a>
             </div>

@@ -72,7 +72,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
           <div>
             <h3 className="text-base font-bold text-obsidian mb-2">2. Princípio da Coleta Mínima (Privacy by Design)</h3>
             <p>
-              O site da Revitta foi projetado estritamente com base no princípio da coleta mínima de dados. Os contatos comerciais são iniciados ativamente pelo próprio usuário através do aplicativo WhatsApp ou telefone, o formulário opcional de feedback na página /bio/ trata apenas as informações enviadas voluntariamente, e o cadastro de profissionais parceiros é direcionado para plataforma externa dedicada (Pipefy).
+              O site da Revitta foi projetado estritamente com base no princípio da coleta mínima de dados. Os contatos comerciais são iniciados ativamente pelo próprio usuário através do aplicativo WhatsApp ou telefone, o formulário opcional de feedback na página /bio trata apenas as informações enviadas voluntariamente, e a página /trabalhe-conosco encaminha profissionais interessados ao cadastro oficial em plataforma dedicada (Pipefy).
             </p>
           </div>
 

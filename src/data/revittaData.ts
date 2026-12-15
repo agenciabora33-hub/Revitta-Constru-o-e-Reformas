@@ -6,8 +6,8 @@ export const COMPANY_INFO = {
   brand: "Revitta Construção e Reformas",
   cnpj: "50.463.095/0001-58",
   foundedDate: "Abril de 2020",
-  phoneRaw: "5554992162361",
-  phoneFormatted: "(54) 99216-2361",
+  phoneRaw: "5554999175763",
+  phoneFormatted: "(54) 99917-5763",
   address: "Rua Pinheiro Machado, 1640, Centro",
   city: "Caxias do Sul",
   state: "RS",
@@ -28,7 +28,7 @@ export const COMPANY_INFO = {
     google: "https://profile.google.com/@revittacaxias",
     googleShare: "https://share.google/ucyC2x8xcNpm4zoXG"
   },
-  technicalManagerPlaceholder: "[NOME + REGISTRO CREA/CFT]"
+  technicalManagerPlaceholder: "Coordenação Técnica Revitta"
 };
 
 export const PARTNER_REGISTRATION_URL = "https://app.pipefy.com/public/form/2UH7gpVR";
@@ -50,7 +50,7 @@ export const CITIES: CityCoverage[] = [
     name: "Flores da Cunha",
     cep: "95270-000",
     highlight: "Atendimento complementar programado para obras residenciais e comerciais.",
-    focus: "Pinturas, porcelanatos, pisos vinílicos e restauração"
+    focus: "Pinturas, porcelanatos, pisos vinílicos, telhados e restauração"
   },
   {
     name: "São Marcos",
@@ -82,15 +82,6 @@ export const SERVICES: ServiceItem[] = [
     popular: true
   },
   {
-    id: "reformas-industriais",
-    title: "Reformas e Manutenção Industrial",
-    shortDesc: "Adequação de pavilhões, pisos industriais, telhados metálicos e infraestrutura em distritos fabris.",
-    longDesc: "Equipes habilitadas em NR-10 e NR-35 para intervir com segurança em fábricas, galpões logísticos e indústrias metalmecânicas.",
-    highlights: ["Pisos epóxi e alta resistência", "Coberturas metálicas e exaustores", "Infraestrutura elétrica pesada", "Segurança NR-10 / NR-35"],
-    iconName: "ShieldCheck",
-    category: "civil"
-  },
-  {
     id: "manutencao-predial",
     title: "Manutenção Predial e Condomínios",
     shortDesc: "Planos preventivos e corretivos para síndicos, condomínios e imobiliárias em Caxias do Sul.",
@@ -101,79 +92,53 @@ export const SERVICES: ServiceItem[] = [
     popular: true
   },
   {
-    id: "reforma-telhados",
-    title: "Conserto e Reparo de Telhados e Calhas",
-    shortDesc: "Contenção definitiva de goteiras, troca de telhas pós-granizo, rufos, calhas e manta térmica.",
-    longDesc: "Vedação completa para resistir às tempestades e amplitudes térmicas de Caxias do Sul com equipes certificadas em altura.",
-    highlights: ["Atendimento pós-granizo e ventania", "Calhas e rufos em galvalume", "Manta térmica aluminizada", "Teste de estanqueidade"],
-    iconName: "Home",
-    category: "civil",
-    popular: true
-  },
-  {
-    id: "porcelanato-revestimentos",
-    title: "Colocação de Porcelanato e Revestimentos",
-    shortDesc: "Azulejistas especializados em grandes formatos, cortes em 45°, nichos esculpidos e nivelamento a laser.",
-    longDesc: "Assentamento com dupla colagem, argamassa AC-III e niveladores de precisão para banheiros, cozinhas, salas e fachadas.",
-    highlights: ["Grandes formatos e retificados", "Cortes em meia-esquadria (45°)", "Impermeabilização de áreas úmidas", "Rejunte epóxi ou acrílico"],
-    iconName: "Layers",
-    category: "acabamentos",
-    popular: true
-  },
-  {
-    id: "piso-vinilico-laminado",
-    title: "Instalação de Piso Vinílico e Laminado",
-    shortDesc: "Conforto térmico para o inverno caxiense com argamassa autonivelante e rodapés impecáveis.",
-    longDesc: "Preparação de contrapiso sem poeira excessiva, instalação colada ou clicada sobre cerâmica antiga e acabamento em 45 graus.",
-    highlights: ["Argamassa autonivelante de base", "Sobre cerâmica sem quebra-quebra", "Rodapés em poliestireno", "Isolamento térmico e acústico"],
-    iconName: "Layers",
-    category: "acabamentos"
-  },
-  {
-    id: "pintura-residencial-comercial",
-    title: "Pintura Residencial e Comercial",
-    shortDesc: "Massa corrida com lixamento aspirado, pintura Airless, efeitos decorativos e tintas laváveis.",
-    longDesc: "Proteção rigorosa de pisos, rodapés e esquadrias com tintas anti-mofo preparadas para a umidade da Serra Gaúcha.",
-    highlights: ["Lixamento aspirado sem pó", "Acabamento liso sistema Airless", "Proteção 100% de móveis e pisos", "Tintas premium anti-mofo"],
-    iconName: "Paintbrush",
-    category: "acabamentos"
-  },
-  {
-    id: "pintura-predial-industrial",
-    title: "Pintura Predial e Industrial",
-    shortDesc: "Restauração de fachadas de edifícios, lavagem em alta pressão, tratamento de trincas e pintura epóxi.",
-    longDesc: "Equipes com certificação NR-35 para pintura externa elastomérica, demarcação fabril e proteção anticorrosiva de estruturas.",
-    highlights: ["Fachadas de condomínios e prédios", "Tintas elastoméricas hidrorrepelentes", "Epóxi e poliuretano industrial", "Ancoragem e balancim NR-35"],
-    iconName: "Paintbrush",
-    category: "manutencao"
+    id: "manutencao-industrial",
+    title: "Manutenção e Reforma Industrial",
+    shortDesc: "Adequação de pavilhões, pisos industriais epóxi, telhados metálicos e infraestrutura em distritos fabris.",
+    longDesc: "Equipes habilitadas em NR-10 e NR-35 para intervir com segurança em fábricas, galpões logísticos e indústrias metalmecânicas.",
+    highlights: ["Pisos epóxi e alta resistência", "Coberturas metálicas e calhas", "Infraestrutura elétrica pesada", "Segurança NR-10 / NR-35"],
+    iconName: "ShieldCheck",
+    category: "civil"
   },
   {
     id: "instalacoes-eletricas",
-    title: "Instalação e Manutenção Elétrica",
+    title: "Eletricista e Manutenção Elétrica",
     shortDesc: "Eletricistas NR-10 para quadros de distribuição, fiação certificada, iluminação LED e emergência 24h.",
     longDesc: "Dimensionamento de carga NBR 5410, proteção DR e DPS, circuitos dedicados para ar-condicionado e adequação padrão RGE.",
-    highlights: ["Quadros de comando com DR e DPS", "Troca de fiação e padrão RGE", "Termografia de conexões", "Plantão emergencial 24h"],
+    highlights: ["Quadros de comando com DR e DPS", "Troca de fiação e padrão RGE", "Circuitos split e Wallbox", "Plantão emergencial 24h"],
     iconName: "Zap",
     category: "instalacoes",
     popular: true
   },
   {
     id: "encanamento-hidraulica",
-    title: "Reparo Hidráulico e Caça-Vazamentos",
+    title: "Encanador, Hidráulica e Caça-Vazamentos",
     shortDesc: "Localização de vazamentos com geofone digital sem quebra-quebra, termofusão PPR e desentupimentos.",
     longDesc: "Atendimento rápido para redes de água quente/fria, esgoto, caixas d'água e laudo técnico para revisão de fatura SAMAE.",
-    highlights: ["Geofone sem quebrar paredes", "Redes em PPR, CPVC e PEX", "Desentupimento técnico limpo", "Atendimento emergencial 24h"],
+    highlights: ["Geofone sem quebrar paredes", "Redes em PPR, CPVC e PEX", "Laudo p/ revisão SAMAE", "Atendimento emergencial 24h"],
     iconName: "Droplets",
-    category: "instalacoes"
+    category: "instalacoes",
+    popular: true
   },
   {
-    id: "alvenaria-construcao",
-    title: "Alvenaria, Drywall, Forro PVC e Ampliações",
-    shortDesc: "Pedreiros, gesseiros e calceteiros para paredes, muros, sancas iluminadas, forros e pavimentações.",
-    longDesc: "Execução estruturada de ampliações, abertura de vãos, reboco no prumo a laser, divisórias acústicas em drywall e calçadas.",
-    highlights: ["Alvenaria, reboco e muros", "Drywall acústico e forro PVC", "Sancas iluminadas e cortineiros", "Calceteiros e ampliações civis"],
+    id: "pedreiro-alvenaria",
+    title: "Pedreiro, Alvenaria, Porcelanato & Drywall",
+    shortDesc: "Pedreiros, calceteiros, azulejistas e gesseiros para alvenaria, porcelanatos, pisos vinílicos, drywall e calçadas.",
+    longDesc: "Execução estruturada de ampliações, reboco a laser, assentamento de grandes formatos 45°, pisos vinílicos e divisórias acústicas.",
+    highlights: ["Pedreiro, alvenaria e calçadas", "Porcelanato 45° e azulejista", "Piso vinílico e laminado", "Drywall acústico e forro PVC"],
     iconName: "Hammer",
-    category: "civil"
+    category: "acabamentos",
+    popular: true
+  },
+  {
+    id: "pintura-fachadas-telhados",
+    title: "Pintura, Fachadas, Telhados & Impermeabilização",
+    shortDesc: "Pintura interna/externa sem pó, restauração de fachadas prediais, conserto de telhados, calhas e impermeabilização.",
+    longDesc: "Equipes NR-35 para pintura residencial/comercial Airless, tintas elastoméricas em fachadas e vedação definitiva de coberturas pós-granizo.",
+    highlights: ["Pintura residencial e comercial", "Fachadas e epóxi industrial", "Telhados pós-granizo e calhas", "Impermeabilização de lajes"],
+    iconName: "Paintbrush",
+    category: "manutencao",
+    popular: true
   }
 ];
 
@@ -193,7 +158,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "03",
     title: "Gestão Única e Execução",
-    description: "Hub multidisciplinar próprio sob coordenação única: pedreiros, eletricistas, encanadores, azulejistas, pintores e telhadistas alinhados.",
+    description: "Hub multidisciplinar próprio sob coordenação única: pedreiros, eletricistas, encanadores, azulejistas, pintores, calceteiros e telhadistas alinhados.",
     tag: "Equipe própria sem terceirizações soltas"
   },
   {
@@ -208,7 +173,7 @@ export const STATS = [
   { value: "+6", label: "Anos de atuação", detail: "Desde abril de 2020 construindo solidez e confiança em Caxias do Sul" },
   { value: "+1200", label: "Obras & atendimentos", detail: "Projetos residenciais, comerciais, industriais e condominiais entregues" },
   { value: "+50", label: "Especialistas no hub", detail: "Pedreiros, eletricistas, encanadores, pintores, azulejistas, telhadistas e calceteiros" },
-  { value: "12", label: "Frentes especializadas", detail: "Tudo resolvido em um só lugar com gestão técnica única" }
+  { value: "8", label: "Núcleos especializados", detail: "Cobertura completa de reformas, instalações, acabamentos e telhados" }
 ];
 
 export const TESTIMONIALS: ReviewItem[] = [
@@ -249,12 +214,12 @@ export const TESTIMONIALS: ReviewItem[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Como funciona o atendimento da Revitta em Caxias do Sul?",
-    answer: "Operamos como um hub integrado de engenharia, reformas e manutenção predial com base no Centro de Caxias do Sul. Reunimos em uma única gestão pedreiros, eletricistas, encanadores, telhadistas, pintores, calceteiros e azulejistas para atender residências, comércios, indústrias, condomínios e imobiliárias em todos os bairros e distritos industriais, além de atendimento complementar em Farroupilha e Flores da Cunha.",
+    answer: "Operamos como um hub integrado de engenharia, reformas e manutenção predial com base no Centro de Caxias do Sul. Reunimos em uma única gestão pedreiros, eletricistas, encanadores, telhadistas, pintores, calceteiros e azulejistas para atender residências, comércios, indústrias, condomínios e imobiliárias em todos os bairros e distritos industriais, além de atendimento em Farroupilha e Flores da Cunha.",
     tag: "Modelo Hub Integrado"
   },
   {
     question: "Quanto custa uma reforma em Caxias do Sul?",
-    answer: "O investimento varia conforme metragem, complexidade técnica e especificações de acabamento. Fazemos triagem inicial com fotos e medidas pelo WhatsApp e agendamos vistoria técnica presencial para entregar um orçamento fechado, transparente e sem cobranças ocultas.",
+    answer: "O investimento varia conforme metragem, complexidade técnica e especificações de acabamento. Você pode consultar nosso Guia de Preços de Reformas ou fazer triagem inicial com fotos e medidas pelo WhatsApp para receber um orçamento fechado e transparente após vistoria técnica.",
     tag: "Valores & Orçamento"
   },
   {
@@ -284,7 +249,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Como solicitar orçamento rápido agora?",
-    answer: "Chame pelo WhatsApp (54) 99216-2361 ou ligue diretamente. Nossa coordenação técnica responde rapidamente em horário comercial (seg–sex 07h30–20h30 e sáb 08h00–14h30).",
+    answer: "Chame pelo WhatsApp (54) 99917-5763 ou ligue diretamente. Nossa coordenação técnica responde rapidamente em horário comercial (seg–sex 07h30–20h30 e sáb 08h00–14h30).",
     tag: "Contato Direto"
   }
 ];

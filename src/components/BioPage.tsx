@@ -3,7 +3,7 @@ import { COMPANY_INFO, createWhatsAppUrl } from '../data/revittaData';
 import { SERVICE_LINKS } from '../data/serviceLinks';
 
 const GOOGLE_REVIEW_URL = 'https://g.page/r/CZLCbfRizdg3EBM/review';
-const BIO_CANONICAL_URL = 'https://revittacaxias.com.br/bio/';
+const BIO_CANONICAL_URL = 'https://revittacaxias.com.br/bio';
 const BIO_SEO_TITLE = 'Revitta Caxias — Links oficiais e avaliação';
 const BIO_SEO_DESCRIPTION =
   'Fale com a Revitta no WhatsApp, acesse nosso site, redes sociais e avalie nosso atendimento. Reformas e manutenção em Caxias do Sul e Serra Gaúcha.';
@@ -135,7 +135,7 @@ export function BioPage() {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const redirectTimerRef = useRef<number | null>(null);
 
-  // Sync SEO meta tags during SPA navigation to /bio/
+  // Sync SEO meta tags during SPA navigation to /bio
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.title = BIO_SEO_TITLE;
@@ -362,9 +362,9 @@ export function BioPage() {
   const featuredBioServices = SERVICE_LINKS.slice(0, 6);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#0D0F12] via-[#161A20] to-[#0D0F12] text-[#F6F5F2] flex flex-col justify-between px-4 py-10 sm:py-14">
+    <div className="min-h-screen w-full overflow-x-clip bg-gradient-to-b from-[#0D0F12] via-[#161A20] to-[#0D0F12] text-[#F6F5F2] flex flex-col justify-between px-4 py-10 sm:py-14">
       <main className="w-full max-w-[480px] mx-auto flex flex-col items-center">
-        {/* Header compacto da página /bio/ */}
+        {/* Header compacto da página /bio */}
         <header className="flex flex-col items-center text-center mb-8">
           <div className="mb-4 rounded-2xl overflow-hidden shadow-xl ring-1 ring-amber-bright/40 bg-[#161A20] p-1">
             <img
@@ -432,12 +432,26 @@ export function BioPage() {
             {featuredBioServices.map((srv) => (
               <a
                 key={srv.id}
-                href={`/${srv.slug}/`}
+                href={`/${srv.slug}`}
                 className="px-3 py-2.5 rounded-xl bg-[#161A20]/90 hover:bg-[#1F242D] border border-white/10 text-stone-200 hover:text-white text-center font-medium transition-colors truncate"
               >
                 {srv.title}
               </a>
             ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+            <a
+              href="/guia-precos-reformas-caxias-do-sul"
+              className="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-center font-semibold transition-colors"
+            >
+              Guia de Preços
+            </a>
+            <a
+              href="/trabalhe-conosco"
+              className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 text-center font-semibold transition-colors"
+            >
+              Trabalhe Conosco
+            </a>
           </div>
         </section>
       </main>

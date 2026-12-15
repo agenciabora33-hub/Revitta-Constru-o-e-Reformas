@@ -15,7 +15,6 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { CookieBanner } from './components/CookieBanner';
 import { AtendimentoTransparencia } from './components/AtendimentoTransparencia';
 import { resolveServiceLink } from './data/serviceLinks';
-import { PARTNER_REGISTRATION_URL } from './data/revittaData';
 
 const LazyServicePage = lazy(() =>
   import('./components/ServicePage').then((module) => ({ default: module.ServicePage }))
@@ -35,6 +34,15 @@ const LazyIaPage = lazy(() =>
 const LazyComparacaoPage = lazy(() =>
   import('./components/ComparacaoPage').then((module) => ({ default: module.ComparacaoPage }))
 );
+const LazyTrabalheConosco = lazy(() =>
+  import('./components/TrabalheConosco').then((module) => ({ default: module.TrabalheConosco }))
+);
+const LazyGuiaPrecosPage = lazy(() =>
+  import('./components/GuiaPrecosPage').then((module) => ({ default: module.GuiaPrecosPage }))
+);
+const LazyContatoPage = lazy(() =>
+  import('./components/ContatoPage').then((module) => ({ default: module.ContatoPage }))
+);
 
 export interface AppSsrComponents {
   ServicePage?: React.ComponentType<{
@@ -53,6 +61,20 @@ export interface AppSsrComponents {
     onBackToHome: () => void;
     onNavigateToIa?: () => void;
     onNavigateToService?: (serviceId: string) => void;
+  }>;
+  TrabalheConosco?: React.ComponentType<{
+    onBackToHome: () => void;
+    onNavigateToContato?: () => void;
+  }>;
+  GuiaPrecosPage?: React.ComponentType<{
+    onBackToHome: () => void;
+    onNavigateToService?: (serviceId: string) => void;
+    onNavigateToContato?: () => void;
+  }>;
+  ContatoPage?: React.ComponentType<{
+    onBackToHome: () => void;
+    onNavigateToService?: (serviceId: string) => void;
+    onNavigateToGuiaPrecos?: () => void;
   }>;
 }
 
@@ -75,18 +97,27 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
         const srv = resolveServiceLink(slug);
         if (srv) {
           try {
-            window.history.replaceState(null, '', `/${srv.slug}/`);
-            rawPath = `/${srv.slug}/`;
+            window.history.replaceState(null, '', `/${srv.slug}`);
+            rawPath = `/${srv.slug}`;
           } catch {
-            rawPath = `/${srv.slug}/`;
+            rawPath = `/${srv.slug}`;
           }
         }
       } else if (hash === '#/trabalhe-conosco' || hash === '#trabalhe-conosco') {
-        rawPath = '/trabalhe-conosco/';
+        rawPath = '/trabalhe-conosco';
       }
 
       if (!rawPath) {
         rawPath = window.location.pathname || '/';
+        if (rawPath.length > 1 && rawPath.endsWith('/')) {
+          const clean = rawPath.replace(/\/+$/, '');
+          try {
+            window.history.replaceState(null, '', `${clean}${window.location.search}${window.location.hash}`);
+          } catch {
+            // Ignore history restrictions
+          }
+          rawPath = clean;
+        }
       }
     } else {
       rawPath = '/';
@@ -98,8 +129,19 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
       return { type: 'home' as const, serviceId: null };
     }
 
-    if (trimmed === 'trabalhe-conosco') {
-      return { type: 'trabalhe-redirect' as const, serviceId: null };
+    if (trimmed === 'trabalhe-conosco' || trimmed === 'trabalhe-conosco.html') {
+      return { type: 'trabalhe' as const, serviceId: null };
+    }
+
+    if (
+      trimmed === 'guia-precos-reformas-caxias-do-sul' ||
+      trimmed === 'quanto-custa-reformar-em-caxias-do-sul-guia-precos'
+    ) {
+      return { type: 'guia-precos' as const, serviceId: null };
+    }
+
+    if (trimmed === 'contato') {
+      return { type: 'contato' as const, serviceId: null };
     }
 
     if (trimmed === 'bio') {
@@ -142,17 +184,11 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
     };
   }, [resolveCurrentRoute]);
 
-  useEffect(() => {
-    if (routeState.type === 'trabalhe-redirect' && typeof window !== 'undefined') {
-      window.location.replace(PARTNER_REGISTRATION_URL);
-    }
-  }, [routeState.type]);
-
   const navigateToService = (serviceId: string) => {
     const srv = resolveServiceLink(serviceId);
     if (srv) {
       if (typeof window !== 'undefined') {
-        window.history.pushState(null, '', `/${srv.slug}/`);
+        window.history.pushState(null, '', `/${srv.slug}`);
       }
       setRouteState({ type: 'service', serviceId: srv.id });
       if (typeof window !== 'undefined') {
@@ -173,7 +209,7 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
 
   const navigateToIa = () => {
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/ia/');
+      window.history.pushState(null, '', '/ia');
     }
     setRouteState({ type: 'ia', serviceId: null });
     if (typeof window !== 'undefined') {
@@ -183,9 +219,39 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
 
   const navigateToComparacao = () => {
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/comparacao-reformas-caxias-do-sul/');
+      window.history.pushState(null, '', '/comparacao-reformas-caxias-do-sul');
     }
     setRouteState({ type: 'comparacao', serviceId: null });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const navigateToTrabalhe = () => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/trabalhe-conosco');
+    }
+    setRouteState({ type: 'trabalhe', serviceId: null });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const navigateToGuiaPrecos = () => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/guia-precos-reformas-caxias-do-sul');
+    }
+    setRouteState({ type: 'guia-precos', serviceId: null });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const navigateToContato = () => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/contato');
+    }
+    setRouteState({ type: 'contato', serviceId: null });
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -196,6 +262,9 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
   const ActiveBioPage = ssrComponents?.BioPage ?? LazyBioPage;
   const ActiveIaPage = ssrComponents?.IaPage ?? LazyIaPage;
   const ActiveComparacaoPage = ssrComponents?.ComparacaoPage ?? LazyComparacaoPage;
+  const ActiveTrabalheConosco = ssrComponents?.TrabalheConosco ?? LazyTrabalheConosco;
+  const ActiveGuiaPrecosPage = ssrComponents?.GuiaPrecosPage ?? LazyGuiaPrecosPage;
+  const ActiveContatoPage = ssrComponents?.ContatoPage ?? LazyContatoPage;
 
   if (routeState.type === 'bio') {
     if (ssrComponents?.BioPage) {
@@ -216,24 +285,52 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
       />
 
       <main id="main-content" className="flex-grow pt-16 sm:pt-[72px]">
-        {routeState.type === 'trabalhe-redirect' ? (
-          <section className="min-h-[60vh] flex items-center justify-center px-4 py-16">
-            <div className="max-w-lg w-full bg-white rounded-3xl border border-stone-200 shadow-xl p-8 text-center space-y-5">
-              <h1 className="text-2xl font-bold font-display text-obsidian">
-                Redirecionando para o Cadastro de Profissionais
-              </h1>
-              <p className="text-sm text-stone-600 leading-relaxed">
-                O cadastro de profissionais parceiros da Revitta agora é feito diretamente no nosso formulário oficial. Se você não for redirecionado automaticamente, clique no botão abaixo:
-              </p>
-              <a
-                href={PARTNER_REGISTRATION_URL}
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full bg-obsidian hover:bg-graphite text-white font-bold text-sm py-3.5 px-6 rounded-xl transition-colors"
-              >
-                Acessar Formulário de Cadastro de Profissionais
-              </a>
-            </div>
-          </section>
+        {routeState.type === 'trabalhe' ? (
+          ssrComponents?.TrabalheConosco ? (
+            <ActiveTrabalheConosco
+              onBackToHome={navigateToHome}
+              onNavigateToContato={navigateToContato}
+            />
+          ) : (
+            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
+              <ActiveTrabalheConosco
+                onBackToHome={navigateToHome}
+                onNavigateToContato={navigateToContato}
+              />
+            </Suspense>
+          )
+        ) : routeState.type === 'guia-precos' ? (
+          ssrComponents?.GuiaPrecosPage ? (
+            <ActiveGuiaPrecosPage
+              onBackToHome={navigateToHome}
+              onNavigateToService={navigateToService}
+              onNavigateToContato={navigateToContato}
+            />
+          ) : (
+            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
+              <ActiveGuiaPrecosPage
+                onBackToHome={navigateToHome}
+                onNavigateToService={navigateToService}
+                onNavigateToContato={navigateToContato}
+              />
+            </Suspense>
+          )
+        ) : routeState.type === 'contato' ? (
+          ssrComponents?.ContatoPage ? (
+            <ActiveContatoPage
+              onBackToHome={navigateToHome}
+              onNavigateToService={navigateToService}
+              onNavigateToGuiaPrecos={navigateToGuiaPrecos}
+            />
+          ) : (
+            <Suspense fallback={<div className="min-h-[60vh] bg-ivory" />}>
+              <ActiveContatoPage
+                onBackToHome={navigateToHome}
+                onNavigateToService={navigateToService}
+                onNavigateToGuiaPrecos={navigateToGuiaPrecos}
+              />
+            </Suspense>
+          )
         ) : routeState.type === 'service' && routeState.serviceId ? (
           ssrComponents?.ServicePage ? (
             <ActiveServicePage
@@ -294,7 +391,10 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
           <>
             <Hero />
             <Stats />
-            <Services onSelectService={navigateToService} />
+            <Services
+              onSelectService={navigateToService}
+              onNavigateToGuiaPrecos={navigateToGuiaPrecos}
+            />
             <AtendimentoTransparencia />
             <Process />
             <BeforeAfterGallery />
@@ -312,6 +412,9 @@ export default function App({ ssrPath, ssrComponents }: AppProps) {
         onSelectService={navigateToService}
         onNavigateIa={navigateToIa}
         onNavigateComparacao={navigateToComparacao}
+        onNavigateTrabalhe={navigateToTrabalhe}
+        onNavigateGuiaPrecos={navigateToGuiaPrecos}
+        onNavigateContato={navigateToContato}
       />
 
       <FloatingWhatsApp />

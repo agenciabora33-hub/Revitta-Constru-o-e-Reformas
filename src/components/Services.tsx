@@ -39,19 +39,23 @@ const iconMap: Record<string, React.ElementType> = {
 
 interface ServicesProps {
   onSelectService?: (serviceId: string) => void;
+  onNavigateToGuiaPrecos?: () => void;
 }
 
-export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
+export const Services: React.FC<ServicesProps> = ({
+  onSelectService,
+  onNavigateToGuiaPrecos,
+}) => {
   const [activeCategory, setActiveCategory] = useState<string>('todos');
   const [selectedService, setSelectedService] = useState<string>(SERVICES[0].title);
   const [selectedCity, setSelectedCity] = useState<string>(CITIES[0].name);
 
   const categories = [
-    { id: 'todos', label: 'Todas as 12 Especialidades' },
-    { id: 'civil', label: 'Obras, Telhados & Industrial' },
+    { id: 'todos', label: 'Todos os 8 Núcleos' },
+    { id: 'civil', label: 'Obras & Industrial' },
     { id: 'instalacoes', label: 'Elétrica & Hidráulica' },
-    { id: 'acabamentos', label: 'Porcelanato, Pisos & Pintura' },
-    { id: 'manutencao', label: 'Condomínios & Fachadas' },
+    { id: 'acabamentos', label: 'Pedreiro, Pisos & Drywall' },
+    { id: 'manutencao', label: 'Condomínios, Pintura & Telhados' },
   ];
 
   const filteredServices =
@@ -73,7 +77,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
               Hub Técnico em Caxias do Sul
             </span>
             <h2 className="text-fluid-h2 font-bold font-display text-obsidian tracking-tight">
-              12 frentes especializadas sob uma única coordenação de engenharia
+              8 núcleos especializados sob uma única coordenação de engenharia
             </h2>
             <p className="text-base sm:text-lg text-stone-600 mt-4 leading-relaxed">
               Do apartamento no Centro ao pavilhão no Distrito Industrial: atuamos com pedreiros, eletricistas, encanadores, azulejistas, pintores, telhadistas e calceteiros próprios em Caxias do Sul, Farroupilha e Flores da Cunha.
@@ -174,7 +178,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
           </div>
         </SectionReveal>
 
-        {/* 12 Services Grid */}
+        {/* 8 Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filteredServices.map((service) => {
             const IconComponent = iconMap[service.iconName] || Building2;
@@ -223,7 +227,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
 
                 <div className="mt-6 pt-4 border-t border-stone-100 space-y-2.5">
                   <a
-                    href={`/${targetSlug}/`}
+                    href={`/${targetSlug}`}
                     onClick={(e) => {
                       if (onSelectService) {
                         e.preventDefault();
@@ -250,6 +254,34 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
               </div>
             );
           })}
+        </div>
+
+        {/* Link estratégico para Guia de Preços */}
+        <div className="mt-10 bg-obsidian text-ivory rounded-2xl p-6 sm:p-8 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-bright block mb-1">
+              Planejamento &amp; Orçamento Transparente
+            </span>
+            <h3 className="text-lg sm:text-xl font-bold font-display text-ivory">
+              Quer entender quanto custa reformar em Caxias do Sul antes de solicitar visita?
+            </h3>
+            <p className="text-xs sm:text-sm text-stone-300 mt-1">
+              Consulte nosso guia atualizado de composição de preços por especialidade, metragem e nível de acabamento.
+            </p>
+          </div>
+          <a
+            href="/guia-precos-reformas-caxias-do-sul"
+            onClick={(e) => {
+              if (onNavigateToGuiaPrecos) {
+                e.preventDefault();
+                onNavigateToGuiaPrecos();
+              }
+            }}
+            className="shrink-0 inline-flex items-center gap-2 bg-amber-bright hover:bg-amber-luxury text-obsidian hover:text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors"
+          >
+            <span>Acessar Guia de Preços</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </section>

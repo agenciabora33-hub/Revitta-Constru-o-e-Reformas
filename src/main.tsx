@@ -12,9 +12,23 @@ async function bootstrap() {
 
   let preloadedComponents: AppSsrComponents | undefined;
 
-  if (trimmed === 'trabalhe-conosco' || hash === '#/trabalhe-conosco' || hash === '#trabalhe-conosco') {
-    window.location.replace('https://app.pipefy.com/public/form/2UH7gpVR');
-    return;
+  if (
+    trimmed === 'trabalhe-conosco' ||
+    trimmed === 'trabalhe-conosco.html' ||
+    hash === '#/trabalhe-conosco' ||
+    hash === '#trabalhe-conosco'
+  ) {
+    const mod = await import('./components/TrabalheConosco');
+    preloadedComponents = { TrabalheConosco: mod.TrabalheConosco };
+  } else if (
+    trimmed === 'guia-precos-reformas-caxias-do-sul' ||
+    trimmed === 'quanto-custa-reformar-em-caxias-do-sul-guia-precos'
+  ) {
+    const mod = await import('./components/GuiaPrecosPage');
+    preloadedComponents = { GuiaPrecosPage: mod.GuiaPrecosPage };
+  } else if (trimmed === 'contato') {
+    const mod = await import('./components/ContatoPage');
+    preloadedComponents = { ContatoPage: mod.ContatoPage };
   } else if (trimmed === 'bio') {
     const mod = await import('./components/BioPage');
     preloadedComponents = { BioPage: mod.BioPage };

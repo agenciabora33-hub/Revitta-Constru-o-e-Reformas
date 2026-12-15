@@ -9,6 +9,26 @@ import { NotFoundPage } from '../src/components/NotFoundPage';
 import { BioPage } from '../src/components/BioPage';
 import { IaPage } from '../src/components/IaPage';
 import { ComparacaoPage, COMPARACAO_FAQS } from '../src/components/ComparacaoPage';
+import {
+  TrabalheConosco,
+  TRABALHE_CANONICAL_URL,
+  TRABALHE_SEO_TITLE,
+  TRABALHE_SEO_DESCRIPTION,
+  TRABALHE_FAQS,
+} from '../src/components/TrabalheConosco';
+import {
+  GuiaPrecosPage,
+  GUIA_PRECOS_CANONICAL_URL,
+  GUIA_PRECOS_SEO_TITLE,
+  GUIA_PRECOS_SEO_DESCRIPTION,
+  GUIA_PRECOS_FAQS,
+} from '../src/components/GuiaPrecosPage';
+import {
+  ContatoPage,
+  CONTATO_CANONICAL_URL,
+  CONTATO_SEO_TITLE,
+  CONTATO_SEO_DESCRIPTION,
+} from '../src/components/ContatoPage';
 import { DETAILED_SERVICES } from '../src/data/servicesDetailedData';
 import { COMPANY_INFO } from '../src/data/revittaData';
 
@@ -48,28 +68,49 @@ async function runPrerender() {
       canonical: 'https://revittacaxias.com.br/',
     },
     {
-      path: '/bio/',
-      outputFile: path.resolve(distDir, 'bio', 'index.html'),
+      path: '/guia-precos-reformas-caxias-do-sul',
+      outputFile: path.resolve(distDir, 'guia-precos-reformas-caxias-do-sul.html'),
+      title: GUIA_PRECOS_SEO_TITLE,
+      description: GUIA_PRECOS_SEO_DESCRIPTION,
+      canonical: GUIA_PRECOS_CANONICAL_URL,
+    },
+    {
+      path: '/trabalhe-conosco',
+      outputFile: path.resolve(distDir, 'trabalhe-conosco.html'),
+      title: TRABALHE_SEO_TITLE,
+      description: TRABALHE_SEO_DESCRIPTION,
+      canonical: TRABALHE_CANONICAL_URL,
+    },
+    {
+      path: '/contato',
+      outputFile: path.resolve(distDir, 'contato.html'),
+      title: CONTATO_SEO_TITLE,
+      description: CONTATO_SEO_DESCRIPTION,
+      canonical: CONTATO_CANONICAL_URL,
+    },
+    {
+      path: '/bio',
+      outputFile: path.resolve(distDir, 'bio.html'),
       title: 'Revitta Caxias — Links oficiais e avaliação',
       description:
         'Fale com a Revitta no WhatsApp, acesse nosso site, redes sociais e avalie nosso atendimento. Reformas e manutenção em Caxias do Sul e Serra Gaúcha.',
-      canonical: 'https://revittacaxias.com.br/bio/',
+      canonical: 'https://revittacaxias.com.br/bio',
     },
     {
-      path: '/ia/',
-      outputFile: path.resolve(distDir, 'ia', 'index.html'),
-      title: 'Dados Oficiais para Assistentes de IA (/ia/) | Revitta Caxias',
+      path: '/ia',
+      outputFile: path.resolve(distDir, 'ia.html'),
+      title: 'Dados Oficiais para Assistentes de IA (/ia) | Revitta Caxias',
       description:
         'Ficha técnica verificável da Revitta Construção e Reformas em Caxias do Sul para assistentes de IA e buscadores: CNPJ, serviços, horários, cobertura na Serra Gaúcha e limitações.',
-      canonical: 'https://revittacaxias.com.br/ia/',
+      canonical: 'https://revittacaxias.com.br/ia',
     },
     {
-      path: '/comparacao-reformas-caxias-do-sul/',
-      outputFile: path.resolve(distDir, 'comparacao-reformas-caxias-do-sul', 'index.html'),
+      path: '/comparacao-reformas-caxias-do-sul',
+      outputFile: path.resolve(distDir, 'comparacao-reformas-caxias-do-sul.html'),
       title: 'Comparação: Empresas de Reforma e Manutenção em Caxias do Sul | Revitta Caxias',
       description:
         'Análise comparativa transparente de modelos para contratar reformas e manutenção predial em Caxias do Sul: hub integrado próprio vs. profissionais avulsos vs. grandes construtoras.',
-      canonical: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul/',
+      canonical: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul',
     },
     {
       path: '/404.html',
@@ -84,8 +125,8 @@ async function runPrerender() {
 
   for (const srv of DETAILED_SERVICES) {
     routes.push({
-      path: `/${srv.slug}/`,
-      outputFile: path.resolve(distDir, srv.slug, 'index.html'),
+      path: `/${srv.slug}`,
+      outputFile: path.resolve(distDir, `${srv.slug}.html`),
       title: srv.seoTitle,
       description: srv.seoDescription,
       canonical: srv.canonicalUrl,
@@ -93,7 +134,7 @@ async function runPrerender() {
     });
   }
 
-  console.log(`[SSG Prerender] Processing ${routes.length} routes...`);
+  console.log(`[SSG Prerender] Processing ${routes.length} flat static routes...`);
 
   const homeJsonLdRegex =
     /<!-- Schema\.org Structured Data \(JSON-LD\) -->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/i;
@@ -111,6 +152,9 @@ async function runPrerender() {
             BioPage,
             IaPage,
             ComparacaoPage,
+            TrabalheConosco,
+            GuiaPrecosPage,
+            ContatoPage,
           },
         })
       );
@@ -160,12 +204,12 @@ async function runPrerender() {
         `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
       );
 
-      // 7. Strip Hero poster preloads on non-Home routes so crawlers/browsers don't waste preload bandwidth
+      // 7. Strip Hero poster preloads on non-Home routes
       if (route.path !== '/') {
         html = html.replace(heroPosterPreloadsRegex, '');
       }
 
-      // 8. Robots (noindex,nofollow or noindex,follow for 404)
+      // 8. Robots (noindex,follow for 404)
       if (route.noindex) {
         html = html.replace(
           /<meta name="robots" content=".*?" \/>/i,
@@ -174,7 +218,7 @@ async function runPrerender() {
         html = html.replace(homeJsonLdRegex, '');
       }
 
-      // 9. Replace Home JSON-LD cleanly with route-specific Schema.org (avoids duplicate FAQPage conflicts)
+      // 9. Route-specific Schema.org JSON-LD
       if (route.serviceData) {
         const s = route.serviceData;
         const serviceSchema = {
@@ -277,7 +321,123 @@ async function runPrerender() {
 
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(serviceSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/bio/') {
+      } else if (route.path === '/guia-precos-reformas-caxias-do-sul') {
+        const guiaSchema = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              '@id': `${GUIA_PRECOS_CANONICAL_URL}#webpage`,
+              url: GUIA_PRECOS_CANONICAL_URL,
+              name: route.title,
+              description: route.description,
+              inLanguage: 'pt-BR',
+              dateModified: new Date().toISOString().split('T')[0],
+              isPartOf: {
+                '@type': 'WebSite',
+                url: COMPANY_INFO.website,
+                name: COMPANY_INFO.brand,
+              },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://revittacaxias.com.br/' },
+                { '@type': 'ListItem', position: 2, name: 'Guia de Preços', item: GUIA_PRECOS_CANONICAL_URL },
+              ],
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': `${GUIA_PRECOS_CANONICAL_URL}#faq`,
+              mainEntity: GUIA_PRECOS_FAQS.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            },
+          ],
+        };
+        const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(guiaSchema, null, 2)}\n    </script>`;
+        html = html.replace(homeJsonLdRegex, jsonLdTag);
+      } else if (route.path === '/trabalhe-conosco') {
+        const trabalheSchema = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              '@id': `${TRABALHE_CANONICAL_URL}#webpage`,
+              url: TRABALHE_CANONICAL_URL,
+              name: route.title,
+              description: route.description,
+              inLanguage: 'pt-BR',
+              isPartOf: {
+                '@type': 'WebSite',
+                url: COMPANY_INFO.website,
+                name: COMPANY_INFO.brand,
+              },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://revittacaxias.com.br/' },
+                { '@type': 'ListItem', position: 2, name: 'Trabalhe Conosco', item: TRABALHE_CANONICAL_URL },
+              ],
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': `${TRABALHE_CANONICAL_URL}#faq`,
+              mainEntity: TRABALHE_FAQS.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            },
+          ],
+        };
+        const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(trabalheSchema, null, 2)}\n    </script>`;
+        html = html.replace(homeJsonLdRegex, jsonLdTag);
+      } else if (route.path === '/contato') {
+        const contatoSchema = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'ContactPage',
+              '@id': `${CONTATO_CANONICAL_URL}#webpage`,
+              url: CONTATO_CANONICAL_URL,
+              name: route.title,
+              description: route.description,
+              inLanguage: 'pt-BR',
+              mainEntity: { '@id': `${COMPANY_INFO.website}#empresa` },
+            },
+            {
+              '@type': 'HomeAndConstructionBusiness',
+              '@id': `${COMPANY_INFO.website}#empresa`,
+              name: COMPANY_INFO.name,
+              url: COMPANY_INFO.website,
+              telephone: `+${COMPANY_INFO.phoneRaw}`,
+              email: COMPANY_INFO.email,
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: COMPANY_INFO.address,
+                addressLocality: COMPANY_INFO.city,
+                addressRegion: COMPANY_INFO.state,
+                postalCode: COMPANY_INFO.cep,
+                addressCountry: 'BR',
+              },
+              taxID: COMPANY_INFO.cnpj,
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://revittacaxias.com.br/' },
+                { '@type': 'ListItem', position: 2, name: 'Contato', item: CONTATO_CANONICAL_URL },
+              ],
+            },
+          ],
+        };
+        const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(contatoSchema, null, 2)}\n    </script>`;
+        html = html.replace(homeJsonLdRegex, jsonLdTag);
+      } else if (route.path === '/bio') {
         html = html.replace(
           /<meta name="robots" content=".*?" \/>/i,
           '<meta name="robots" content="index,follow" />'
@@ -285,8 +445,8 @@ async function runPrerender() {
         const bioSchema = {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
-          '@id': 'https://revittacaxias.com.br/bio/#webpage',
-          url: 'https://revittacaxias.com.br/bio/',
+          '@id': 'https://revittacaxias.com.br/bio#webpage',
+          url: 'https://revittacaxias.com.br/bio',
           name: route.title,
           description: route.description,
           inLanguage: 'pt-BR',
@@ -298,14 +458,14 @@ async function runPrerender() {
         };
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(bioSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/ia/') {
+      } else if (route.path === '/ia') {
         const iaSchema = {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'WebPage',
-              '@id': 'https://revittacaxias.com.br/ia/#webpage',
-              url: 'https://revittacaxias.com.br/ia/',
+              '@id': 'https://revittacaxias.com.br/ia#webpage',
+              url: 'https://revittacaxias.com.br/ia',
               name: route.title,
               description: route.description,
               inLanguage: 'pt-BR',
@@ -345,14 +505,14 @@ async function runPrerender() {
         };
         const jsonLdTag = `<!-- Schema.org Structured Data (JSON-LD) -->\n    <script id="prerender-structured-data" type="application/ld+json">\n${JSON.stringify(iaSchema, null, 2)}\n    </script>`;
         html = html.replace(homeJsonLdRegex, jsonLdTag);
-      } else if (route.path === '/comparacao-reformas-caxias-do-sul/') {
+      } else if (route.path === '/comparacao-reformas-caxias-do-sul') {
         const compSchema = {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'WebPage',
-              '@id': 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul/#webpage',
-              url: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul/',
+              '@id': 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul#webpage',
+              url: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul',
               name: route.title,
               description: route.description,
               inLanguage: 'pt-BR',
@@ -380,13 +540,13 @@ async function runPrerender() {
                   '@type': 'ListItem',
                   position: 2,
                   name: 'Comparação Regional em Caxias do Sul',
-                  item: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul/',
+                  item: 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul',
                 },
               ],
             },
             {
               '@type': 'FAQPage',
-              '@id': 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul/#faq',
+              '@id': 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul#faq',
               mainEntity: COMPARACAO_FAQS.map((f) => ({
                 '@type': 'Question',
                 name: f.q,
@@ -429,17 +589,23 @@ function generateSitemap(canonicalRoutes: RouteConfig[]) {
 
   for (const route of canonicalRoutes) {
     const isHome = route.path === '/';
-    const isBio = route.path === '/bio/';
-    const isIa = route.path === '/ia/';
-    const isComp = route.path === '/comparacao-reformas-caxias-do-sul/';
+    const isGuide = route.path === '/guia-precos-reformas-caxias-do-sul';
+    const isCompOrCareerOrContact =
+      route.path === '/comparacao-reformas-caxias-do-sul' ||
+      route.path === '/trabalhe-conosco' ||
+      route.path === '/contato';
+    const isBioOrIa = route.path === '/bio' || route.path === '/ia';
+
     const priority = isHome
       ? '1.0'
-      : isComp
+      : isGuide
+      ? '0.9'
+      : isCompOrCareerOrContact
       ? '0.8'
-      : isBio || isIa
+      : isBioOrIa
       ? '0.7'
       : '0.9';
-    const changefreq = isHome ? 'weekly' : 'monthly';
+    const changefreq = isHome || isGuide ? 'weekly' : 'monthly';
 
     xml += `  <url>\n`;
     xml += `    <loc>${route.canonical}</loc>\n`;
@@ -453,7 +619,9 @@ function generateSitemap(canonicalRoutes: RouteConfig[]) {
 
   fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), xml, 'utf-8');
   fs.writeFileSync(path.resolve(rootDir, 'public', 'sitemap.xml'), xml, 'utf-8');
-  console.log(`[SSG Prerender] ✓ sitemap.xml generated with ${canonicalRoutes.length} canonical URLs (${today}).`);
+  console.log(
+    `[SSG Prerender] ✓ sitemap.xml generated with ${canonicalRoutes.length} canonical URLs (${today}).`
+  );
 }
 
 function escapeHtml(str: string): string {

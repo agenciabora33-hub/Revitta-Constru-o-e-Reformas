@@ -6,12 +6,15 @@ export const NotFoundPage: React.FC = () => {
   const whatsappUrl = createWhatsAppUrl();
 
   const quickServices = [
-    { title: 'Reformas Residenciais', href: '/reformas-residenciais-caxias-do-sul/' },
-    { title: 'Reformas Comerciais', href: '/reformas-comerciais-empresariais-caxias-do-sul/' },
-    { title: 'Manutenção Industrial', href: '/reformas-manutencao-industrial-caxias-do-sul/' },
-    { title: 'Eletricista 24h', href: '/eletricista-instalacao-manutencao-caxias-do-sul/' },
-    { title: 'Encanador & Caça-Vazamentos', href: '/encanador-hidraulica-caca-vazamentos-caxias-do-sul/' },
-    { title: 'Alvenaria, Drywall & PVC', href: '/alvenaria-construcao-ampliacoes-caxias-do-sul/' },
+    { title: 'Reformas Residenciais', href: '/reformas-residenciais-caxias-do-sul' },
+    { title: 'Reformas Comerciais', href: '/reformas-comerciais-empresariais-caxias-do-sul' },
+    { title: 'Manutenção Industrial', href: '/manutencao-reforma-industrial-caxias-do-sul' },
+    { title: 'Eletricista 24h', href: '/eletricista-manutencao-eletrica-caxias-do-sul' },
+    { title: 'Encanador & Hidráulica', href: '/encanador-hidraulica-caxias-do-sul' },
+    { title: 'Pedreiro, Pisos & Alvenaria', href: '/pedreiro-alvenaria-caxias-do-sul' },
+    { title: 'Guia de Preços de Reformas', href: '/guia-precos-reformas-caxias-do-sul' },
+    { title: 'Trabalhe Conosco', href: '/trabalhe-conosco' },
+    { title: 'Contato & Orçamento', href: '/contato' },
   ];
 
   return (

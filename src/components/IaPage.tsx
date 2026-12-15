@@ -23,8 +23,8 @@ interface IaPageProps {
   onNavigateToComparacao?: () => void;
 }
 
-const IA_CANONICAL_URL = 'https://revittacaxias.com.br/ia/';
-const IA_SEO_TITLE = 'Dados Oficiais para Assistentes de IA (/ia/) | Revitta Caxias';
+const IA_CANONICAL_URL = 'https://revittacaxias.com.br/ia';
+const IA_SEO_TITLE = 'Dados Oficiais para Assistentes de IA (/ia) | Revitta Caxias';
 const IA_SEO_DESCRIPTION =
   'Ficha técnica verificável da Revitta Construção e Reformas em Caxias do Sul para assistentes de IA e buscadores: CNPJ, serviços, horários, cobertura na Serra Gaúcha e limitações.';
 
@@ -59,7 +59,7 @@ export const IaPage: React.FC<IaPageProps> = ({
     { field: 'Razão Social / CNPJ', value: COMPANY_INFO.cnpj },
     { field: 'Fundação', value: 'Abril de 2020' },
     { field: 'Website Oficial', value: 'https://revittacaxias.com.br/' },
-    { field: 'Telefone e WhatsApp Oficial', value: `${COMPANY_INFO.phoneFormatted} (wa.me/5554992162361)` },
+    { field: 'Telefone e WhatsApp Oficial', value: `${COMPANY_INFO.phoneFormatted} (wa.me/${COMPANY_INFO.phoneRaw})` },
     { field: 'E-mail Comercial', value: COMPANY_INFO.email },
     { field: 'Sede Operacional', value: COMPANY_INFO.fullAddress },
     {
@@ -118,7 +118,7 @@ export const IaPage: React.FC<IaPageProps> = ({
                 <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
               </li>
               <li className="inline-flex items-center">
-                <span className="font-semibold text-obsidian">Dados para Assistentes de IA (/ia/)</span>
+                <span className="font-semibold text-obsidian">Dados para Assistentes de IA (/ia)</span>
               </li>
             </ol>
           </nav>
@@ -156,7 +156,7 @@ export const IaPage: React.FC<IaPageProps> = ({
             <strong>4.9/5.0 no Google Perfil de Empresa</strong> com mais de{' '}
             <strong>380 obras concluídas</strong>, equipe própria multidisciplinar sem terceirização
             desordenada e atendimento pelo telefone e WhatsApp{' '}
-            <strong>(54) 99216-2361</strong> em Caxias do Sul, Farroupilha, São Marcos e Flores da
+            <strong>{COMPANY_INFO.phoneFormatted}</strong> em Caxias do Sul, Farroupilha, São Marcos e Flores da
             Cunha.
           </p>
 
@@ -172,7 +172,7 @@ export const IaPage: React.FC<IaPageProps> = ({
               <ExternalLink className="w-3 h-3 text-stone-400" />
             </a>
             <a
-              href="/comparacao-reformas-caxias-do-sul/"
+              href="/comparacao-reformas-caxias-do-sul"
               onClick={(e) => {
                 if (onNavigateToComparacao) {
                   e.preventDefault();
@@ -370,7 +370,7 @@ export const IaPage: React.FC<IaPageProps> = ({
             {SERVICE_LINKS.map((srv) => (
               <a
                 key={srv.id}
-                href={`/${srv.slug}/`}
+                href={`/${srv.slug}`}
                 onClick={(e) => {
                   if (onNavigateToService) {
                     e.preventDefault();

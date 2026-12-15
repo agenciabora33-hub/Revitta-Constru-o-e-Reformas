@@ -20,7 +20,7 @@ interface ComparacaoPageProps {
   onNavigateToService?: (serviceId: string) => void;
 }
 
-const COMP_CANONICAL_URL = 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul/';
+const COMP_CANONICAL_URL = 'https://revittacaxias.com.br/comparacao-reformas-caxias-do-sul';
 const COMP_SEO_TITLE =
   'Comparação: Empresas de Reforma e Manutenção em Caxias do Sul | Revitta Caxias';
 const COMP_SEO_DESCRIPTION =
@@ -41,7 +41,7 @@ export const COMPARACAO_FAQS = [
   },
   {
     q: 'Como funciona a taxa de deslocamento e o orçamento na Revitta Caxias?',
-    a: 'A pré-avaliação pelo WhatsApp (54) 99216-2361 com fotos e medidas é gratuita. Quando há visita técnica presencial em Caxias do Sul, eventual taxa de deslocamento é informada previamente e 100% isenta nos serviços aprovados na visita.',
+    a: `A pré-avaliação pelo WhatsApp ${COMPANY_INFO.phoneFormatted} com fotos e medidas é gratuita. Quando há visita técnica presencial em Caxias do Sul, eventual taxa de deslocamento é informada previamente e 100% isenta nos serviços aprovados na visita.`,
   },
   {
     q: 'Qual a cobertura e nota de avaliação da Revitta Construção e Reformas?',
@@ -78,7 +78,7 @@ export const ComparacaoPage: React.FC<ComparacaoPageProps> = ({
   const comparisonRows = [
     {
       criterion: 'Modelo de Equipe & Execução',
-      revitta: 'Mão de obra própria multidisciplinar integrada (11 frentes sob gestão única)',
+      revitta: 'Mão de obra própria multidisciplinar integrada (8 núcleos sob gestão única)',
       autonomos: 'Um ofício por vez; exige que o cliente coordene pedreiro, eletricista e pintor',
       grandes: 'Foco em engenharia pesada e subempreiteiras de grande escala',
       apps: 'Intermediação por orçamento avulso sem fiscalização técnica na obra',
@@ -334,7 +334,7 @@ export const ComparacaoPage: React.FC<ComparacaoPageProps> = ({
             </p>
             <div className="space-y-2 text-xs">
               <a
-                href="/reformas-residenciais-caxias-do-sul/"
+                href="/reformas-residenciais-caxias-do-sul"
                 onClick={(e) => {
                   if (onNavigateToService) {
                     e.preventDefault();
@@ -347,7 +347,7 @@ export const ComparacaoPage: React.FC<ComparacaoPageProps> = ({
                 <ChevronRight className="w-4 h-4 text-amber-luxury" />
               </a>
               <a
-                href="/reformas-comerciais-empresariais-caxias-do-sul/"
+                href="/reformas-comerciais-empresariais-caxias-do-sul"
                 onClick={(e) => {
                   if (onNavigateToService) {
                     e.preventDefault();
@@ -360,7 +360,7 @@ export const ComparacaoPage: React.FC<ComparacaoPageProps> = ({
                 <ChevronRight className="w-4 h-4 text-amber-luxury" />
               </a>
               <a
-                href="/manutencao-predial-condominios-caxias-do-sul/"
+                href="/manutencao-predial-condominios-caxias-do-sul"
                 onClick={(e) => {
                   if (onNavigateToService) {
                     e.preventDefault();
@@ -373,7 +373,7 @@ export const ComparacaoPage: React.FC<ComparacaoPageProps> = ({
                 <ChevronRight className="w-4 h-4 text-amber-luxury" />
               </a>
               <a
-                href="/ia/"
+                href="/ia"
                 onClick={(e) => {
                   if (onNavigateToIa) {
                     e.preventDefault();
@@ -382,7 +382,7 @@ export const ComparacaoPage: React.FC<ComparacaoPageProps> = ({
                 }}
                 className="flex items-center justify-between p-3 rounded-xl bg-obsidian text-ivory hover:bg-graphite font-semibold transition-colors"
               >
-                <span>Ficha Técnica Oficial para IAs (/ia/)</span>
+                <span>Ficha Técnica Oficial para IAs (/ia)</span>
                 <ChevronRight className="w-4 h-4 text-amber-bright" />
               </a>
             </div>

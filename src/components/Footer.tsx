@@ -1,5 +1,5 @@
 import React from 'react';
-import { COMPANY_INFO, PARTNER_REGISTRATION_URL } from '../data/revittaData';
+import { COMPANY_INFO } from '../data/revittaData';
 import { SERVICE_LINKS } from '../data/serviceLinks';
 import { RevittaLogo } from './RevittaLogo';
 import { SocialLinksRow } from './SocialLogos';
@@ -18,6 +18,9 @@ interface FooterProps {
   onSelectService?: (serviceId: string) => void;
   onNavigateIa?: () => void;
   onNavigateComparacao?: () => void;
+  onNavigateTrabalhe?: () => void;
+  onNavigateGuiaPrecos?: () => void;
+  onNavigateContato?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -25,6 +28,9 @@ export const Footer: React.FC<FooterProps> = ({
   onSelectService,
   onNavigateIa,
   onNavigateComparacao,
+  onNavigateTrabalhe,
+  onNavigateGuiaPrecos,
+  onNavigateContato,
 }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -32,18 +38,18 @@ export const Footer: React.FC<FooterProps> = ({
 
   const internalLinks = [
     { label: 'Início', href: '/' },
-    { label: '12 Especialidades', href: '/#servicos' },
+    { label: '8 Núcleos de Serviços', href: '/#servicos' },
+    { label: 'Guia de Preços', href: '/guia-precos-reformas-caxias-do-sul' },
+    { label: 'Contato & Orçamento', href: '/contato' },
+    { label: 'Trabalhe Conosco', href: '/trabalhe-conosco' },
     { label: 'Atendimento a Domicílio', href: '/#atendimento' },
     { label: 'Método de Execução', href: '/#processo' },
     { label: 'Obras Antes/Depois', href: '/#obras' },
     { label: 'Sobre Nós', href: '/#sobre' },
-    { label: 'Áreas Atendidas', href: '/#areas' },
-    { label: 'Avaliações', href: '/#depoimentos' },
     { label: 'Dúvidas (FAQ)', href: '/#faq' },
-    { label: 'Comparativo Regional', href: '/comparacao-reformas-caxias-do-sul/' },
-    { label: 'Dados para IA (/ia/)', href: '/ia/' },
-    { label: 'Links Oficiais (/bio/)', href: '/bio/' },
-    { label: 'Trabalhe Conosco', href: PARTNER_REGISTRATION_URL, external: true },
+    { label: 'Comparativo Regional', href: '/comparacao-reformas-caxias-do-sul' },
+    { label: 'Dados para IA (/ia)', href: '/ia' },
+    { label: 'Links Oficiais (/bio)', href: '/bio' },
   ];
 
   return (
@@ -90,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({
               <SocialLinksRow variant="footer" showLabels={true} />
             </div>
 
-            {/* Official Google Search Snippet Badge per PRD Section 7 */}
+            {/* Official Google Search Snippet Badge */}
             <div className="pt-2">
               <a
                 href="https://profile.google.com/@revittacaxias"
@@ -153,22 +159,34 @@ export const Footer: React.FC<FooterProps> = ({
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    target={link.external ? '_blank' : undefined}
-                    rel={link.external ? 'noopener noreferrer' : undefined}
                     onClick={(e) => {
-                      if (link.href === '/ia/' && onNavigateIa) {
+                      if (link.href === '/ia' && onNavigateIa) {
                         e.preventDefault();
                         onNavigateIa();
                       } else if (
-                        link.href === '/comparacao-reformas-caxias-do-sul/' &&
+                        link.href === '/comparacao-reformas-caxias-do-sul' &&
                         onNavigateComparacao
                       ) {
                         e.preventDefault();
                         onNavigateComparacao();
+                      } else if (link.href === '/trabalhe-conosco' && onNavigateTrabalhe) {
+                        e.preventDefault();
+                        onNavigateTrabalhe();
+                      } else if (
+                        link.href === '/guia-precos-reformas-caxias-do-sul' &&
+                        onNavigateGuiaPrecos
+                      ) {
+                        e.preventDefault();
+                        onNavigateGuiaPrecos();
+                      } else if (link.href === '/contato' && onNavigateContato) {
+                        e.preventDefault();
+                        onNavigateContato();
                       }
                     }}
                     className={`transition-colors ${
-                      link.external || link.href === '/bio/'
+                      link.href === '/bio' ||
+                      link.href === '/trabalhe-conosco' ||
+                      link.href === '/guia-precos-reformas-caxias-do-sul'
                         ? 'text-amber-bright font-semibold hover:text-white'
                         : 'text-stone-300 hover:text-white'
                     }`}
@@ -204,9 +222,13 @@ export const Footer: React.FC<FooterProps> = ({
 
             <div className="pt-2">
               <a
-                href={PARTNER_REGISTRATION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/trabalhe-conosco"
+                onClick={(e) => {
+                  if (onNavigateTrabalhe) {
+                    e.preventDefault();
+                    onNavigateTrabalhe();
+                  }
+                }}
                 className="block p-3.5 rounded-xl bg-graphite hover:bg-graphite-light border border-white/10 hover:border-amber-bright/50 transition-all text-xs group cursor-pointer"
               >
                 <div className="text-amber-bright font-bold flex items-center justify-between">
@@ -214,7 +236,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <span className="group-hover:translate-x-0.5 transition-transform text-ivory">→</span>
                 </div>
                 <p className="text-[11px] text-stone-400 mt-1">
-                  Cadastre-se como prestador parceiro MEI no formulário oficial.
+                  Veja requisitos, especialidades e cadastre-se como parceiro técnico.
                 </p>
               </a>
             </div>
@@ -232,14 +254,14 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Dedicated 12 Service Pages Directory */}
+        {/* Dedicated 8 Service Pages Directory */}
         <div className="py-8 border-b border-white/10">
           <div className="flex items-center justify-between gap-4 mb-4">
             <p className="text-xs font-bold uppercase tracking-wider text-amber-bright font-display">
               Páginas de Serviços Especializados em Caxias do Sul
             </p>
             <span className="text-[11px] text-stone-400 hidden sm:inline">
-              {SERVICE_LINKS.length} especialidades com atendimento local
+              {SERVICE_LINKS.length} núcleos especializados com atendimento local
             </span>
           </div>
 
@@ -247,7 +269,7 @@ export const Footer: React.FC<FooterProps> = ({
             {SERVICE_LINKS.map((s) => (
               <a
                 key={s.id}
-                href={`/${s.slug}/`}
+                href={`/${s.slug}`}
                 onClick={(e) => {
                   if (onSelectService) {
                     e.preventDefault();
@@ -265,7 +287,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom Legal Line */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
             <span>© {new Date().getFullYear()} Revitta Construção e Reformas. Todos os direitos reservados.</span>
             <span>CNPJ: {COMPANY_INFO.cnpj}</span>
           </div>
@@ -287,6 +309,18 @@ export const Footer: React.FC<FooterProps> = ({
               Termos de Uso
             </button>
           </div>
+        </div>
+
+        {/* Mandatory Agency Credit Line */}
+        <div className="mt-6 pt-5 border-t border-white/10 text-center text-xs text-stone-400">
+          <a
+            href="https://bora-digital-strategy.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-amber-bright transition-colors underline underline-offset-4"
+          >
+            Desenvolvido para Agência Bora Digital Strategy
+          </a>
         </div>
       </div>
     </footer>

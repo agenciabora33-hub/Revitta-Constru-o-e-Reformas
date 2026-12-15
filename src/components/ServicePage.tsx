@@ -770,7 +770,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                 onClick={onBackToHome}
                 className="text-xs font-bold text-obsidian hover:text-amber-luxury hover:underline cursor-pointer"
               >
-                Ver todas as 12 especialidades →
+                Ver todos os serviços →
               </button>
             </div>
 
@@ -793,7 +793,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                     </div>
 
                     <a
-                      href={`/${rel.slug}/`}
+                      href={`/${rel.slug}`}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigateToService(rel.id);

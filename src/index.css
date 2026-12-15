@@ -33,11 +33,12 @@
   scroll-padding-top: 76px;
 }
 
-html {
+html, body {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
   background-color: var(--surface-ivory);
   color: var(--bg-obsidian);
+  overflow-x: clip;
 }
 
 h1, h2, h3, .font-display {
